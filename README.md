@@ -379,9 +379,3 @@ The offline OSV fixture DB (`tests/fixtures/osv`) contains trimmed copies of rea
 - **Tree-sitter frontend** for JavaScript/TypeScript and Go, sharing the same resolver and reachability model.
 - **More symbol data:** mining fix commits to learn the vulnerable functions behind package-level advisories.
 # vulnreach
-# vulnreach
-# vulnreach
-# vulnreach
-# vulnreach
-# vulnreach
-# vulnreach
