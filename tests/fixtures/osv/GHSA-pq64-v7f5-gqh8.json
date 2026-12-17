@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.6.0",
+  "id": "GHSA-pq64-v7f5-gqh8",
+  "aliases": [
+    "CVE-2021-27291",
+    "PYSEC-2021-141"
+  ],
+  "summary": null,
+  "details": "In pygments 1.1+, fixed in 2.7.4, the lexers used to parse programming languages rely heavily on regular expressions. Some of the regular expressions have exponential or cubic worst-case complexity and are vulnerable to ReDoS. By crafting malicious input, an attacker can cause a denial of service.",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "pygments"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "2.7.4"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://osv.dev/vulnerability/GHSA-pq64-v7f5-gqh8"
+    }
+  ]
+}

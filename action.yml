@@ -1,0 +1,90 @@
+name: "vulnreach: reachability-aware vulnerability triage"
+description: >-
+  Scans Python dependencies for known vulnerabilities (OSV), builds a static call graph of the repository
+  and comments on the pull request with only the alerts that are reachable from your entry points.
+author: "Safwan"
+branding:
+  icon: shield
+  color: red
+
+inputs:
+  path:
+    description: "Directory of the Python project to scan, relative to the repository root."
+    default: "."
+  github-token:
+    description: "Token used to comment on the PR and enrich advisories from the GitHub Advisory Database."
+    default: ${{ github.token }}
+  comment:
+    description: "PR comment mode: update (one sticky comment), new (a new comment per run) or off."
+    default: "update"
+  comment-on-clean:
+    description: "Post/update the comment even when no vulnerabilities are found."
+    default: "true"
+  compare-base:
+    description: "Also scan the PR base commit to mark findings as new vs. pre-existing (needs fetch-depth 0, or fetches the base commit)."
+    default: "true"
+  fail-on:
+    description: "Fail the job on: none | reachable | uncertain | any."
+    default: "none"
+  fail-min-severity:
+    description: "Only fail for findings at or above: low | moderate | high | critical (UNKNOWN severity always counts)."
+    default: ""
+  fail-new-only:
+    description: "Only fail for findings introduced by this PR (requires compare-base)."
+    default: "false"
+  source:
+    description: "Advisory source: auto (OSV API, falls back to PyPI) | osv | pypi | pip-audit."
+    default: "auto"
+  mode:
+    description: "Entry-point strategy: auto | app | library."
+    default: "auto"
+  entry:
+    description: "Extra entry points, one per line (module or module:function)."
+    default: ""
+  exclude:
+    description: "Extra glob patterns to exclude, one per line."
+    default: ""
+  ignore:
+    description: "Advisory ids to suppress, one per line."
+    default: ""
+  resolve:
+    description: "Use pip's resolver to pin versions and recover the dependency graph: auto | always | never."
+    default: "auto"
+  include-dev:
+    description: "Treat dev/test dependencies like runtime dependencies."
+    default: "false"
+  deep:
+    description: "Install pinned dependencies and analyse their source too (slower, more precise for transitive alerts)."
+    default: "false"
+  output-dir:
+    description: "Where to write vulnreach.json / .md / .sarif / .cdx.json."
+    default: ".vulnreach"
+  args:
+    description: "Extra raw CLI arguments passed to `vulnreach scan`."
+    default: ""
+
+outputs:
+  reachable:
+    description: "Number of reachable alerts."
+  uncertain:
+    description: "Number of alerts needing manual review."
+  unreachable:
+    description: "Number of alerts filtered as unreachable."
+  total:
+    description: "Total number of alerts."
+  noise-reduction:
+    description: "Percentage of alerts filtered as unreachable."
+  new:
+    description: "Reachable/uncertain alerts introduced by this PR."
+  sarif-file:
+    description: "Path of the SARIF report (upload with github/codeql-action/upload-sarif)."
+  json-file:
+    description: "Path of the JSON report."
+  markdown-file:
+    description: "Path of the Markdown report."
+  vex-file:
+    description: "Path of the CycloneDX SBOM + VEX."
+
+runs:
+  using: docker
+  image: Dockerfile

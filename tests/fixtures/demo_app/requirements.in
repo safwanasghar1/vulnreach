@@ -1,0 +1,8 @@
+babel
+flask
+gunicorn
+jinja2
+lxml
+pillow
+pyyaml
+requests

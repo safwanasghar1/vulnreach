@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.6.0",
+  "id": "GHSA-wrxv-2j5q-m38w",
+  "aliases": [
+    "CVE-2022-2309",
+    "PYSEC-2022-230"
+  ],
+  "summary": null,
+  "details": "NULL Pointer Dereference allows attackers to cause a denial of service (or application crash). This only applies when lxml is used together with libxml2 2.9.10 through 2.9.14. libxml2 2.9.9 and earlier are not affected. It allows triggering crashes through forged input data, given a vulnerable code sequence in the application. The vulnerability is caused by the iterwalk function (also used by the canonicalize function). Such code shouldn't be in wide-spread use, given that parsing + iterwalk would usually be replaced with the more efficient iterparse function. However, an XML converter that se",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "lxml"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "4.9.1"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://osv.dev/vulnerability/GHSA-wrxv-2j5q-m38w"
+    }
+  ]
+}

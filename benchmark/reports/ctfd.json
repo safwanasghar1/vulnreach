@@ -1,0 +1,3832 @@
+{
+  "tool": {
+    "name": "vulnreach",
+    "version": "0.1.0"
+  },
+  "generated_at": "2026-12-17T19:22:38+00:00",
+  "root": "ctfd",
+  "summary": {
+    "total_alerts": 12,
+    "reachable": 10,
+    "uncertain": 1,
+    "unreachable": 1,
+    "noise_reduction_pct": 8.3,
+    "vulnerable_packages": 5,
+    "packages_by_status": {
+      "reachable": 3,
+      "uncertain": 1,
+      "unreachable": 1
+    },
+    "new_in_pr": 0,
+    "entry_points": 243,
+    "mode": "app"
+  },
+  "findings": [
+    {
+      "id": "GHSA-68rp-wp8r-4726",
+      "display_id": "GHSA-68rp-wp8r-4726",
+      "aliases": [
+        "CVE-2026-27205",
+        "PYSEC-2026-2151"
+      ],
+      "package": "flask",
+      "package_display": "flask",
+      "version": "2.2.5",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "When the `session` object is accessed, Flask should set the `Vary: Cookie` header. This instructs caches not to cache the response, as it may contain information specific to a logged in user. This is handled in most cases, but some forms of\u2026",
+      "fixed_versions": [
+        "3.1.3"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-68rp-wp8r-4726",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "high",
+      "explanation": "Reachable from app `CTFd/admin/__init__.py (registers http routes)`: 1 hop(s) to `flask.Blueprint`.",
+      "entry_point": "CTFd/admin/__init__.py (registers http routes)",
+      "path": [
+        {
+          "node": "CTFd.admin:<module>",
+          "display": "CTFd/admin/__init__.py (module)",
+          "file": "CTFd/admin/__init__.py",
+          "line": 21,
+          "def_line": 1,
+          "edge": "call"
+        },
+        {
+          "node": "ext:flask.Blueprint",
+          "display": "flask.Blueprint()",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [
+        {
+          "file": "manage.py",
+          "line": 1,
+          "kind": "import",
+          "symbol": "flask.cli",
+          "scope": "manage.py (module)",
+          "test": false
+        },
+        {
+          "file": "manage.py",
+          "line": 7,
+          "kind": "call",
+          "symbol": "flask.cli.FlaskGroup",
+          "scope": "manage.py (module)",
+          "test": false
+        },
+        {
+          "file": "manage.py",
+          "line": 11,
+          "kind": "call",
+          "symbol": "flask.cli.FlaskGroup",
+          "scope": "manage.py:__main__",
+          "test": false
+        },
+        {
+          "file": "CTFd/__init__.py",
+          "line": 10,
+          "kind": "import",
+          "symbol": "flask",
+          "scope": "CTFd/__init__.py (module)",
+          "test": false
+        },
+        {
+          "file": "CTFd/__init__.py",
+          "line": 41,
+          "kind": "ref",
+          "symbol": "flask.Request",
+          "scope": "CTFd/__init__.py (module)",
+          "test": false
+        },
+        {
+          "file": "CTFd/__init__.py",
+          "line": 52,
+          "kind": "ref",
+          "symbol": "flask.Flask",
+          "scope": "CTFd/__init__.py (module)",
+          "test": false
+        },
+        {
+          "file": "CTFd/__init__.py",
+          "line": 43,
+          "kind": "call",
+          "symbol": "flask.Request.__init__",
+          "scope": "CTFd/__init__.py:CTFdRequest.__init__()",
+          "test": false
+        },
+        {
+          "file": "CTFd/__init__.py",
+          "line": 49,
+          "kind": "ref",
+          "symbol": "flask.Request.script_root",
+          "scope": "CTFd/__init__.py:CTFdRequest.__init__()",
+          "test": false
+        }
+      ],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-xmj3-9gf7-h52w",
+      "display_id": "GHSA-xmj3-9gf7-h52w",
+      "aliases": [],
+      "package": "setuptools",
+      "package_display": "setuptools",
+      "version": "83.0.0",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "On Windows, attacker-controlled content in a wheel's",
+      "fixed_versions": [
+        "84.1.0"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-xmj3-9gf7-h52w",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "transitive_path",
+      "confidence": "medium",
+      "explanation": "Transitively reachable: your code uses `gevent`, which depends on `setuptools` (gevent \u2192 zope-event \u2192 setuptools).",
+      "entry_point": "wsgi.py (run as script)",
+      "path": [
+        {
+          "node": "wsgi:<module>",
+          "display": "wsgi.py (module)",
+          "file": "wsgi.py",
+          "line": 7,
+          "def_line": 1,
+          "edge": "call"
+        },
+        {
+          "node": "ext:gevent.monkey.patch_all",
+          "display": "gevent.monkey.patch_all()",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        },
+        {
+          "node": "dep:gevent \u2192 zope-event \u2192 setuptools",
+          "display": "gevent \u2192 zope-event \u2192 setuptools (dependency chain)",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": "dependency"
+        }
+      ],
+      "via": [
+        "gevent",
+        "zope-event",
+        "setuptools"
+      ],
+      "dynamic_sites": [],
+      "usage_sites": [],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-29vq-49wr-vm6x",
+      "display_id": "GHSA-29vq-49wr-vm6x",
+      "aliases": [
+        "CVE-2026-27199",
+        "PYSEC-2026-2320"
+      ],
+      "package": "werkzeug",
+      "package_display": "werkzeug",
+      "version": "2.2.3",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "Werkzeug's `safe_join` function allows Windows device names as filenames if when preceded by other path segments.",
+      "fixed_versions": [
+        "3.1.6"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-29vq-49wr-vm6x",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "high",
+      "explanation": "Reachable from deploy `docker-entrypoint.sh:33`: 1 hop(s) to `werkzeug.middleware.proxy_fix.ProxyFix`.",
+      "entry_point": "docker-entrypoint.sh:33",
+      "path": [
+        {
+          "node": "CTFd:create_app",
+          "display": "CTFd/__init__.py:create_app()",
+          "file": "CTFd/__init__.py",
+          "line": 302,
+          "def_line": 195,
+          "edge": "call"
+        },
+        {
+          "node": "ext:werkzeug.middleware.proxy_fix.ProxyFix",
+          "display": "werkzeug.middleware.proxy_fix.ProxyFix()",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [
+        {
+          "file": "CTFd/__init__.py",
+          "line": 15,
+          "kind": "import",
+          "symbol": "werkzeug.middleware.proxy_fix",
+          "scope": "CTFd/__init__.py (module)",
+          "test": false
+        },
+        {
+          "file": "CTFd/__init__.py",
+          "line": 16,
+          "kind": "import",
+          "symbol": "werkzeug.utils",
+          "scope": "CTFd/__init__.py (module)",
+          "test": false
+        },
+        {
+          "file": "CTFd/__init__.py",
+          "line": 17,
+          "kind": "import",
+          "symbol": "werkzeug.wsgi",
+          "scope": "CTFd/__init__.py (module)",
+          "test": false
+        },
+        {
+          "file": "CTFd/__init__.py",
+          "line": 90,
+          "kind": "call",
+          "symbol": "werkzeug.wsgi.get_host",
+          "scope": "CTFd/__init__.py:CTFdFlask.create_url_adapter()",
+          "test": false
+        },
+        {
+          "file": "CTFd/__init__.py",
+          "line": 167,
+          "kind": "call",
+          "symbol": "werkzeug.utils.safe_join.startswith",
+          "scope": "CTFd/__init__.py:ThemeLoader.get_source()",
+          "test": false
+        },
+        {
+          "file": "CTFd/__init__.py",
+          "line": 169,
+          "kind": "ref",
+          "symbol": "werkzeug.utils.safe_join",
+          "scope": "CTFd/__init__.py:ThemeLoader.get_source()",
+          "test": false
+        },
+        {
+          "file": "CTFd/__init__.py",
+          "line": 172,
+          "kind": "call",
+          "symbol": "werkzeug.utils.safe_join",
+          "scope": "CTFd/__init__.py:ThemeLoader.get_source()",
+          "test": false
+        },
+        {
+          "file": "CTFd/__init__.py",
+          "line": 302,
+          "kind": "call",
+          "symbol": "werkzeug.middleware.proxy_fix.ProxyFix",
+          "scope": "CTFd/__init__.py:create_app()",
+          "test": false
+        }
+      ],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-2g68-c3qc-8985",
+      "display_id": "GHSA-2g68-c3qc-8985",
+      "aliases": [
+        "CVE-2024-34069",
+        "PYSEC-2026-2043"
+      ],
+      "package": "werkzeug",
+      "package_display": "werkzeug",
+      "version": "2.2.3",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "The debugger in affected versions of Werkzeug can allow an attacker to execute code on a developer's machine under some circumstances. This requires the attacker to get the developer to interact with a domain and subdomain they control, and\u2026",
+      "fixed_versions": [
+        "3.0.3"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-2g68-c3qc-8985",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "high",
+      "explanation": "Reachable from deploy `docker-entrypoint.sh:33`: 1 hop(s) to `werkzeug.middleware.proxy_fix.ProxyFix`.",
+      "entry_point": "docker-entrypoint.sh:33",
+      "path": [
+        {
+          "node": "CTFd:create_app",
+          "display": "CTFd/__init__.py:create_app()",
+          "file": "CTFd/__init__.py",
+          "line": 302,
+          "def_line": 195,
+          "edge": "call"
+        },
+        {
+          "node": "ext:werkzeug.middleware.proxy_fix.ProxyFix",
+          "display": "werkzeug.middleware.proxy_fix.ProxyFix()",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [
+        {
+          "file": "CTFd/__init__.py",
+          "line": 15,
+          "kind": "import",
+          "symbol": "werkzeug.middleware.proxy_fix",
+          "scope": "CTFd/__init__.py (module)",
+          "test": false
+        },
+        {
+          "file": "CTFd/__init__.py",
+          "line": 16,
+          "kind": "import",
+          "symbol": "werkzeug.utils",
+          "scope": "CTFd/__init__.py (module)",
+          "test": false
+        },
+        {
+          "file": "CTFd/__init__.py",
+          "line": 17,
+          "kind": "import",
+          "symbol": "werkzeug.wsgi",
+          "scope": "CTFd/__init__.py (module)",
+          "test": false
+        },
+        {
+          "file": "CTFd/__init__.py",
+          "line": 90,
+          "kind": "call",
+          "symbol": "werkzeug.wsgi.get_host",
+          "scope": "CTFd/__init__.py:CTFdFlask.create_url_adapter()",
+          "test": false
+        },
+        {
+          "file": "CTFd/__init__.py",
+          "line": 167,
+          "kind": "call",
+          "symbol": "werkzeug.utils.safe_join.startswith",
+          "scope": "CTFd/__init__.py:ThemeLoader.get_source()",
+          "test": false
+        },
+        {
+          "file": "CTFd/__init__.py",
+          "line": 169,
+          "kind": "ref",
+          "symbol": "werkzeug.utils.safe_join",
+          "scope": "CTFd/__init__.py:ThemeLoader.get_source()",
+          "test": false
+        },
+        {
+          "file": "CTFd/__init__.py",
+          "line": 172,
+          "kind": "call",
+          "symbol": "werkzeug.utils.safe_join",
+          "scope": "CTFd/__init__.py:ThemeLoader.get_source()",
+          "test": false
+        },
+        {
+          "file": "CTFd/__init__.py",
+          "line": 302,
+          "kind": "call",
+          "symbol": "werkzeug.middleware.proxy_fix.ProxyFix",
+          "scope": "CTFd/__init__.py:create_app()",
+          "test": false
+        }
+      ],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-87hc-h4r5-73f7",
+      "display_id": "GHSA-87hc-h4r5-73f7",
+      "aliases": [
+        "CVE-2026-21860",
+        "PYSEC-2026-2044"
+      ],
+      "package": "werkzeug",
+      "package_display": "werkzeug",
+      "version": "2.2.3",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "Werkzeug's `safe_join` function allows path segments with Windows device names that have file extensions or trailing spaces. On Windows, there are special device names such as `CON`, `AUX`, etc that are implicitly present and readable in ev\u2026",
+      "fixed_versions": [
+        "3.1.5"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-87hc-h4r5-73f7",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "high",
+      "explanation": "Reachable from deploy `docker-entrypoint.sh:33`: 1 hop(s) to `werkzeug.middleware.proxy_fix.ProxyFix`.",
+      "entry_point": "docker-entrypoint.sh:33",
+      "path": [
+        {
+          "node": "CTFd:create_app",
+          "display": "CTFd/__init__.py:create_app()",
+          "file": "CTFd/__init__.py",
+          "line": 302,
+          "def_line": 195,
+          "edge": "call"
+        },
+        {
+          "node": "ext:werkzeug.middleware.proxy_fix.ProxyFix",
+          "display": "werkzeug.middleware.proxy_fix.ProxyFix()",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [
+        {
+          "file": "CTFd/__init__.py",
+          "line": 15,
+          "kind": "import",
+          "symbol": "werkzeug.middleware.proxy_fix",
+          "scope": "CTFd/__init__.py (module)",
+          "test": false
+        },
+        {
+          "file": "CTFd/__init__.py",
+          "line": 16,
+          "kind": "import",
+          "symbol": "werkzeug.utils",
+          "scope": "CTFd/__init__.py (module)",
+          "test": false
+        },
+        {
+          "file": "CTFd/__init__.py",
+          "line": 17,
+          "kind": "import",
+          "symbol": "werkzeug.wsgi",
+          "scope": "CTFd/__init__.py (module)",
+          "test": false
+        },
+        {
+          "file": "CTFd/__init__.py",
+          "line": 90,
+          "kind": "call",
+          "symbol": "werkzeug.wsgi.get_host",
+          "scope": "CTFd/__init__.py:CTFdFlask.create_url_adapter()",
+          "test": false
+        },
+        {
+          "file": "CTFd/__init__.py",
+          "line": 167,
+          "kind": "call",
+          "symbol": "werkzeug.utils.safe_join.startswith",
+          "scope": "CTFd/__init__.py:ThemeLoader.get_source()",
+          "test": false
+        },
+        {
+          "file": "CTFd/__init__.py",
+          "line": 169,
+          "kind": "ref",
+          "symbol": "werkzeug.utils.safe_join",
+          "scope": "CTFd/__init__.py:ThemeLoader.get_source()",
+          "test": false
+        },
+        {
+          "file": "CTFd/__init__.py",
+          "line": 172,
+          "kind": "call",
+          "symbol": "werkzeug.utils.safe_join",
+          "scope": "CTFd/__init__.py:ThemeLoader.get_source()",
+          "test": false
+        },
+        {
+          "file": "CTFd/__init__.py",
+          "line": 302,
+          "kind": "call",
+          "symbol": "werkzeug.middleware.proxy_fix.ProxyFix",
+          "scope": "CTFd/__init__.py:create_app()",
+          "test": false
+        }
+      ],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-f9vj-2wh5-fj8j",
+      "display_id": "GHSA-f9vj-2wh5-fj8j",
+      "aliases": [
+        "CVE-2024-49766",
+        "PYSEC-2026-2045"
+      ],
+      "package": "werkzeug",
+      "package_display": "werkzeug",
+      "version": "2.2.3",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "On Python < 3.11 on Windows, `os.path.isabs()` does not catch UNC paths like `//server/share`. Werkzeug's `safe_join()` relies on this check, and so can produce a path that is not safe, potentially allowing unintended access to data. Applic\u2026",
+      "fixed_versions": [
+        "3.0.6"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-f9vj-2wh5-fj8j",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "high",
+      "explanation": "Reachable from deploy `docker-entrypoint.sh:33`: 1 hop(s) to `werkzeug.middleware.proxy_fix.ProxyFix`.",
+      "entry_point": "docker-entrypoint.sh:33",
+      "path": [
+        {
+          "node": "CTFd:create_app",
+          "display": "CTFd/__init__.py:create_app()",
+          "file": "CTFd/__init__.py",
+          "line": 302,
+          "def_line": 195,
+          "edge": "call"
+        },
+        {
+          "node": "ext:werkzeug.middleware.proxy_fix.ProxyFix",
+          "display": "werkzeug.middleware.proxy_fix.ProxyFix()",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [
+        {
+          "file": "CTFd/__init__.py",
+          "line": 15,
+          "kind": "import",
+          "symbol": "werkzeug.middleware.proxy_fix",
+          "scope": "CTFd/__init__.py (module)",
+          "test": false
+        },
+        {
+          "file": "CTFd/__init__.py",
+          "line": 16,
+          "kind": "import",
+          "symbol": "werkzeug.utils",
+          "scope": "CTFd/__init__.py (module)",
+          "test": false
+        },
+        {
+          "file": "CTFd/__init__.py",
+          "line": 17,
+          "kind": "import",
+          "symbol": "werkzeug.wsgi",
+          "scope": "CTFd/__init__.py (module)",
+          "test": false
+        },
+        {
+          "file": "CTFd/__init__.py",
+          "line": 90,
+          "kind": "call",
+          "symbol": "werkzeug.wsgi.get_host",
+          "scope": "CTFd/__init__.py:CTFdFlask.create_url_adapter()",
+          "test": false
+        },
+        {
+          "file": "CTFd/__init__.py",
+          "line": 167,
+          "kind": "call",
+          "symbol": "werkzeug.utils.safe_join.startswith",
+          "scope": "CTFd/__init__.py:ThemeLoader.get_source()",
+          "test": false
+        },
+        {
+          "file": "CTFd/__init__.py",
+          "line": 169,
+          "kind": "ref",
+          "symbol": "werkzeug.utils.safe_join",
+          "scope": "CTFd/__init__.py:ThemeLoader.get_source()",
+          "test": false
+        },
+        {
+          "file": "CTFd/__init__.py",
+          "line": 172,
+          "kind": "call",
+          "symbol": "werkzeug.utils.safe_join",
+          "scope": "CTFd/__init__.py:ThemeLoader.get_source()",
+          "test": false
+        },
+        {
+          "file": "CTFd/__init__.py",
+          "line": 302,
+          "kind": "call",
+          "symbol": "werkzeug.middleware.proxy_fix.ProxyFix",
+          "scope": "CTFd/__init__.py:create_app()",
+          "test": false
+        }
+      ],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-g6x2-hccm-hh4m",
+      "display_id": "GHSA-g6x2-hccm-hh4m",
+      "aliases": [
+        "CVE-2026-102598",
+        "PYSEC-2026-4312"
+      ],
+      "package": "werkzeug",
+      "package_display": "werkzeug",
+      "version": "2.2.3",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "Werkzeug's `safe_join` function allows Windows device names as filenames when they have an empty ADS marker on NTFS.",
+      "fixed_versions": [
+        "3.1.9"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-g6x2-hccm-hh4m",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "high",
+      "explanation": "Reachable from deploy `docker-entrypoint.sh:33`: 1 hop(s) to `werkzeug.middleware.proxy_fix.ProxyFix`.",
+      "entry_point": "docker-entrypoint.sh:33",
+      "path": [
+        {
+          "node": "CTFd:create_app",
+          "display": "CTFd/__init__.py:create_app()",
+          "file": "CTFd/__init__.py",
+          "line": 302,
+          "def_line": 195,
+          "edge": "call"
+        },
+        {
+          "node": "ext:werkzeug.middleware.proxy_fix.ProxyFix",
+          "display": "werkzeug.middleware.proxy_fix.ProxyFix()",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [
+        {
+          "file": "CTFd/__init__.py",
+          "line": 15,
+          "kind": "import",
+          "symbol": "werkzeug.middleware.proxy_fix",
+          "scope": "CTFd/__init__.py (module)",
+          "test": false
+        },
+        {
+          "file": "CTFd/__init__.py",
+          "line": 16,
+          "kind": "import",
+          "symbol": "werkzeug.utils",
+          "scope": "CTFd/__init__.py (module)",
+          "test": false
+        },
+        {
+          "file": "CTFd/__init__.py",
+          "line": 17,
+          "kind": "import",
+          "symbol": "werkzeug.wsgi",
+          "scope": "CTFd/__init__.py (module)",
+          "test": false
+        },
+        {
+          "file": "CTFd/__init__.py",
+          "line": 90,
+          "kind": "call",
+          "symbol": "werkzeug.wsgi.get_host",
+          "scope": "CTFd/__init__.py:CTFdFlask.create_url_adapter()",
+          "test": false
+        },
+        {
+          "file": "CTFd/__init__.py",
+          "line": 167,
+          "kind": "call",
+          "symbol": "werkzeug.utils.safe_join.startswith",
+          "scope": "CTFd/__init__.py:ThemeLoader.get_source()",
+          "test": false
+        },
+        {
+          "file": "CTFd/__init__.py",
+          "line": 169,
+          "kind": "ref",
+          "symbol": "werkzeug.utils.safe_join",
+          "scope": "CTFd/__init__.py:ThemeLoader.get_source()",
+          "test": false
+        },
+        {
+          "file": "CTFd/__init__.py",
+          "line": 172,
+          "kind": "call",
+          "symbol": "werkzeug.utils.safe_join",
+          "scope": "CTFd/__init__.py:ThemeLoader.get_source()",
+          "test": false
+        },
+        {
+          "file": "CTFd/__init__.py",
+          "line": 302,
+          "kind": "call",
+          "symbol": "werkzeug.middleware.proxy_fix.ProxyFix",
+          "scope": "CTFd/__init__.py:create_app()",
+          "test": false
+        }
+      ],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-hgf8-39gv-g3f2",
+      "display_id": "GHSA-hgf8-39gv-g3f2",
+      "aliases": [
+        "CVE-2025-66221",
+        "PYSEC-2026-2046"
+      ],
+      "package": "werkzeug",
+      "package_display": "werkzeug",
+      "version": "2.2.3",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "Werkzeug's `safe_join` function allows path segments with Windows device names. On Windows, there are special device names such as `CON`, `AUX`, etc that are implicitly present and readable in every directory. `send_from_directory` uses `sa\u2026",
+      "fixed_versions": [
+        "3.1.4"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-hgf8-39gv-g3f2",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "high",
+      "explanation": "Reachable from deploy `docker-entrypoint.sh:33`: 1 hop(s) to `werkzeug.middleware.proxy_fix.ProxyFix`.",
+      "entry_point": "docker-entrypoint.sh:33",
+      "path": [
+        {
+          "node": "CTFd:create_app",
+          "display": "CTFd/__init__.py:create_app()",
+          "file": "CTFd/__init__.py",
+          "line": 302,
+          "def_line": 195,
+          "edge": "call"
+        },
+        {
+          "node": "ext:werkzeug.middleware.proxy_fix.ProxyFix",
+          "display": "werkzeug.middleware.proxy_fix.ProxyFix()",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [
+        {
+          "file": "CTFd/__init__.py",
+          "line": 15,
+          "kind": "import",
+          "symbol": "werkzeug.middleware.proxy_fix",
+          "scope": "CTFd/__init__.py (module)",
+          "test": false
+        },
+        {
+          "file": "CTFd/__init__.py",
+          "line": 16,
+          "kind": "import",
+          "symbol": "werkzeug.utils",
+          "scope": "CTFd/__init__.py (module)",
+          "test": false
+        },
+        {
+          "file": "CTFd/__init__.py",
+          "line": 17,
+          "kind": "import",
+          "symbol": "werkzeug.wsgi",
+          "scope": "CTFd/__init__.py (module)",
+          "test": false
+        },
+        {
+          "file": "CTFd/__init__.py",
+          "line": 90,
+          "kind": "call",
+          "symbol": "werkzeug.wsgi.get_host",
+          "scope": "CTFd/__init__.py:CTFdFlask.create_url_adapter()",
+          "test": false
+        },
+        {
+          "file": "CTFd/__init__.py",
+          "line": 167,
+          "kind": "call",
+          "symbol": "werkzeug.utils.safe_join.startswith",
+          "scope": "CTFd/__init__.py:ThemeLoader.get_source()",
+          "test": false
+        },
+        {
+          "file": "CTFd/__init__.py",
+          "line": 169,
+          "kind": "ref",
+          "symbol": "werkzeug.utils.safe_join",
+          "scope": "CTFd/__init__.py:ThemeLoader.get_source()",
+          "test": false
+        },
+        {
+          "file": "CTFd/__init__.py",
+          "line": 172,
+          "kind": "call",
+          "symbol": "werkzeug.utils.safe_join",
+          "scope": "CTFd/__init__.py:ThemeLoader.get_source()",
+          "test": false
+        },
+        {
+          "file": "CTFd/__init__.py",
+          "line": 302,
+          "kind": "call",
+          "symbol": "werkzeug.middleware.proxy_fix.ProxyFix",
+          "scope": "CTFd/__init__.py:create_app()",
+          "test": false
+        }
+      ],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-hrfv-mqp8-q5rw",
+      "display_id": "GHSA-hrfv-mqp8-q5rw",
+      "aliases": [
+        "CVE-2023-46136",
+        "PYSEC-2023-221"
+      ],
+      "package": "werkzeug",
+      "package_display": "werkzeug",
+      "version": "2.2.3",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "Werkzeug multipart data parser needs to find a boundary that may be between consecutive chunks. That's why parsing is based on looking for newline characters. Unfortunately, code looking for partial boundary in the buffer is written ineffic\u2026",
+      "fixed_versions": [
+        "3.0.1",
+        "2.3.8"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-hrfv-mqp8-q5rw",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "high",
+      "explanation": "Reachable from deploy `docker-entrypoint.sh:33`: 1 hop(s) to `werkzeug.middleware.proxy_fix.ProxyFix`.",
+      "entry_point": "docker-entrypoint.sh:33",
+      "path": [
+        {
+          "node": "CTFd:create_app",
+          "display": "CTFd/__init__.py:create_app()",
+          "file": "CTFd/__init__.py",
+          "line": 302,
+          "def_line": 195,
+          "edge": "call"
+        },
+        {
+          "node": "ext:werkzeug.middleware.proxy_fix.ProxyFix",
+          "display": "werkzeug.middleware.proxy_fix.ProxyFix()",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [
+        {
+          "file": "CTFd/__init__.py",
+          "line": 15,
+          "kind": "import",
+          "symbol": "werkzeug.middleware.proxy_fix",
+          "scope": "CTFd/__init__.py (module)",
+          "test": false
+        },
+        {
+          "file": "CTFd/__init__.py",
+          "line": 16,
+          "kind": "import",
+          "symbol": "werkzeug.utils",
+          "scope": "CTFd/__init__.py (module)",
+          "test": false
+        },
+        {
+          "file": "CTFd/__init__.py",
+          "line": 17,
+          "kind": "import",
+          "symbol": "werkzeug.wsgi",
+          "scope": "CTFd/__init__.py (module)",
+          "test": false
+        },
+        {
+          "file": "CTFd/__init__.py",
+          "line": 90,
+          "kind": "call",
+          "symbol": "werkzeug.wsgi.get_host",
+          "scope": "CTFd/__init__.py:CTFdFlask.create_url_adapter()",
+          "test": false
+        },
+        {
+          "file": "CTFd/__init__.py",
+          "line": 167,
+          "kind": "call",
+          "symbol": "werkzeug.utils.safe_join.startswith",
+          "scope": "CTFd/__init__.py:ThemeLoader.get_source()",
+          "test": false
+        },
+        {
+          "file": "CTFd/__init__.py",
+          "line": 169,
+          "kind": "ref",
+          "symbol": "werkzeug.utils.safe_join",
+          "scope": "CTFd/__init__.py:ThemeLoader.get_source()",
+          "test": false
+        },
+        {
+          "file": "CTFd/__init__.py",
+          "line": 172,
+          "kind": "call",
+          "symbol": "werkzeug.utils.safe_join",
+          "scope": "CTFd/__init__.py:ThemeLoader.get_source()",
+          "test": false
+        },
+        {
+          "file": "CTFd/__init__.py",
+          "line": 302,
+          "kind": "call",
+          "symbol": "werkzeug.middleware.proxy_fix.ProxyFix",
+          "scope": "CTFd/__init__.py:create_app()",
+          "test": false
+        }
+      ],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-q34m-jh98-gwm2",
+      "display_id": "GHSA-q34m-jh98-gwm2",
+      "aliases": [
+        "CVE-2024-49767",
+        "PYSEC-2026-1860",
+        "PYSEC-2026-3417"
+      ],
+      "package": "werkzeug",
+      "package_display": "werkzeug",
+      "version": "2.2.3",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "Applications using Werkzeug to parse `multipart/form-data` requests are vulnerable to resource exhaustion. A specially crafted form body can bypass the `Request.max_form_memory_size` setting.",
+      "fixed_versions": [
+        "3.0.6"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-q34m-jh98-gwm2",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "high",
+      "explanation": "Reachable from deploy `docker-entrypoint.sh:33`: 1 hop(s) to `werkzeug.middleware.proxy_fix.ProxyFix`.",
+      "entry_point": "docker-entrypoint.sh:33",
+      "path": [
+        {
+          "node": "CTFd:create_app",
+          "display": "CTFd/__init__.py:create_app()",
+          "file": "CTFd/__init__.py",
+          "line": 302,
+          "def_line": 195,
+          "edge": "call"
+        },
+        {
+          "node": "ext:werkzeug.middleware.proxy_fix.ProxyFix",
+          "display": "werkzeug.middleware.proxy_fix.ProxyFix()",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [
+        {
+          "file": "CTFd/__init__.py",
+          "line": 15,
+          "kind": "import",
+          "symbol": "werkzeug.middleware.proxy_fix",
+          "scope": "CTFd/__init__.py (module)",
+          "test": false
+        },
+        {
+          "file": "CTFd/__init__.py",
+          "line": 16,
+          "kind": "import",
+          "symbol": "werkzeug.utils",
+          "scope": "CTFd/__init__.py (module)",
+          "test": false
+        },
+        {
+          "file": "CTFd/__init__.py",
+          "line": 17,
+          "kind": "import",
+          "symbol": "werkzeug.wsgi",
+          "scope": "CTFd/__init__.py (module)",
+          "test": false
+        },
+        {
+          "file": "CTFd/__init__.py",
+          "line": 90,
+          "kind": "call",
+          "symbol": "werkzeug.wsgi.get_host",
+          "scope": "CTFd/__init__.py:CTFdFlask.create_url_adapter()",
+          "test": false
+        },
+        {
+          "file": "CTFd/__init__.py",
+          "line": 167,
+          "kind": "call",
+          "symbol": "werkzeug.utils.safe_join.startswith",
+          "scope": "CTFd/__init__.py:ThemeLoader.get_source()",
+          "test": false
+        },
+        {
+          "file": "CTFd/__init__.py",
+          "line": 169,
+          "kind": "ref",
+          "symbol": "werkzeug.utils.safe_join",
+          "scope": "CTFd/__init__.py:ThemeLoader.get_source()",
+          "test": false
+        },
+        {
+          "file": "CTFd/__init__.py",
+          "line": 172,
+          "kind": "call",
+          "symbol": "werkzeug.utils.safe_join",
+          "scope": "CTFd/__init__.py:ThemeLoader.get_source()",
+          "test": false
+        },
+        {
+          "file": "CTFd/__init__.py",
+          "line": 302,
+          "kind": "call",
+          "symbol": "werkzeug.middleware.proxy_fix.ProxyFix",
+          "scope": "CTFd/__init__.py:create_app()",
+          "test": false
+        }
+      ],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-mf9w-mj56-hr94",
+      "display_id": "GHSA-mf9w-mj56-hr94",
+      "aliases": [
+        "CVE-2026-28684",
+        "PYSEC-2026-2270"
+      ],
+      "package": "python-dotenv",
+      "package_display": "python-dotenv",
+      "version": "0.21.1",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "`set_key()` and `unset_key()` in python-dotenv follow symbolic links when rewriting `.env` files, allowing a local attacker to overwrite arbitrary files via a crafted symlink when a cross-device rename fallback is triggered.",
+      "fixed_versions": [
+        "1.2.2"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-mf9w-mj56-hr94",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "uncertain",
+      "reason": "optional_integration",
+      "confidence": "low",
+      "explanation": "Not imported by your code, but reachable `flask` can load it at runtime as an optional integration (flask \u2192 python-dotenv); use --deep to check the actual code path.",
+      "entry_point": null,
+      "path": [],
+      "via": [
+        "flask",
+        "python-dotenv"
+      ],
+      "dynamic_sites": [],
+      "usage_sites": [],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-6w46-j5rx-g56g",
+      "display_id": "GHSA-6w46-j5rx-g56g",
+      "aliases": [
+        "CVE-2025-71176",
+        "PYSEC-2026-1845"
+      ],
+      "package": "pytest",
+      "package_display": "pytest",
+      "version": "8.4.2",
+      "direct": true,
+      "dev": true,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "pytest through 9.0.2 on UNIX relies on directories with the `/tmp/pytest-of-{user}` name pattern, which allows local users to cause a denial of service or possibly gain privileges.",
+      "fixed_versions": [
+        "9.0.3"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-6w46-j5rx-g56g",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "unreachable",
+      "reason": "test_only",
+      "confidence": "high",
+      "explanation": "Only used by tests / development tooling (dev dependency); not reachable from production entry points.",
+      "entry_point": null,
+      "path": [],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [
+        {
+          "file": "tests/test_themes.py",
+          "line": 7,
+          "kind": "import",
+          "symbol": "pytest",
+          "scope": "tests/test_themes.py (module)",
+          "test": true
+        },
+        {
+          "file": "tests/test_themes.py",
+          "line": 280,
+          "kind": "call",
+          "symbol": "pytest.raises",
+          "scope": "tests/test_themes.py:test_theme_template_disallow_loading_admin_templates()",
+          "test": true
+        },
+        {
+          "file": "tests/api/v1/test_unlocks.py",
+          "line": 6,
+          "kind": "import",
+          "symbol": "pytest",
+          "scope": "tests/api/v1/test_unlocks.py (module)",
+          "test": true
+        },
+        {
+          "file": "tests/api/v1/test_unlocks.py",
+          "line": 190,
+          "kind": "call",
+          "symbol": "pytest.mark.parametrize",
+          "scope": "tests/api/v1/test_unlocks.py (module)",
+          "test": true
+        },
+        {
+          "file": "tests/api/v1/test_unlocks.py",
+          "line": 215,
+          "kind": "call",
+          "symbol": "pytest.skip",
+          "scope": "tests/api/v1/test_unlocks.py:test_api_unlock_hints_race()",
+          "test": true
+        },
+        {
+          "file": "tests/api/v1/test_unlocks.py",
+          "line": 292,
+          "kind": "call",
+          "symbol": "pytest.skip",
+          "scope": "tests/api/v1/test_unlocks.py:test_api_unlock_sees_unlocks_committed_before_acquiring_lock()",
+          "test": true
+        },
+        {
+          "file": "tests/challenges/test_base_challenge.py",
+          "line": 4,
+          "kind": "import",
+          "symbol": "pytest",
+          "scope": "tests/challenges/test_base_challenge.py (module)",
+          "test": true
+        },
+        {
+          "file": "tests/challenges/test_base_challenge.py",
+          "line": 55,
+          "kind": "call",
+          "symbol": "pytest.raises",
+          "scope": "tests/challenges/test_base_challenge.py:test_base_challenge_solve_raises_on_duplicate_solve()",
+          "test": true
+        }
+      ],
+      "baseline": null
+    }
+  ],
+  "entry_points": [
+    {
+      "node": "1_2_0_upgrade_2_0_0:<module>",
+      "kind": "script",
+      "label": "migrations/1_2_0_upgrade_2_0_0.py (run as script)",
+      "file": "migrations/1_2_0_upgrade_2_0_0.py",
+      "line": 1
+    },
+    {
+      "node": "1_2_0_upgrade_2_0_0:<main>",
+      "kind": "main",
+      "label": "migrations/1_2_0_upgrade_2_0_0.py: if __name__ == '__main__'",
+      "file": "migrations/1_2_0_upgrade_2_0_0.py",
+      "line": 28
+    },
+    {
+      "node": "CTFd.admin:<module>",
+      "kind": "app",
+      "label": "CTFd/admin/__init__.py (registers http routes)",
+      "file": "CTFd/admin/__init__.py",
+      "line": 1
+    },
+    {
+      "node": "CTFd.admin:view",
+      "kind": "http_route",
+      "label": "@admin.route",
+      "file": "CTFd/admin/__init__.py",
+      "line": 76
+    },
+    {
+      "node": "CTFd.admin:plugin",
+      "kind": "http_route",
+      "label": "@admin.route",
+      "file": "CTFd/admin/__init__.py",
+      "line": 84
+    },
+    {
+      "node": "CTFd.admin:import_ctf",
+      "kind": "http_route",
+      "label": "@admin.route",
+      "file": "CTFd/admin/__init__.py",
+      "line": 112
+    },
+    {
+      "node": "CTFd.admin:export_ctf",
+      "kind": "http_route",
+      "label": "@admin.route",
+      "file": "CTFd/admin/__init__.py",
+      "line": 133
+    },
+    {
+      "node": "CTFd.admin:import_csv",
+      "kind": "http_route",
+      "label": "@admin.route",
+      "file": "CTFd/admin/__init__.py",
+      "line": 148
+    },
+    {
+      "node": "CTFd.admin:export_csv",
+      "kind": "http_route",
+      "label": "@admin.route",
+      "file": "CTFd/admin/__init__.py",
+      "line": 179
+    },
+    {
+      "node": "CTFd.admin:config",
+      "kind": "http_route",
+      "label": "@admin.route",
+      "file": "CTFd/admin/__init__.py",
+      "line": 196
+    },
+    {
+      "node": "CTFd.admin:reset",
+      "kind": "http_route",
+      "label": "@admin.route",
+      "file": "CTFd/admin/__init__.py",
+      "line": 228
+    },
+    {
+      "node": "CTFd.admin.audiences:<module>",
+      "kind": "app",
+      "label": "CTFd/admin/audiences.py (registers http routes)",
+      "file": "CTFd/admin/audiences.py",
+      "line": 1
+    },
+    {
+      "node": "CTFd.admin.audiences:audiences_listing",
+      "kind": "http_route",
+      "label": "@admin.route",
+      "file": "CTFd/admin/audiences.py",
+      "line": 11
+    },
+    {
+      "node": "CTFd.admin.audiences:audiences_new",
+      "kind": "http_route",
+      "label": "@admin.route",
+      "file": "CTFd/admin/audiences.py",
+      "line": 26
+    },
+    {
+      "node": "CTFd.admin.audiences:audiences_detail",
+      "kind": "http_route",
+      "label": "@admin.route",
+      "file": "CTFd/admin/audiences.py",
+      "line": 32
+    },
+    {
+      "node": "CTFd.admin.challenges:<module>",
+      "kind": "app",
+      "label": "CTFd/admin/challenges.py (registers http routes)",
+      "file": "CTFd/admin/challenges.py",
+      "line": 1
+    },
+    {
+      "node": "CTFd.admin.challenges:challenges_listing",
+      "kind": "http_route",
+      "label": "@admin.route",
+      "file": "CTFd/admin/challenges.py",
+      "line": 14
+    },
+    {
+      "node": "CTFd.admin.challenges:challenges_detail",
+      "kind": "http_route",
+      "label": "@admin.route",
+      "file": "CTFd/admin/challenges.py",
+      "line": 39
+    },
+    {
+      "node": "CTFd.admin.challenges:challenges_preview",
+      "kind": "http_route",
+      "label": "@admin.route",
+      "file": "CTFd/admin/challenges.py",
+      "line": 79
+    },
+    {
+      "node": "CTFd.admin.challenges:challenges_new",
+      "kind": "http_route",
+      "label": "@admin.route",
+      "file": "CTFd/admin/challenges.py",
+      "line": 118
+    },
+    {
+      "node": "CTFd.admin.modules:<module>",
+      "kind": "app",
+      "label": "CTFd/admin/modules.py (registers http routes)",
+      "file": "CTFd/admin/modules.py",
+      "line": 1
+    },
+    {
+      "node": "CTFd.admin.modules:modules_listing",
+      "kind": "http_route",
+      "label": "@admin.route",
+      "file": "CTFd/admin/modules.py",
+      "line": 10
+    },
+    {
+      "node": "CTFd.admin.modules:modules_new",
+      "kind": "http_route",
+      "label": "@admin.route",
+      "file": "CTFd/admin/modules.py",
+      "line": 25
+    },
+    {
+      "node": "CTFd.admin.modules:modules_detail",
+      "kind": "http_route",
+      "label": "@admin.route",
+      "file": "CTFd/admin/modules.py",
+      "line": 31
+    },
+    {
+      "node": "CTFd.admin.notifications:<module>",
+      "kind": "app",
+      "label": "CTFd/admin/notifications.py (registers http routes)",
+      "file": "CTFd/admin/notifications.py",
+      "line": 1
+    },
+    {
+      "node": "CTFd.admin.notifications:notifications",
+      "kind": "http_route",
+      "label": "@admin.route",
+      "file": "CTFd/admin/notifications.py",
+      "line": 10
+    },
+    {
+      "node": "CTFd.admin.pages:<module>",
+      "kind": "app",
+      "label": "CTFd/admin/pages.py (registers http routes)",
+      "file": "CTFd/admin/pages.py",
+      "line": 1
+    },
+    {
+      "node": "CTFd.admin.pages:pages_listing",
+      "kind": "http_route",
+      "label": "@admin.route",
+      "file": "CTFd/admin/pages.py",
+      "line": 12
+    },
+    {
+      "node": "CTFd.admin.pages:pages_new",
+      "kind": "http_route",
+      "label": "@admin.route",
+      "file": "CTFd/admin/pages.py",
+      "line": 19
+    },
+    {
+      "node": "CTFd.admin.pages:pages_preview",
+      "kind": "http_route",
+      "label": "@admin.route",
+      "file": "CTFd/admin/pages.py",
+      "line": 25
+    },
+    {
+      "node": "CTFd.admin.pages:pages_detail",
+      "kind": "http_route",
+      "label": "@admin.route",
+      "file": "CTFd/admin/pages.py",
+      "line": 40
+    },
+    {
+      "node": "CTFd.admin.scoreboard:<module>",
+      "kind": "app",
+      "label": "CTFd/admin/scoreboard.py (registers http routes)",
+      "file": "CTFd/admin/scoreboard.py",
+      "line": 1
+    },
+    {
+      "node": "CTFd.admin.scoreboard:scoreboard_listing",
+      "kind": "http_route",
+      "label": "@admin.route",
+      "file": "CTFd/admin/scoreboard.py",
+      "line": 11
+    },
+    {
+      "node": "CTFd.admin.statistics:<module>",
+      "kind": "app",
+      "label": "CTFd/admin/statistics.py (registers http routes)",
+      "file": "CTFd/admin/statistics.py",
+      "line": 1
+    },
+    {
+      "node": "CTFd.admin.statistics:statistics",
+      "kind": "http_route",
+      "label": "@admin.route",
+      "file": "CTFd/admin/statistics.py",
+      "line": 12
+    },
+    {
+      "node": "CTFd.admin.submissions:<module>",
+      "kind": "app",
+      "label": "CTFd/admin/submissions.py (registers http routes)",
+      "file": "CTFd/admin/submissions.py",
+      "line": 1
+    },
+    {
+      "node": "CTFd.admin.submissions:submissions_listing",
+      "kind": "http_route",
+      "label": "@admin.route",
+      "file": "CTFd/admin/submissions.py",
+      "line": 13
+    },
+    {
+      "node": "CTFd.admin.teams:<module>",
+      "kind": "app",
+      "label": "CTFd/admin/teams.py (registers http routes)",
+      "file": "CTFd/admin/teams.py",
+      "line": 1
+    },
+    {
+      "node": "CTFd.admin.teams:teams_listing",
+      "kind": "http_route",
+      "label": "@admin.route",
+      "file": "CTFd/admin/teams.py",
+      "line": 11
+    },
+    {
+      "node": "CTFd.admin.teams:teams_new",
+      "kind": "http_route",
+      "label": "@admin.route",
+      "file": "CTFd/admin/teams.py",
+      "line": 43
+    },
+    {
+      "node": "CTFd.admin.teams:teams_detail",
+      "kind": "http_route",
+      "label": "@admin.route",
+      "file": "CTFd/admin/teams.py",
+      "line": 49
+    },
+    {
+      "node": "CTFd.admin.users:<module>",
+      "kind": "app",
+      "label": "CTFd/admin/users.py (registers http routes)",
+      "file": "CTFd/admin/users.py",
+      "line": 1
+    },
+    {
+      "node": "CTFd.admin.users:users_listing",
+      "kind": "http_route",
+      "label": "@admin.route",
+      "file": "CTFd/admin/users.py",
+      "line": 13
+    },
+    {
+      "node": "CTFd.admin.users:users_new",
+      "kind": "http_route",
+      "label": "@admin.route",
+      "file": "CTFd/admin/users.py",
+      "line": 54
+    },
+    {
+      "node": "CTFd.admin.users:users_detail",
+      "kind": "http_route",
+      "label": "@admin.route",
+      "file": "CTFd/admin/users.py",
+      "line": 60
+    },
+    {
+      "node": "CTFd.api.v1.audiences:<module>",
+      "kind": "app",
+      "label": "CTFd/api/v1/audiences.py (registers http routes)",
+      "file": "CTFd/api/v1/audiences.py",
+      "line": 1
+    },
+    {
+      "node": "CTFd.api.v1.audiences:AudienceList",
+      "kind": "http_route",
+      "label": "@audiences_namespace.route",
+      "file": "CTFd/api/v1/audiences.py",
+      "line": 18
+    },
+    {
+      "node": "CTFd.api.v1.audiences:Audience",
+      "kind": "http_route",
+      "label": "@audiences_namespace.route",
+      "file": "CTFd/api/v1/audiences.py",
+      "line": 71
+    },
+    {
+      "node": "CTFd.api.v1.audiences:AudienceMemberList",
+      "kind": "http_route",
+      "label": "@audiences_namespace.route",
+      "file": "CTFd/api/v1/audiences.py",
+      "line": 107
+    },
+    {
+      "node": "CTFd.api.v1.audiences:AudienceMember",
+      "kind": "http_route",
+      "label": "@audiences_namespace.route",
+      "file": "CTFd/api/v1/audiences.py",
+      "line": 156
+    },
+    {
+      "node": "CTFd.api.v1.awards:<module>",
+      "kind": "app",
+      "label": "CTFd/api/v1/awards.py (registers http routes)",
+      "file": "CTFd/api/v1/awards.py",
+      "line": 1
+    },
+    {
+      "node": "CTFd.api.v1.awards:AwardList",
+      "kind": "http_route",
+      "label": "@awards_namespace.route",
+      "file": "CTFd/api/v1/awards.py",
+      "line": 40
+    },
+    {
+      "node": "CTFd.api.v1.awards:Award",
+      "kind": "http_route",
+      "label": "@awards_namespace.route",
+      "file": "CTFd/api/v1/awards.py",
+      "line": 143
+    },
+    {
+      "node": "CTFd.api.v1.brackets:<module>",
+      "kind": "app",
+      "label": "CTFd/api/v1/brackets.py (registers http routes)",
+      "file": "CTFd/api/v1/brackets.py",
+      "line": 1
+    },
+    {
+      "node": "CTFd.api.v1.brackets:BracketList",
+      "kind": "http_route",
+      "label": "@brackets_namespace.route",
+      "file": "CTFd/api/v1/brackets.py",
+      "line": 15
+    },
+    {
+      "node": "CTFd.api.v1.brackets:Bracket",
+      "kind": "http_route",
+      "label": "@brackets_namespace.route",
+      "file": "CTFd/api/v1/brackets.py",
+      "line": 63
+    },
+    {
+      "node": "CTFd.api.v1.challenges:<module>",
+      "kind": "app",
+      "label": "CTFd/api/v1/challenges.py (registers http routes)",
+      "file": "CTFd/api/v1/challenges.py",
+      "line": 1
+    },
+    {
+      "node": "CTFd.api.v1.challenges:ChallengeList",
+      "kind": "http_route",
+      "label": "@challenges_namespace.route",
+      "file": "CTFd/api/v1/challenges.py",
+      "line": 114
+    },
+    {
+      "node": "CTFd.api.v1.challenges:ChallengeTypes",
+      "kind": "http_route",
+      "label": "@challenges_namespace.route",
+      "file": "CTFd/api/v1/challenges.py",
+      "line": 322
+    },
+    {
+      "node": "CTFd.api.v1.challenges:Challenge",
+      "kind": "http_route",
+      "label": "@challenges_namespace.route",
+      "file": "CTFd/api/v1/challenges.py",
+      "line": 342
+    },
+    {
+      "node": "CTFd.api.v1.challenges:ChallengeAttempt",
+      "kind": "http_route",
+      "label": "@challenges_namespace.route",
+      "file": "CTFd/api/v1/challenges.py",
+      "line": 669
+    },
+    {
+      "node": "CTFd.api.v1.challenges:ChallengeSolves",
+      "kind": "http_route",
+      "label": "@challenges_namespace.route",
+      "file": "CTFd/api/v1/challenges.py",
+      "line": 1078
+    },
+    {
+      "node": "CTFd.api.v1.challenges:ChallengeFiles",
+      "kind": "http_route",
+      "label": "@challenges_namespace.route",
+      "file": "CTFd/api/v1/challenges.py",
+      "line": 1111
+    },
+    {
+      "node": "CTFd.api.v1.challenges:ChallengeTags",
+      "kind": "http_route",
+      "label": "@challenges_namespace.route",
+      "file": "CTFd/api/v1/challenges.py",
+      "line": 1133
+    },
+    {
+      "node": "CTFd.api.v1.challenges:ChallengeTopics",
+      "kind": "http_route",
+      "label": "@challenges_namespace.route",
+      "file": "CTFd/api/v1/challenges.py",
+      "line": 1148
+    },
+    {
+      "node": "CTFd.api.v1.challenges:ChallengeHints",
+      "kind": "http_route",
+      "label": "@challenges_namespace.route",
+      "file": "CTFd/api/v1/challenges.py",
+      "line": 1168
+    },
+    {
+      "node": "CTFd.api.v1.challenges:ChallengeFlags",
+      "kind": "http_route",
+      "label": "@challenges_namespace.route",
+      "file": "CTFd/api/v1/challenges.py",
+      "line": 1182
+    },
+    {
+      "node": "CTFd.api.v1.challenges:ChallengeRequirements",
+      "kind": "http_route",
+      "label": "@challenges_namespace.route",
+      "file": "CTFd/api/v1/challenges.py",
+      "line": 1196
+    },
+    {
+      "node": "CTFd.api.v1.challenges:ChallengeRatings",
+      "kind": "http_route",
+      "label": "@challenges_namespace.route",
+      "file": "CTFd/api/v1/challenges.py",
+      "line": 1204
+    },
+    {
+      "node": "CTFd.api.v1.challenges:ChallengeSolution",
+      "kind": "http_route",
+      "label": "@challenges_namespace.route",
+      "file": "CTFd/api/v1/challenges.py",
+      "line": 1349
+    },
+    {
+      "node": "CTFd.api.v1.comments:<module>",
+      "kind": "app",
+      "label": "CTFd/api/v1/comments.py (registers http routes)",
+      "file": "CTFd/api/v1/comments.py",
+      "line": 1
+    },
+    {
+      "node": "CTFd.api.v1.comments:CommentList",
+      "kind": "http_route",
+      "label": "@comments_namespace.route",
+      "file": "CTFd/api/v1/comments.py",
+      "line": 61
+    },
+    {
+      "node": "CTFd.api.v1.comments:Comment",
+      "kind": "http_route",
+      "label": "@comments_namespace.route",
+      "file": "CTFd/api/v1/comments.py",
+      "line": 147
+    },
+    {
+      "node": "CTFd.api.v1.config:<module>",
+      "kind": "app",
+      "label": "CTFd/api/v1/config.py (registers http routes)",
+      "file": "CTFd/api/v1/config.py",
+      "line": 1
+    },
+    {
+      "node": "CTFd.api.v1.config:ConfigList",
+      "kind": "http_route",
+      "label": "@configs_namespace.route",
+      "file": "CTFd/api/v1/config.py",
+      "line": 41
+    },
+    {
+      "node": "CTFd.api.v1.config:Config",
+      "kind": "http_route",
+      "label": "@configs_namespace.route",
+      "file": "CTFd/api/v1/config.py",
+      "line": 129
+    },
+    {
+      "node": "CTFd.api.v1.config:FieldList",
+      "kind": "http_route",
+      "label": "@configs_namespace.route",
+      "file": "CTFd/api/v1/config.py",
+      "line": 204
+    },
+    {
+      "node": "CTFd.api.v1.config:Field",
+      "kind": "http_route",
+      "label": "@configs_namespace.route",
+      "file": "CTFd/api/v1/config.py",
+      "line": 248
+    },
+    {
+      "node": "CTFd.api.v1.exports:<module>",
+      "kind": "app",
+      "label": "CTFd/api/v1/exports.py (registers http routes)",
+      "file": "CTFd/api/v1/exports.py",
+      "line": 1
+    },
+    {
+      "node": "CTFd.api.v1.exports:ExportList",
+      "kind": "http_route",
+      "label": "@exports_namespace.route",
+      "file": "CTFd/api/v1/exports.py",
+      "line": 15
+    },
+    {
+      "node": "CTFd.api.v1.files:<module>",
+      "kind": "app",
+      "label": "CTFd/api/v1/files.py (registers http routes)",
+      "file": "CTFd/api/v1/files.py",
+      "line": 1
+    },
+    {
+      "node": "CTFd.api.v1.files:FilesList",
+      "kind": "http_route",
+      "label": "@files_namespace.route",
+      "file": "CTFd/api/v1/files.py",
+      "line": 39
+    },
+    {
+      "node": "CTFd.api.v1.files:FilesDetail",
+      "kind": "http_route",
+      "label": "@files_namespace.route",
+      "file": "CTFd/api/v1/files.py",
+      "line": 146
+    },
+    {
+      "node": "CTFd.api.v1.flags:<module>",
+      "kind": "app",
+      "label": "CTFd/api/v1/flags.py (registers http routes)",
+      "file": "CTFd/api/v1/flags.py",
+      "line": 1
+    },
+    {
+      "node": "CTFd.api.v1.flags:FlagList",
+      "kind": "http_route",
+      "label": "@flags_namespace.route",
+      "file": "CTFd/api/v1/flags.py",
+      "line": 39
+    },
+    {
+      "node": "CTFd.api.v1.flags:FlagTypes",
+      "kind": "http_route",
+      "label": "@flags_namespace.route",
+      "file": "CTFd/api/v1/flags.py",
+      "line": 114
+    },
+    {
+      "node": "CTFd.api.v1.flags:FlagType",
+      "kind": "http_route",
+      "label": "@flags_namespace.route",
+      "file": "CTFd/api/v1/flags.py",
+      "line": 128
+    },
+    {
+      "node": "CTFd.api.v1.flags:Flag",
+      "kind": "http_route",
+      "label": "@flags_namespace.route",
+      "file": "CTFd/api/v1/flags.py",
+      "line": 137
+    },
+    {
+      "node": "CTFd.api.v1.hints:<module>",
+      "kind": "app",
+      "label": "CTFd/api/v1/hints.py (registers http routes)",
+      "file": "CTFd/api/v1/hints.py",
+      "line": 1
+    },
+    {
+      "node": "CTFd.api.v1.hints:HintList",
+      "kind": "http_route",
+      "label": "@hints_namespace.route",
+      "file": "CTFd/api/v1/hints.py",
+      "line": 42
+    },
+    {
+      "node": "CTFd.api.v1.hints:Hint",
+      "kind": "http_route",
+      "label": "@hints_namespace.route",
+      "file": "CTFd/api/v1/hints.py",
+      "line": 109
+    },
+    {
+      "node": "CTFd.api.v1.modules:<module>",
+      "kind": "app",
+      "label": "CTFd/api/v1/modules.py (registers http routes)",
+      "file": "CTFd/api/v1/modules.py",
+      "line": 1
+    },
+    {
+      "node": "CTFd.api.v1.modules:ModuleList",
+      "kind": "http_route",
+      "label": "@modules_namespace.route",
+      "file": "CTFd/api/v1/modules.py",
+      "line": 26
+    },
+    {
+      "node": "CTFd.api.v1.modules:Module",
+      "kind": "http_route",
+      "label": "@modules_namespace.route",
+      "file": "CTFd/api/v1/modules.py",
+      "line": 75
+    },
+    {
+      "node": "CTFd.api.v1.modules:ModuleChallengeList",
+      "kind": "http_route",
+      "label": "@modules_namespace.route",
+      "file": "CTFd/api/v1/modules.py",
+      "line": 112
+    },
+    {
+      "node": "CTFd.api.v1.modules:ModuleChallengeItem",
+      "kind": "http_route",
+      "label": "@modules_namespace.route",
+      "file": "CTFd/api/v1/modules.py",
+      "line": 154
+    },
+    {
+      "node": "CTFd.api.v1.modules:ModuleAudienceAccessList",
+      "kind": "http_route",
+      "label": "@modules_namespace.route",
+      "file": "CTFd/api/v1/modules.py",
+      "line": 168
+    },
+    {
+      "node": "CTFd.api.v1.modules:ModuleAudienceAccessItem",
+      "kind": "http_route",
+      "label": "@modules_namespace.route",
+      "file": "CTFd/api/v1/modules.py",
+      "line": 204
+    },
+    {
+      "node": "CTFd.api.v1.notifications:<module>",
+      "kind": "app",
+      "label": "CTFd/api/v1/notifications.py (registers http routes)",
+      "file": "CTFd/api/v1/notifications.py",
+      "line": 1
+    },
+    {
+      "node": "CTFd.api.v1.notifications:NotificantionList",
+      "kind": "http_route",
+      "label": "@notifications_namespace.route",
+      "file": "CTFd/api/v1/notifications.py",
+      "line": 41
+    },
+    {
+      "node": "CTFd.api.v1.notifications:Notification",
+      "kind": "http_route",
+      "label": "@notifications_namespace.route",
+      "file": "CTFd/api/v1/notifications.py",
+      "line": 158
+    },
+    {
+      "node": "CTFd.api.v1.pages:<module>",
+      "kind": "app",
+      "label": "CTFd/api/v1/pages.py (registers http routes)",
+      "file": "CTFd/api/v1/pages.py",
+      "line": 1
+    },
+    {
+      "node": "CTFd.api.v1.pages:PageList",
+      "kind": "http_route",
+      "label": "@pages_namespace.route",
+      "file": "CTFd/api/v1/pages.py",
+      "line": 44
+    },
+    {
+      "node": "CTFd.api.v1.pages:PageDetail",
+      "kind": "http_route",
+      "label": "@pages_namespace.route",
+      "file": "CTFd/api/v1/pages.py",
+      "line": 130
+    },
+    {
+      "node": "CTFd.api.v1.scoreboard:<module>",
+      "kind": "app",
+      "label": "CTFd/api/v1/scoreboard.py (registers http routes)",
+      "file": "CTFd/api/v1/scoreboard.py",
+      "line": 1
+    },
+    {
+      "node": "CTFd.api.v1.scoreboard:ScoreboardList",
+      "kind": "http_route",
+      "label": "@scoreboard_namespace.route",
+      "file": "CTFd/api/v1/scoreboard.py",
+      "line": 24
+    },
+    {
+      "node": "CTFd.api.v1.scoreboard:ScoreboardDetail",
+      "kind": "http_route",
+      "label": "@scoreboard_namespace.route",
+      "file": "CTFd/api/v1/scoreboard.py",
+      "line": 91
+    },
+    {
+      "node": "CTFd.api.v1.shares:<module>",
+      "kind": "app",
+      "label": "CTFd/api/v1/shares.py (registers http routes)",
+      "file": "CTFd/api/v1/shares.py",
+      "line": 1
+    },
+    {
+      "node": "CTFd.api.v1.shares:Share",
+      "kind": "http_route",
+      "label": "@shares_namespace.route",
+      "file": "CTFd/api/v1/shares.py",
+      "line": 13
+    },
+    {
+      "node": "CTFd.api.v1.solutions:<module>",
+      "kind": "app",
+      "label": "CTFd/api/v1/solutions.py (registers http routes)",
+      "file": "CTFd/api/v1/solutions.py",
+      "line": 1
+    },
+    {
+      "node": "CTFd.api.v1.solutions:SolutionList",
+      "kind": "http_route",
+      "label": "@solutions_namespace.route",
+      "file": "CTFd/api/v1/solutions.py",
+      "line": 52
+    },
+    {
+      "node": "CTFd.api.v1.solutions:Solution",
+      "kind": "http_route",
+      "label": "@solutions_namespace.route",
+      "file": "CTFd/api/v1/solutions.py",
+      "line": 149
+    },
+    {
+      "node": "CTFd.api.v1.statistics.challenges:<module>",
+      "kind": "app",
+      "label": "CTFd/api/v1/statistics/challenges.py (registers http routes)",
+      "file": "CTFd/api/v1/statistics/challenges.py",
+      "line": 1
+    },
+    {
+      "node": "CTFd.api.v1.statistics.challenges:ChallengePropertyCounts",
+      "kind": "http_route",
+      "label": "@statistics_namespace.route",
+      "file": "CTFd/api/v1/statistics/challenges.py",
+      "line": 14
+    },
+    {
+      "node": "CTFd.api.v1.statistics.challenges:ChallengeSolveStatistics",
+      "kind": "http_route",
+      "label": "@statistics_namespace.route",
+      "file": "CTFd/api/v1/statistics/challenges.py",
+      "line": 41
+    },
+    {
+      "node": "CTFd.api.v1.statistics.challenges:ChallengeSolvePercentages",
+      "kind": "http_route",
+      "label": "@statistics_namespace.route",
+      "file": "CTFd/api/v1/statistics/challenges.py",
+      "line": 91
+    },
+    {
+      "node": "CTFd.api.v1.statistics.progression:<module>",
+      "kind": "app",
+      "label": "CTFd/api/v1/statistics/progression.py (registers http routes)",
+      "file": "CTFd/api/v1/statistics/progression.py",
+      "line": 1
+    },
+    {
+      "node": "CTFd.api.v1.statistics.progression:ProgressionMatrix",
+      "kind": "http_route",
+      "label": "@statistics_namespace.route",
+      "file": "CTFd/api/v1/statistics/progression.py",
+      "line": 13
+    },
+    {
+      "node": "CTFd.api.v1.statistics.scores:<module>",
+      "kind": "app",
+      "label": "CTFd/api/v1/statistics/scores.py (registers http routes)",
+      "file": "CTFd/api/v1/statistics/scores.py",
+      "line": 1
+    },
+    {
+      "node": "CTFd.api.v1.statistics.scores:ScoresDistribution",
+      "kind": "http_route",
+      "label": "@statistics_namespace.route",
+      "file": "CTFd/api/v1/statistics/scores.py",
+      "line": 12
+    },
+    {
+      "node": "CTFd.api.v1.statistics.submissions:<module>",
+      "kind": "app",
+      "label": "CTFd/api/v1/statistics/submissions.py (registers http routes)",
+      "file": "CTFd/api/v1/statistics/submissions.py",
+      "line": 1
+    },
+    {
+      "node": "CTFd.api.v1.statistics.submissions:SubmissionPropertyCounts",
+      "kind": "http_route",
+      "label": "@statistics_namespace.route",
+      "file": "CTFd/api/v1/statistics/submissions.py",
+      "line": 10
+    },
+    {
+      "node": "CTFd.api.v1.statistics.teams:<module>",
+      "kind": "app",
+      "label": "CTFd/api/v1/statistics/teams.py (registers http routes)",
+      "file": "CTFd/api/v1/statistics/teams.py",
+      "line": 1
+    },
+    {
+      "node": "CTFd.api.v1.statistics.teams:TeamStatistics",
+      "kind": "http_route",
+      "label": "@statistics_namespace.route",
+      "file": "CTFd/api/v1/statistics/teams.py",
+      "line": 9
+    },
+    {
+      "node": "CTFd.api.v1.statistics.users:<module>",
+      "kind": "app",
+      "label": "CTFd/api/v1/statistics/users.py (registers http routes)",
+      "file": "CTFd/api/v1/statistics/users.py",
+      "line": 1
+    },
+    {
+      "node": "CTFd.api.v1.statistics.users:UserStatistics",
+      "kind": "http_route",
+      "label": "@statistics_namespace.route",
+      "file": "CTFd/api/v1/statistics/users.py",
+      "line": 10
+    },
+    {
+      "node": "CTFd.api.v1.statistics.users:UserPropertyCounts",
+      "kind": "http_route",
+      "label": "@statistics_namespace.route",
+      "file": "CTFd/api/v1/statistics/users.py",
+      "line": 20
+    },
+    {
+      "node": "CTFd.api.v1.submissions:<module>",
+      "kind": "app",
+      "label": "CTFd/api/v1/submissions.py (registers http routes)",
+      "file": "CTFd/api/v1/submissions.py",
+      "line": 1
+    },
+    {
+      "node": "CTFd.api.v1.submissions:SubmissionsList",
+      "kind": "http_route",
+      "label": "@submissions_namespace.route",
+      "file": "CTFd/api/v1/submissions.py",
+      "line": 45
+    },
+    {
+      "node": "CTFd.api.v1.submissions:Submission",
+      "kind": "http_route",
+      "label": "@submissions_namespace.route",
+      "file": "CTFd/api/v1/submissions.py",
+      "line": 153
+    },
+    {
+      "node": "CTFd.api.v1.tags:<module>",
+      "kind": "app",
+      "label": "CTFd/api/v1/tags.py (registers http routes)",
+      "file": "CTFd/api/v1/tags.py",
+      "line": 1
+    },
+    {
+      "node": "CTFd.api.v1.tags:TagList",
+      "kind": "http_route",
+      "label": "@tags_namespace.route",
+      "file": "CTFd/api/v1/tags.py",
+      "line": 37
+    },
+    {
+      "node": "CTFd.api.v1.tags:Tag",
+      "kind": "http_route",
+      "label": "@tags_namespace.route",
+      "file": "CTFd/api/v1/tags.py",
+      "line": 109
+    },
+    {
+      "node": "CTFd.api.v1.teams:<module>",
+      "kind": "app",
+      "label": "CTFd/api/v1/teams.py (registers http routes)",
+      "file": "CTFd/api/v1/teams.py",
+      "line": 1
+    },
+    {
+      "node": "CTFd.api.v1.teams:TeamList",
+      "kind": "http_route",
+      "label": "@teams_namespace.route",
+      "file": "CTFd/api/v1/teams.py",
+      "line": 63
+    },
+    {
+      "node": "CTFd.api.v1.teams:TeamPublic",
+      "kind": "http_route",
+      "label": "@teams_namespace.route",
+      "file": "CTFd/api/v1/teams.py",
+      "line": 182
+    },
+    {
+      "node": "CTFd.api.v1.teams:TeamPrivate",
+      "kind": "http_route",
+      "label": "@teams_namespace.route",
+      "file": "CTFd/api/v1/teams.py",
+      "line": 273
+    },
+    {
+      "node": "CTFd.api.v1.teams:TeamPrivateMembers",
+      "kind": "http_route",
+      "label": "@teams_namespace.route",
+      "file": "CTFd/api/v1/teams.py",
+      "line": 408
+    },
+    {
+      "node": "CTFd.api.v1.teams:TeamMembers",
+      "kind": "http_route",
+      "label": "@teams_namespace.route",
+      "file": "CTFd/api/v1/teams.py",
+      "line": 431
+    },
+    {
+      "node": "CTFd.api.v1.teams:TeamPrivateSolves",
+      "kind": "http_route",
+      "label": "@teams_namespace.route",
+      "file": "CTFd/api/v1/teams.py",
+      "line": 521
+    },
+    {
+      "node": "CTFd.api.v1.teams:TeamPrivateFails",
+      "kind": "http_route",
+      "label": "@teams_namespace.route",
+      "file": "CTFd/api/v1/teams.py",
+      "line": 542
+    },
+    {
+      "node": "CTFd.api.v1.teams:TeamPrivateAwards",
+      "kind": "http_route",
+      "label": "@teams_namespace.route",
+      "file": "CTFd/api/v1/teams.py",
+      "line": 572
+    },
+    {
+      "node": "CTFd.api.v1.teams:TeamPublicSolves",
+      "kind": "http_route",
+      "label": "@teams_namespace.route",
+      "file": "CTFd/api/v1/teams.py",
+      "line": 593
+    },
+    {
+      "node": "CTFd.api.v1.teams:TeamPublicFails",
+      "kind": "http_route",
+      "label": "@teams_namespace.route",
+      "file": "CTFd/api/v1/teams.py",
+      "line": 618
+    },
+    {
+      "node": "CTFd.api.v1.teams:TeamPublicAwards",
+      "kind": "http_route",
+      "label": "@teams_namespace.route",
+      "file": "CTFd/api/v1/teams.py",
+      "line": 652
+    },
+    {
+      "node": "CTFd.api.v1.tokens:<module>",
+      "kind": "app",
+      "label": "CTFd/api/v1/tokens.py (registers http routes)",
+      "file": "CTFd/api/v1/tokens.py",
+      "line": 1
+    },
+    {
+      "node": "CTFd.api.v1.tokens:TokenList",
+      "kind": "http_route",
+      "label": "@tokens_namespace.route",
+      "file": "CTFd/api/v1/tokens.py",
+      "line": 48
+    },
+    {
+      "node": "CTFd.api.v1.tokens:TokenDetail",
+      "kind": "http_route",
+      "label": "@tokens_namespace.route",
+      "file": "CTFd/api/v1/tokens.py",
+      "line": 109
+    },
+    {
+      "node": "CTFd.api.v1.topics:<module>",
+      "kind": "app",
+      "label": "CTFd/api/v1/topics.py (registers http routes)",
+      "file": "CTFd/api/v1/topics.py",
+      "line": 1
+    },
+    {
+      "node": "CTFd.api.v1.topics:TopicList",
+      "kind": "http_route",
+      "label": "@topics_namespace.route",
+      "file": "CTFd/api/v1/topics.py",
+      "line": 38
+    },
+    {
+      "node": "CTFd.api.v1.topics:Topic",
+      "kind": "http_route",
+      "label": "@topics_namespace.route",
+      "file": "CTFd/api/v1/topics.py",
+      "line": 149
+    },
+    {
+      "node": "CTFd.api.v1.unlocks:<module>",
+      "kind": "app",
+      "label": "CTFd/api/v1/unlocks.py (registers http routes)",
+      "file": "CTFd/api/v1/unlocks.py",
+      "line": 1
+    },
+    {
+      "node": "CTFd.api.v1.unlocks:UnlockList",
+      "kind": "http_route",
+      "label": "@unlocks_namespace.route",
+      "file": "CTFd/api/v1/unlocks.py",
+      "line": 58
+    },
+    {
+      "node": "CTFd.api.v1.users:<module>",
+      "kind": "app",
+      "label": "CTFd/api/v1/users.py (registers http routes)",
+      "file": "CTFd/api/v1/users.py",
+      "line": 1
+    },
+    {
+      "node": "CTFd.api.v1.users:UserList",
+      "kind": "http_route",
+      "label": "@users_namespace.route",
+      "file": "CTFd/api/v1/users.py",
+      "line": 70
+    },
+    {
+      "node": "CTFd.api.v1.users:UserPublic",
+      "kind": "http_route",
+      "label": "@users_namespace.route",
+      "file": "CTFd/api/v1/users.py",
+      "line": 193
+    },
+    {
+      "node": "CTFd.api.v1.users:UserPrivate",
+      "kind": "http_route",
+      "label": "@users_namespace.route",
+      "file": "CTFd/api/v1/users.py",
+      "line": 297
+    },
+    {
+      "node": "CTFd.api.v1.users:UserPrivateSubmissions",
+      "kind": "http_route",
+      "label": "@users_namespace.route",
+      "file": "CTFd/api/v1/users.py",
+      "line": 355
+    },
+    {
+      "node": "CTFd.api.v1.users:UserPrivateSolves",
+      "kind": "http_route",
+      "label": "@users_namespace.route",
+      "file": "CTFd/api/v1/users.py",
+      "line": 375
+    },
+    {
+      "node": "CTFd.api.v1.users:UserPrivateFails",
+      "kind": "http_route",
+      "label": "@users_namespace.route",
+      "file": "CTFd/api/v1/users.py",
+      "line": 392
+    },
+    {
+      "node": "CTFd.api.v1.users:UserPrivateAwards",
+      "kind": "http_route",
+      "label": "@users_namespace.route",
+      "file": "CTFd/api/v1/users.py",
+      "line": 418
+    },
+    {
+      "node": "CTFd.api.v1.users:UserPublicSolves",
+      "kind": "http_route",
+      "label": "@users_namespace.route",
+      "file": "CTFd/api/v1/users.py",
+      "line": 436
+    },
+    {
+      "node": "CTFd.api.v1.users:UserPublicFails",
+      "kind": "http_route",
+      "label": "@users_namespace.route",
+      "file": "CTFd/api/v1/users.py",
+      "line": 459
+    },
+    {
+      "node": "CTFd.api.v1.users:UserPublicAwards",
+      "kind": "http_route",
+      "label": "@users_namespace.route",
+      "file": "CTFd/api/v1/users.py",
+      "line": 489
+    },
+    {
+      "node": "CTFd.api.v1.users:UserEmails",
+      "kind": "http_route",
+      "label": "@users_namespace.route",
+      "file": "CTFd/api/v1/users.py",
+      "line": 511
+    },
+    {
+      "node": "CTFd.auth:<module>",
+      "kind": "app",
+      "label": "CTFd/auth.py (registers http routes)",
+      "file": "CTFd/auth.py",
+      "line": 1
+    },
+    {
+      "node": "CTFd.auth:confirm",
+      "kind": "http_route",
+      "label": "@auth.route",
+      "file": "CTFd/auth.py",
+      "line": 37
+    },
+    {
+      "node": "CTFd.auth:reset_password",
+      "kind": "http_route",
+      "label": "@auth.route",
+      "file": "CTFd/auth.py",
+      "line": 119
+    },
+    {
+      "node": "CTFd.auth:register",
+      "kind": "http_route",
+      "label": "@auth.route",
+      "file": "CTFd/auth.py",
+      "line": 236
+    },
+    {
+      "node": "CTFd.auth:login",
+      "kind": "http_route",
+      "label": "@auth.route",
+      "file": "CTFd/auth.py",
+      "line": 440
+    },
+    {
+      "node": "CTFd.auth:oauth_login",
+      "kind": "http_route",
+      "label": "@auth.route",
+      "file": "CTFd/auth.py",
+      "line": 515
+    },
+    {
+      "node": "CTFd.auth:oauth_redirect",
+      "kind": "http_route",
+      "label": "@auth.route",
+      "file": "CTFd/auth.py",
+      "line": 545
+    },
+    {
+      "node": "CTFd.auth:logout",
+      "kind": "http_route",
+      "label": "@auth.route",
+      "file": "CTFd/auth.py",
+      "line": 675
+    },
+    {
+      "node": "CTFd.challenges:<module>",
+      "kind": "app",
+      "label": "CTFd/challenges.py (registers http routes)",
+      "file": "CTFd/challenges.py",
+      "line": 1
+    },
+    {
+      "node": "CTFd.challenges:listing",
+      "kind": "http_route",
+      "label": "@challenges.route",
+      "file": "CTFd/challenges.py",
+      "line": 24
+    },
+    {
+      "node": "CTFd.cli:<module>",
+      "kind": "app",
+      "label": "CTFd/cli/__init__.py (registers clis)",
+      "file": "CTFd/cli/__init__.py",
+      "line": 1
+    },
+    {
+      "node": "CTFd.cli:get_config",
+      "kind": "cli",
+      "label": "@_cli.cli.command",
+      "file": "CTFd/cli/__init__.py",
+      "line": 36
+    },
+    {
+      "node": "CTFd.cli:set_config",
+      "kind": "cli",
+      "label": "@_cli.cli.command",
+      "file": "CTFd/cli/__init__.py",
+      "line": 43
+    },
+    {
+      "node": "CTFd.cli:build",
+      "kind": "cli",
+      "label": "@_cli.cli.command",
+      "file": "CTFd/cli/__init__.py",
+      "line": 49
+    },
+    {
+      "node": "CTFd.cli:export_ctf",
+      "kind": "cli",
+      "label": "@_cli.cli.command",
+      "file": "CTFd/cli/__init__.py",
+      "line": 56
+    },
+    {
+      "node": "CTFd.cli:import_ctf",
+      "kind": "cli",
+      "label": "@_cli.cli.command",
+      "file": "CTFd/cli/__init__.py",
+      "line": 81
+    },
+    {
+      "node": "CTFd.events:<module>",
+      "kind": "app",
+      "label": "CTFd/events/__init__.py (registers http routes)",
+      "file": "CTFd/events/__init__.py",
+      "line": 1
+    },
+    {
+      "node": "CTFd.events:subscribe",
+      "kind": "http_route",
+      "label": "@events.route",
+      "file": "CTFd/events/__init__.py",
+      "line": 13
+    },
+    {
+      "node": "CTFd.git:<module>",
+      "kind": "app",
+      "label": "CTFd/git.py (registers hooks)",
+      "file": "CTFd/git.py",
+      "line": 1
+    },
+    {
+      "node": "CTFd.git:handle_git_error",
+      "kind": "hook",
+      "label": "@git.errorhandler",
+      "file": "CTFd/git.py",
+      "line": 84
+    },
+    {
+      "node": "CTFd.git:repository",
+      "kind": "http_route",
+      "label": "@git.route",
+      "file": "CTFd/git.py",
+      "line": 90
+    },
+    {
+      "node": "CTFd.git:device",
+      "kind": "http_route",
+      "label": "@git.route",
+      "file": "CTFd/git.py",
+      "line": 129
+    },
+    {
+      "node": "CTFd.git:device_token",
+      "kind": "http_route",
+      "label": "@git.route",
+      "file": "CTFd/git.py",
+      "line": 141
+    },
+    {
+      "node": "CTFd.git:token",
+      "kind": "http_route",
+      "label": "@git.route",
+      "file": "CTFd/git.py",
+      "line": 163
+    },
+    {
+      "node": "CTFd.git:repositories",
+      "kind": "http_route",
+      "label": "@git.route",
+      "file": "CTFd/git.py",
+      "line": 179
+    },
+    {
+      "node": "CTFd.scoreboard:<module>",
+      "kind": "app",
+      "label": "CTFd/scoreboard.py (registers http routes)",
+      "file": "CTFd/scoreboard.py",
+      "line": 1
+    },
+    {
+      "node": "CTFd.scoreboard:listing",
+      "kind": "http_route",
+      "label": "@scoreboard.route",
+      "file": "CTFd/scoreboard.py",
+      "line": 19
+    },
+    {
+      "node": "CTFd.share:<module>",
+      "kind": "app",
+      "label": "CTFd/share.py (registers http routes)",
+      "file": "CTFd/share.py",
+      "line": 1
+    },
+    {
+      "node": "CTFd.share:assets",
+      "kind": "http_route",
+      "label": "@social.route",
+      "file": "CTFd/share.py",
+      "line": 10
+    },
+    {
+      "node": "CTFd.share:share",
+      "kind": "http_route",
+      "label": "@social.route",
+      "file": "CTFd/share.py",
+      "line": 25
+    },
+    {
+      "node": "CTFd.teams:<module>",
+      "kind": "app",
+      "label": "CTFd/teams.py (registers http routes)",
+      "file": "CTFd/teams.py",
+      "line": 1
+    },
+    {
+      "node": "CTFd.teams:listing",
+      "kind": "http_route",
+      "label": "@teams.route",
+      "file": "CTFd/teams.py",
+      "line": 25
+    },
+    {
+      "node": "CTFd.teams:invite",
+      "kind": "http_route",
+      "label": "@teams.route",
+      "file": "CTFd/teams.py",
+      "line": 59
+    },
+    {
+      "node": "CTFd.teams:join",
+      "kind": "http_route",
+      "label": "@teams.route",
+      "file": "CTFd/teams.py",
+      "line": 128
+    },
+    {
+      "node": "CTFd.teams:new",
+      "kind": "http_route",
+      "label": "@teams.route",
+      "file": "CTFd/teams.py",
+      "line": 191
+    },
+    {
+      "node": "CTFd.teams:private",
+      "kind": "http_route",
+      "label": "@teams.route",
+      "file": "CTFd/teams.py",
+      "line": 339
+    },
+    {
+      "node": "CTFd.teams:public",
+      "kind": "http_route",
+      "label": "@teams.route",
+      "file": "CTFd/teams.py",
+      "line": 377
+    },
+    {
+      "node": "CTFd.users:<module>",
+      "kind": "app",
+      "label": "CTFd/users.py (registers http routes)",
+      "file": "CTFd/users.py",
+      "line": 1
+    },
+    {
+      "node": "CTFd.users:listing",
+      "kind": "http_route",
+      "label": "@users.route",
+      "file": "CTFd/users.py",
+      "line": 18
+    },
+    {
+      "node": "CTFd.users:private",
+      "kind": "http_route",
+      "label": "@users.route",
+      "file": "CTFd/users.py",
+      "line": 51
+    },
+    {
+      "node": "CTFd.users:public",
+      "kind": "http_route",
+      "label": "@users.route",
+      "file": "CTFd/users.py",
+      "line": 72
+    },
+    {
+      "node": "CTFd.utils.helpers:<module>",
+      "kind": "app",
+      "label": "CTFd/utils/helpers/__init__.py (registers hooks)",
+      "file": "CTFd/utils/helpers/__init__.py",
+      "line": 1
+    },
+    {
+      "node": "CTFd.utils.helpers:env_asset_url_default",
+      "kind": "hook",
+      "label": "@current_app.url_defaults",
+      "file": "CTFd/utils/helpers/__init__.py",
+      "line": 31
+    },
+    {
+      "node": "CTFd.utils.helpers:asset_cache_url_default",
+      "kind": "hook",
+      "label": "@current_app.url_defaults",
+      "file": "CTFd/utils/helpers/__init__.py",
+      "line": 51
+    },
+    {
+      "node": "CTFd.utils.initialization:<module>",
+      "kind": "app",
+      "label": "CTFd/utils/initialization/__init__.py (registers hooks)",
+      "file": "CTFd/utils/initialization/__init__.py",
+      "line": 1
+    },
+    {
+      "node": "CTFd.utils.initialization:init_request_processors.<locals>.force_subdirectory_redirect",
+      "kind": "hook",
+      "label": "@app.before_request",
+      "file": "CTFd/utils/initialization/__init__.py",
+      "line": 213
+    },
+    {
+      "node": "CTFd.utils.initialization:init_request_processors.<locals>.inject_theme",
+      "kind": "hook",
+      "label": "@app.url_defaults",
+      "file": "CTFd/utils/initialization/__init__.py",
+      "line": 220
+    },
+    {
+      "node": "CTFd.utils.initialization:init_request_processors.<locals>.needs_setup",
+      "kind": "hook",
+      "label": "@app.before_request",
+      "file": "CTFd/utils/initialization/__init__.py",
+      "line": 227
+    },
+    {
+      "node": "CTFd.utils.initialization:init_request_processors.<locals>.tracker",
+      "kind": "hook",
+      "label": "@app.before_request",
+      "file": "CTFd/utils/initialization/__init__.py",
+      "line": 253
+    },
+    {
+      "node": "CTFd.utils.initialization:init_request_processors.<locals>.banned",
+      "kind": "hook",
+      "label": "@app.before_request",
+      "file": "CTFd/utils/initialization/__init__.py",
+      "line": 308
+    },
+    {
+      "node": "CTFd.utils.initialization:init_request_processors.<locals>.change_password",
+      "kind": "hook",
+      "label": "@app.before_request",
+      "file": "CTFd/utils/initialization/__init__.py",
+      "line": 334
+    },
+    {
+      "node": "CTFd.utils.initialization:init_request_processors.<locals>.tokens",
+      "kind": "hook",
+      "label": "@app.before_request",
+      "file": "CTFd/utils/initialization/__init__.py",
+      "line": 365
+    },
+    {
+      "node": "CTFd.utils.initialization:init_request_processors.<locals>.csrf",
+      "kind": "hook",
+      "label": "@app.before_request",
+      "file": "CTFd/utils/initialization/__init__.py",
+      "line": 393
+    },
+    {
+      "node": "CTFd.utils.initialization:init_request_processors.<locals>.response_headers",
+      "kind": "hook",
+      "label": "@app.after_request",
+      "file": "CTFd/utils/initialization/__init__.py",
+      "line": 431
+    },
+    {
+      "node": "CTFd.views:<module>",
+      "kind": "app",
+      "label": "CTFd/views.py (registers http routes)",
+      "file": "CTFd/views.py",
+      "line": 1
+    },
+    {
+      "node": "CTFd.views:setup",
+      "kind": "http_route",
+      "label": "@views.route",
+      "file": "CTFd/views.py",
+      "line": 79
+    },
+    {
+      "node": "CTFd.views:integrations",
+      "kind": "http_route",
+      "label": "@views.route",
+      "file": "CTFd/views.py",
+      "line": 307
+    },
+    {
+      "node": "CTFd.views:notifications",
+      "kind": "http_route",
+      "label": "@views.route",
+      "file": "CTFd/views.py",
+      "line": 335
+    },
+    {
+      "node": "CTFd.views:settings",
+      "kind": "http_route",
+      "label": "@views.route",
+      "file": "CTFd/views.py",
+      "line": 342
+    },
+    {
+      "node": "CTFd.views:static_html",
+      "kind": "http_route",
+      "label": "@views.route",
+      "file": "CTFd/views.py",
+      "line": 386
+    },
+    {
+      "node": "CTFd.views:tos",
+      "kind": "http_route",
+      "label": "@views.route",
+      "file": "CTFd/views.py",
+      "line": 403
+    },
+    {
+      "node": "CTFd.views:privacy",
+      "kind": "http_route",
+      "label": "@views.route",
+      "file": "CTFd/views.py",
+      "line": 415
+    },
+    {
+      "node": "CTFd.views:files",
+      "kind": "http_route",
+      "label": "@views.route",
+      "file": "CTFd/views.py",
+      "line": 428
+    },
+    {
+      "node": "CTFd.views:themes",
+      "kind": "http_route",
+      "label": "@views.route",
+      "file": "CTFd/views.py",
+      "line": 530
+    },
+    {
+      "node": "CTFd.views:themes_beta",
+      "kind": "http_route",
+      "label": "@views.route",
+      "file": "CTFd/views.py",
+      "line": 552
+    },
+    {
+      "node": "CTFd.views:healthcheck",
+      "kind": "http_route",
+      "label": "@views.route",
+      "file": "CTFd/views.py",
+      "line": 575
+    },
+    {
+      "node": "CTFd.views:debug",
+      "kind": "http_route",
+      "label": "@views.route",
+      "file": "CTFd/views.py",
+      "line": 584
+    },
+    {
+      "node": "CTFd.views:robots",
+      "kind": "http_route",
+      "label": "@views.route",
+      "file": "CTFd/views.py",
+      "line": 601
+    },
+    {
+      "node": "manage:<module>",
+      "kind": "script",
+      "label": "manage.py (run as script)",
+      "file": "manage.py",
+      "line": 1
+    },
+    {
+      "node": "manage:<main>",
+      "kind": "main",
+      "label": "manage.py: if __name__ == '__main__'",
+      "file": "manage.py",
+      "line": 10
+    },
+    {
+      "node": "populate:<module>",
+      "kind": "script",
+      "label": "populate.py (run as script)",
+      "file": "populate.py",
+      "line": 1
+    },
+    {
+      "node": "populate:<main>",
+      "kind": "main",
+      "label": "populate.py: if __name__ == '__main__'",
+      "file": "populate.py",
+      "line": 146
+    },
+    {
+      "node": "wsgi:<module>",
+      "kind": "script",
+      "label": "wsgi.py (run as script)",
+      "file": "wsgi.py",
+      "line": 1
+    },
+    {
+      "node": "wsgi:<main>",
+      "kind": "main",
+      "label": "wsgi.py: if __name__ == '__main__'",
+      "file": "wsgi.py",
+      "line": 13
+    },
+    {
+      "node": "CTFd:<module>",
+      "kind": "deploy",
+      "label": "docker-entrypoint.sh:33",
+      "file": "CTFd/__init__.py",
+      "line": 1
+    },
+    {
+      "node": "CTFd:create_app",
+      "kind": "deploy",
+      "label": "docker-entrypoint.sh:33",
+      "file": "CTFd/__init__.py",
+      "line": 195
+    },
+    {
+      "node": "serve:<module>",
+      "kind": "deploy",
+      "label": "Makefile:34",
+      "file": "serve.py",
+      "line": 1
+    },
+    {
+      "node": "ping:<module>",
+      "kind": "deploy",
+      "label": "docker-entrypoint.sh:25",
+      "file": "ping.py",
+      "line": 1
+    }
+  ],
+  "test_entry_points": 884,
+  "dependencies": [
+    {
+      "name": "alembic",
+      "version": "1.16.4",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "mako",
+        "sqlalchemy",
+        "typing-extensions"
+      ]
+    },
+    {
+      "name": "aniso8601",
+      "version": "10.0.1",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "async-timeout",
+      "version": "5.0.1",
+      "direct": false,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "attrs",
+      "version": "25.3.0",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "babel",
+      "version": "2.17.0",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "banal",
+      "version": "1.0.6",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "bcrypt",
+      "version": "4.0.1",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "blinker",
+      "version": "1.9.0",
+      "direct": false,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "boto3",
+      "version": "1.43.96",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "botocore",
+        "jmespath",
+        "s3transfer"
+      ]
+    },
+    {
+      "name": "botocore",
+      "version": "1.43.127",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "jmespath",
+        "python-dateutil",
+        "urllib3"
+      ]
+    },
+    {
+      "name": "cachelib",
+      "version": "0.9.0",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "certifi",
+      "version": "2026.10.19",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "cffi",
+      "version": "2.1.1",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "pycparser"
+      ]
+    },
+    {
+      "name": "charset-normalizer",
+      "version": "3.4.3",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "click",
+      "version": "8.2.1",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "colorama"
+      ]
+    },
+    {
+      "name": "cmarkgfm",
+      "version": "2024.11.20",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "cffi"
+      ]
+    },
+    {
+      "name": "colorama",
+      "version": "0.4.6",
+      "direct": false,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "coverage",
+      "version": "7.16.1",
+      "direct": true,
+      "dev": true,
+      "requires": [
+        "tomli"
+      ]
+    },
+    {
+      "name": "cryptography",
+      "version": "50.0.2",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "cffi"
+      ]
+    },
+    {
+      "name": "dataset",
+      "version": "1.6.2",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "alembic",
+        "banal",
+        "sqlalchemy"
+      ]
+    },
+    {
+      "name": "dennis",
+      "version": "1.3.0",
+      "direct": true,
+      "dev": true,
+      "requires": [
+        "click",
+        "polib"
+      ]
+    },
+    {
+      "name": "execnet",
+      "version": "2.1.2",
+      "direct": false,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "faker",
+      "version": "4.18.0",
+      "direct": true,
+      "dev": true,
+      "requires": [
+        "python-dateutil",
+        "text-unidecode"
+      ]
+    },
+    {
+      "name": "flask",
+      "version": "2.2.5",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "click",
+        "itsdangerous",
+        "jinja2",
+        "werkzeug"
+      ]
+    },
+    {
+      "name": "flask-babel",
+      "version": "2.0.0",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "babel",
+        "flask",
+        "jinja2",
+        "pytz"
+      ]
+    },
+    {
+      "name": "flask-caching",
+      "version": "2.4.0",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "cachelib",
+        "flask"
+      ]
+    },
+    {
+      "name": "flask-debugtoolbar",
+      "version": "0.15.1",
+      "direct": true,
+      "dev": true,
+      "requires": [
+        "blinker",
+        "flask",
+        "itsdangerous",
+        "markupsafe",
+        "packaging",
+        "werkzeug"
+      ]
+    },
+    {
+      "name": "flask-httpauth",
+      "version": "4.8.1",
+      "direct": false,
+      "dev": false,
+      "requires": [
+        "flask"
+      ]
+    },
+    {
+      "name": "flask-marshmallow",
+      "version": "0.10.1",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "flask",
+        "marshmallow",
+        "six"
+      ]
+    },
+    {
+      "name": "flask-migrate",
+      "version": "4.0.7",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "alembic",
+        "flask",
+        "flask-sqlalchemy"
+      ]
+    },
+    {
+      "name": "flask-profiler",
+      "version": "1.8.1",
+      "direct": true,
+      "dev": true,
+      "requires": [
+        "flask",
+        "flask-httpauth",
+        "simplejson"
+      ]
+    },
+    {
+      "name": "flask-restx",
+      "version": "1.3.2",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "aniso8601",
+        "flask",
+        "importlib-resources",
+        "jsonschema",
+        "referencing",
+        "werkzeug"
+      ]
+    },
+    {
+      "name": "flask-sqlalchemy",
+      "version": "3.0.5",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "flask",
+        "sqlalchemy"
+      ]
+    },
+    {
+      "name": "freezegun",
+      "version": "1.5.5",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "python-dateutil"
+      ]
+    },
+    {
+      "name": "gevent",
+      "version": "25.9.1",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "cffi",
+        "greenlet",
+        "zope-event",
+        "zope-interface"
+      ]
+    },
+    {
+      "name": "greenlet",
+      "version": "3.2.4",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "gunicorn",
+      "version": "23.0.0",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "packaging"
+      ]
+    },
+    {
+      "name": "idna",
+      "version": "3.20",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "importlib-resources",
+      "version": "6.5.2",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "iniconfig",
+      "version": "2.3.0",
+      "direct": false,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "itsdangerous",
+      "version": "2.2.0",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "jinja2",
+      "version": "3.1.6",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "markupsafe"
+      ]
+    },
+    {
+      "name": "jmespath",
+      "version": "1.0.1",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "jsonschema",
+      "version": "4.25.0",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "attrs",
+        "jsonschema-specifications",
+        "referencing",
+        "rpds-py"
+      ]
+    },
+    {
+      "name": "jsonschema-specifications",
+      "version": "2025.4.1",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "referencing"
+      ]
+    },
+    {
+      "name": "mako",
+      "version": "1.3.12",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "markupsafe"
+      ]
+    },
+    {
+      "name": "markupsafe",
+      "version": "3.0.2",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "marshmallow",
+      "version": "2.21.0",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "marshmallow-sqlalchemy",
+      "version": "0.23.1",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "marshmallow",
+        "sqlalchemy"
+      ]
+    },
+    {
+      "name": "maxminddb",
+      "version": "1.5.4",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "moto",
+      "version": "4.2.14",
+      "direct": true,
+      "dev": true,
+      "requires": [
+        "boto3",
+        "botocore",
+        "cryptography",
+        "jinja2",
+        "python-dateutil",
+        "requests",
+        "responses",
+        "werkzeug",
+        "xmltodict"
+      ]
+    },
+    {
+      "name": "nh3",
+      "version": "0.3.7",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "packaging",
+      "version": "25.0",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "passlib",
+      "version": "1.7.4",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "pillow",
+      "version": "13.0.0",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "pluggy",
+      "version": "1.6.0",
+      "direct": false,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "polib",
+      "version": "1.2.0",
+      "direct": false,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "psycopg2-binary",
+      "version": "2.9.13",
+      "direct": true,
+      "dev": true,
+      "requires": []
+    },
+    {
+      "name": "pycparser",
+      "version": "2.22",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "pydantic",
+      "version": "1.10.26",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "typing-extensions"
+      ]
+    },
+    {
+      "name": "pygments",
+      "version": "2.20.0",
+      "direct": false,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "pymysql",
+      "version": "1.1.1",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "cryptography"
+      ]
+    },
+    {
+      "name": "pynacl",
+      "version": "1.6.2",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "cffi"
+      ]
+    },
+    {
+      "name": "pytest",
+      "version": "8.4.2",
+      "direct": true,
+      "dev": true,
+      "requires": [
+        "colorama",
+        "iniconfig",
+        "packaging",
+        "pluggy",
+        "pygments"
+      ]
+    },
+    {
+      "name": "pytest-cov",
+      "version": "7.1.0",
+      "direct": true,
+      "dev": true,
+      "requires": [
+        "coverage",
+        "pluggy",
+        "pytest"
+      ]
+    },
+    {
+      "name": "pytest-randomly",
+      "version": "4.1.0",
+      "direct": true,
+      "dev": true,
+      "requires": [
+        "pytest"
+      ]
+    },
+    {
+      "name": "pytest-sugar",
+      "version": "1.1.1",
+      "direct": true,
+      "dev": true,
+      "requires": [
+        "pytest",
+        "termcolor"
+      ]
+    },
+    {
+      "name": "pytest-xdist",
+      "version": "3.8.0",
+      "direct": true,
+      "dev": true,
+      "requires": [
+        "execnet",
+        "pytest"
+      ]
+    },
+    {
+      "name": "python-dateutil",
+      "version": "2.9.0.post0",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "six"
+      ]
+    },
+    {
+      "name": "python-dotenv",
+      "version": "0.21.1",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "python-geoacumen-city",
+      "version": "2026.11.20",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "maxminddb"
+      ]
+    },
+    {
+      "name": "pytz",
+      "version": "2025.2",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "pyyaml",
+      "version": "6.0.3",
+      "direct": false,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "redis",
+      "version": "4.6.0",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "async-timeout"
+      ]
+    },
+    {
+      "name": "referencing",
+      "version": "0.36.2",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "attrs",
+        "rpds-py",
+        "typing-extensions"
+      ]
+    },
+    {
+      "name": "requests",
+      "version": "2.34.2",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "certifi",
+        "charset-normalizer",
+        "idna",
+        "urllib3"
+      ]
+    },
+    {
+      "name": "responses",
+      "version": "0.26.2",
+      "direct": false,
+      "dev": false,
+      "requires": [
+        "pyyaml",
+        "requests",
+        "urllib3"
+      ]
+    },
+    {
+      "name": "rpds-py",
+      "version": "0.27.0",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "ruff",
+      "version": "0.16.8",
+      "direct": true,
+      "dev": true,
+      "requires": []
+    },
+    {
+      "name": "s3transfer",
+      "version": "0.19.3",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "botocore"
+      ]
+    },
+    {
+      "name": "setuptools",
+      "version": "83.0.0",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "simplejson",
+      "version": "4.1.1",
+      "direct": false,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "six",
+      "version": "1.17.0",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "sqlalchemy",
+      "version": "1.4.54",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "greenlet"
+      ]
+    },
+    {
+      "name": "sqlalchemy-utils",
+      "version": "0.41.1",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "sqlalchemy"
+      ]
+    },
+    {
+      "name": "tenacity",
+      "version": "9.1.4",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "termcolor",
+      "version": "3.3.0",
+      "direct": false,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "text-unidecode",
+      "version": "1.3",
+      "direct": false,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "tomli",
+      "version": "2.4.1",
+      "direct": false,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "typing-extensions",
+      "version": "4.14.1",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "urllib3",
+      "version": "2.8.0",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "werkzeug",
+      "version": "2.2.3",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "markupsafe"
+      ]
+    },
+    {
+      "name": "wtforms",
+      "version": "2.3.3",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "markupsafe"
+      ]
+    },
+    {
+      "name": "xmltodict",
+      "version": "1.0.4",
+      "direct": false,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "zope-event",
+      "version": "5.1.1",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "setuptools"
+      ]
+    },
+    {
+      "name": "zope-interface",
+      "version": "7.2",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "setuptools"
+      ]
+    }
+  ],
+  "dependency_graph": true,
+  "warnings": [
+    "OSV API unavailable (URLError); used PyPI JSON advisories"
+  ],
+  "stats": {
+    "modules": 358,
+    "library_modules": 0,
+    "functions": 1819,
+    "classes": 372,
+    "nodes_reached": 1604,
+    "edges_computed": 74004,
+    "dependencies": 96,
+    "vulnerable_dependencies": 5,
+    "parse_errors": 0,
+    "timings": {
+      "dependencies": 0.026,
+      "advisories": 1.083,
+      "parse": 0.643,
+      "reachability": 0.328,
+      "total": 2.08
+    },
+    "source": "pypi",
+    "deploy_files": [
+      "Dockerfile",
+      "docker-compose.yml",
+      "Makefile",
+      "prepare.sh",
+      "docker-entrypoint.sh",
+      "scripts/install_docker.sh"
+    ],
+    "dependency_graph": true
+  }
+}

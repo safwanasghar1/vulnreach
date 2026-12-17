@@ -1,0 +1,48 @@
+[build-system]
+requires = ["hatchling>=1.21"]
+build-backend = "hatchling.build"
+
+[project]
+name = "vulnreach"
+version = "0.1.0"
+description = "Reachability-aware vulnerability triage for Python: separates exploitable-path alerts from dependency noise."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Safwan" }]
+keywords = ["security", "sca", "reachability", "call-graph", "osv", "vulnerability", "github-action"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+    "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = [
+    "packaging>=23.0",
+]
+
+[project.optional-dependencies]
+pip-audit = ["pip-audit>=2.7"]
+dev = ["pytest>=8", "pytest-cov>=5", "ruff>=0.5"]
+
+[project.scripts]
+vulnreach = "vulnreach.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/vulnreach"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+norecursedirs = ["fixtures", ".*", "build", "dist"]
+
+[tool.ruff]
+extend-exclude = ["tests/fixtures", "benchmark/work"]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501"]

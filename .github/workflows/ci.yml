@@ -1,0 +1,42 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install -e ".[dev]"
+      - run: ruff check src tests benchmark
+      - run: pytest --cov=vulnreach --cov-report=term-missing
+
+  action:
+    # Dogfood: run the Docker action against the bundled vulnerable demo app.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: vr
+        uses: ./
+        with:
+          path: tests/fixtures/demo_app
+          compare-base: "false"
+          comment: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && 'update' || 'off' }}
+      - name: Check outputs
+        run: |
+          echo "reachable=${{ steps.vr.outputs.reachable }} unreachable=${{ steps.vr.outputs.unreachable }}"
+          test "${{ steps.vr.outputs.reachable }}" -ge 1
+          test "${{ steps.vr.outputs.unreachable }}" -ge 1

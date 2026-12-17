@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.6.0",
+  "id": "GHSA-w3h3-4rj7-4ph4",
+  "aliases": [
+    "CVE-2024-1135",
+    "PYSEC-2026-1434"
+  ],
+  "summary": null,
+  "details": "Gunicorn fails to properly validate Transfer-Encoding headers, leading to HTTP Request Smuggling (HRS) vulnerabilities. By crafting requests with conflicting Transfer-Encoding headers, attackers can bypass security restrictions and access restricted endpoints. This issue is due to Gunicorn's handling of Transfer-Encoding headers, where it incorrectly processes requests with multiple, conflicting Transfer-Encoding headers, treating them as chunked regardless of the final encoding specified. This vulnerability has been shown to allow access to endpoints restricted by gunicorn. This issue has bee",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "gunicorn"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "22.0.0"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://osv.dev/vulnerability/GHSA-w3h3-4rj7-4ph4"
+    }
+  ]
+}

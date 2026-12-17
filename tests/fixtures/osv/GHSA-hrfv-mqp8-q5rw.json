@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.6.0",
+  "id": "GHSA-hrfv-mqp8-q5rw",
+  "aliases": [
+    "CVE-2023-46136",
+    "PYSEC-2023-221"
+  ],
+  "summary": null,
+  "details": "Werkzeug multipart data parser needs to find a boundary that may be between consecutive chunks. That's why parsing is based on looking for newline characters. Unfortunately, code looking for partial boundary in the buffer is written inefficiently, so if we upload a file that starts with CR or LF and then is followed by megabytes of data without these characters: all of these bytes are appended chunk by chunk into internal bytearray and lookup for boundary is performed on growing buffer.\n\nThis allows an attacker to cause a denial of service by sending crafted multipart data to an endpoint that ",
+  "affected": [
+    {
+      "package": {
+        "ecosystem": "PyPI",
+        "name": "werkzeug"
+      },
+      "ranges": [
+        {
+          "type": "ECOSYSTEM",
+          "events": [
+            {
+              "introduced": "0"
+            },
+            {
+              "fixed": "3.0.1"
+            },
+            {
+              "fixed": "2.3.8"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "type": "ADVISORY",
+      "url": "https://osv.dev/vulnerability/GHSA-hrfv-mqp8-q5rw"
+    }
+  ]
+}

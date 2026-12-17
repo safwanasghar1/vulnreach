@@ -1,0 +1,11 @@
+.git
+.github
+tests
+benchmark
+examples
+docs
+**/__pycache__
+*.egg-info
+.pytest_cache
+.ruff_cache
+.vulnreach

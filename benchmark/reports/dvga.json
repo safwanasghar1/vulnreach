@@ -1,0 +1,4870 @@
+{
+  "tool": {
+    "name": "vulnreach",
+    "version": "0.1.0"
+  },
+  "generated_at": "2026-12-17T19:22:14+00:00",
+  "root": "dvga",
+  "summary": {
+    "total_alerts": 56,
+    "reachable": 29,
+    "uncertain": 2,
+    "unreachable": 25,
+    "noise_reduction_pct": 44.6,
+    "vulnerable_packages": 13,
+    "packages_by_status": {
+      "reachable": 5,
+      "uncertain": 1,
+      "unreachable": 8
+    },
+    "new_in_pr": 0,
+    "entry_points": 19,
+    "mode": "app"
+  },
+  "findings": [
+    {
+      "id": "GHSA-68rp-wp8r-4726",
+      "display_id": "GHSA-68rp-wp8r-4726",
+      "aliases": [
+        "CVE-2026-27205",
+        "PYSEC-2026-2151"
+      ],
+      "package": "flask",
+      "package_display": "Flask",
+      "version": "2.2.2",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "When the `session` object is accessed, Flask should set the `Vary: Cookie` header. This instructs caches not to cache the response, as it may contain information specific to a logged in user. This is handled in most cases, but some forms of\u2026",
+      "fixed_versions": [
+        "3.1.3"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-68rp-wp8r-4726",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "high",
+      "explanation": "Reachable from app `app.py: app = flask.Flask()`: 1 hop(s) to `flask.Flask`.",
+      "entry_point": "app.py: app = flask.Flask()",
+      "path": [
+        {
+          "node": "app:<module>",
+          "display": "app.py (module)",
+          "file": "app.py",
+          "line": 9,
+          "def_line": 1,
+          "edge": "call"
+        },
+        {
+          "node": "ext:flask.Flask",
+          "display": "flask.Flask()",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [
+        {
+          "file": "app.py",
+          "line": 5,
+          "kind": "import",
+          "symbol": "flask",
+          "scope": "app.py (module)",
+          "test": false
+        },
+        {
+          "file": "app.py",
+          "line": 9,
+          "kind": "call",
+          "symbol": "flask.Flask",
+          "scope": "app.py (module)",
+          "test": false
+        },
+        {
+          "file": "app.py",
+          "line": 10,
+          "kind": "ref",
+          "symbol": "flask.Flask",
+          "scope": "app.py (module)",
+          "test": false
+        },
+        {
+          "file": "app.py",
+          "line": 11,
+          "kind": "ref",
+          "symbol": "flask.Flask.config",
+          "scope": "app.py (module)",
+          "test": false
+        },
+        {
+          "file": "app.py",
+          "line": 35,
+          "kind": "ref",
+          "symbol": "flask.Flask",
+          "scope": "app.py:__main__",
+          "test": false
+        },
+        {
+          "file": "setup.py",
+          "line": 60,
+          "kind": "call",
+          "symbol": "flask.Flask.app_context",
+          "scope": "setup.py:pump_db()",
+          "test": false
+        },
+        {
+          "file": "core/middleware.py",
+          "line": 3,
+          "kind": "import",
+          "symbol": "flask",
+          "scope": "core/middleware.py (module)",
+          "test": false
+        },
+        {
+          "file": "core/middleware.py",
+          "line": 122,
+          "kind": "call",
+          "symbol": "flask.request.cookies.get",
+          "scope": "core/middleware.py:IGQLProtectionMiddleware.resolve()",
+          "test": false
+        }
+      ],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-m2qf-hxjv-5gpq",
+      "display_id": "GHSA-m2qf-hxjv-5gpq",
+      "aliases": [
+        "CVE-2023-30861",
+        "PYSEC-2023-62"
+      ],
+      "package": "flask",
+      "package_display": "Flask",
+      "version": "2.2.2",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "When all of the following conditions are met, a response containing data intended for one client may be cached and subsequently sent by a proxy to other clients. If the proxy also caches `Set-Cookie` headers, it may send one client's `sessi\u2026",
+      "fixed_versions": [
+        "2.3.2",
+        "2.2.5"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-m2qf-hxjv-5gpq",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "high",
+      "explanation": "Reachable from app `app.py: app = flask.Flask()`: 1 hop(s) to `flask.Flask`.",
+      "entry_point": "app.py: app = flask.Flask()",
+      "path": [
+        {
+          "node": "app:<module>",
+          "display": "app.py (module)",
+          "file": "app.py",
+          "line": 9,
+          "def_line": 1,
+          "edge": "call"
+        },
+        {
+          "node": "ext:flask.Flask",
+          "display": "flask.Flask()",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [
+        {
+          "file": "app.py",
+          "line": 5,
+          "kind": "import",
+          "symbol": "flask",
+          "scope": "app.py (module)",
+          "test": false
+        },
+        {
+          "file": "app.py",
+          "line": 9,
+          "kind": "call",
+          "symbol": "flask.Flask",
+          "scope": "app.py (module)",
+          "test": false
+        },
+        {
+          "file": "app.py",
+          "line": 10,
+          "kind": "ref",
+          "symbol": "flask.Flask",
+          "scope": "app.py (module)",
+          "test": false
+        },
+        {
+          "file": "app.py",
+          "line": 11,
+          "kind": "ref",
+          "symbol": "flask.Flask.config",
+          "scope": "app.py (module)",
+          "test": false
+        },
+        {
+          "file": "app.py",
+          "line": 35,
+          "kind": "ref",
+          "symbol": "flask.Flask",
+          "scope": "app.py:__main__",
+          "test": false
+        },
+        {
+          "file": "setup.py",
+          "line": 60,
+          "kind": "call",
+          "symbol": "flask.Flask.app_context",
+          "scope": "setup.py:pump_db()",
+          "test": false
+        },
+        {
+          "file": "core/middleware.py",
+          "line": 3,
+          "kind": "import",
+          "symbol": "flask",
+          "scope": "core/middleware.py (module)",
+          "test": false
+        },
+        {
+          "file": "core/middleware.py",
+          "line": 122,
+          "kind": "call",
+          "symbol": "flask.request.cookies.get",
+          "scope": "core/middleware.py:IGQLProtectionMiddleware.resolve()",
+          "test": false
+        }
+      ],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-x7m3-jprg-wc5g",
+      "display_id": "GHSA-x7m3-jprg-wc5g",
+      "aliases": [
+        "CVE-2023-41419",
+        "PYSEC-2023-177"
+      ],
+      "package": "gevent",
+      "package_display": "gevent",
+      "version": "22.10.2",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "An issue in Gevent before version 23.9.0 allows a remote attacker to escalate privileges via a crafted script to the WSGIServer component.",
+      "fixed_versions": [
+        "23.9.0"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-x7m3-jprg-wc5g",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "high",
+      "explanation": "Reachable from main `app.py: if __name__ == '__main__'`: 1 hop(s) to `gevent.pywsgi.WSGIServer`.",
+      "entry_point": "app.py: if __name__ == '__main__'",
+      "path": [
+        {
+          "node": "app:<main>",
+          "display": "app.py:__main__",
+          "file": "app.py",
+          "line": 35,
+          "def_line": 25,
+          "edge": "call"
+        },
+        {
+          "node": "ext:gevent.pywsgi.WSGIServer",
+          "display": "gevent.pywsgi.WSGIServer()",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [
+        {
+          "file": "app.py",
+          "line": 31,
+          "kind": "import",
+          "symbol": "gevent",
+          "scope": "app.py:__main__",
+          "test": false
+        },
+        {
+          "file": "app.py",
+          "line": 35,
+          "kind": "call",
+          "symbol": "gevent.pywsgi.WSGIServer",
+          "scope": "app.py:__main__",
+          "test": false
+        },
+        {
+          "file": "app.py",
+          "line": 37,
+          "kind": "call",
+          "symbol": "gevent.pywsgi.WSGIServer.serve_forever",
+          "scope": "app.py:__main__",
+          "test": false
+        }
+      ],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-gmj6-6f8f-6699",
+      "display_id": "GHSA-gmj6-6f8f-6699",
+      "aliases": [
+        "CVE-2024-56201",
+        "PYSEC-2026-1472"
+      ],
+      "package": "jinja2",
+      "package_display": "Jinja2",
+      "version": "3.1.2",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "A bug in the Jinja compiler allows an attacker that controls both the content and filename of a template to execute arbitrary Python code, regardless of if Jinja's sandbox is used.",
+      "fixed_versions": [
+        "3.1.5"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-gmj6-6f8f-6699",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "transitive_path",
+      "confidence": "medium",
+      "explanation": "Transitively reachable: your code uses `flask`, which depends on `jinja2` (flask \u2192 jinja2).",
+      "entry_point": "app.py: app = flask.Flask()",
+      "path": [
+        {
+          "node": "app:<module>",
+          "display": "app.py (module)",
+          "file": "app.py",
+          "line": 9,
+          "def_line": 1,
+          "edge": "call"
+        },
+        {
+          "node": "ext:flask.Flask",
+          "display": "flask.Flask()",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        },
+        {
+          "node": "dep:flask \u2192 jinja2",
+          "display": "flask \u2192 jinja2 (dependency chain)",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": "dependency"
+        }
+      ],
+      "via": [
+        "flask",
+        "jinja2"
+      ],
+      "dynamic_sites": [],
+      "usage_sites": [],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-h5c8-rqwp-cp95",
+      "display_id": "GHSA-h5c8-rqwp-cp95",
+      "aliases": [
+        "CVE-2024-22195",
+        "PYSEC-2026-1473"
+      ],
+      "package": "jinja2",
+      "package_display": "Jinja2",
+      "version": "3.1.2",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "The `xmlattr` filter in affected versions of Jinja accepts keys containing spaces. XML/HTML attributes cannot contain spaces, as each would then be interpreted as a separate attribute. If an application accepts keys (as opposed to only valu\u2026",
+      "fixed_versions": [
+        "3.1.3"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-h5c8-rqwp-cp95",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "transitive_path",
+      "confidence": "medium",
+      "explanation": "Transitively reachable: your code uses `flask`, which depends on `jinja2` (flask \u2192 jinja2).",
+      "entry_point": "app.py: app = flask.Flask()",
+      "path": [
+        {
+          "node": "app:<module>",
+          "display": "app.py (module)",
+          "file": "app.py",
+          "line": 9,
+          "def_line": 1,
+          "edge": "call"
+        },
+        {
+          "node": "ext:flask.Flask",
+          "display": "flask.Flask()",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        },
+        {
+          "node": "dep:flask \u2192 jinja2",
+          "display": "flask \u2192 jinja2 (dependency chain)",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": "dependency"
+        }
+      ],
+      "via": [
+        "flask",
+        "jinja2"
+      ],
+      "dynamic_sites": [],
+      "usage_sites": [],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-h75v-3vvj-5mfj",
+      "display_id": "GHSA-h75v-3vvj-5mfj",
+      "aliases": [
+        "CVE-2024-34064",
+        "PYSEC-2026-1474"
+      ],
+      "package": "jinja2",
+      "package_display": "Jinja2",
+      "version": "3.1.2",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "The `xmlattr` filter in affected versions of Jinja accepts keys containing non-attribute characters. XML/HTML attributes cannot contain spaces, `/`, `>`, or `=`, as each would then be interpreted as starting a separate attribute. If an appl\u2026",
+      "fixed_versions": [
+        "3.1.4"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-h75v-3vvj-5mfj",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "transitive_path",
+      "confidence": "medium",
+      "explanation": "Transitively reachable: your code uses `flask`, which depends on `jinja2` (flask \u2192 jinja2).",
+      "entry_point": "app.py: app = flask.Flask()",
+      "path": [
+        {
+          "node": "app:<module>",
+          "display": "app.py (module)",
+          "file": "app.py",
+          "line": 9,
+          "def_line": 1,
+          "edge": "call"
+        },
+        {
+          "node": "ext:flask.Flask",
+          "display": "flask.Flask()",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        },
+        {
+          "node": "dep:flask \u2192 jinja2",
+          "display": "flask \u2192 jinja2 (dependency chain)",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": "dependency"
+        }
+      ],
+      "via": [
+        "flask",
+        "jinja2"
+      ],
+      "dynamic_sites": [],
+      "usage_sites": [],
+      "baseline": null
+    },
+    {
+      "id": "PYSEC-2025-183",
+      "display_id": "CVE-2025-45768",
+      "aliases": [
+        "CVE-2025-45768"
+      ],
+      "package": "pyjwt",
+      "package_display": "PyJWT",
+      "version": "2.0.1",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "pyjwt v2.10.1 was discovered to contain weak encryption. NOTE: this is disputed by the Supplier because the key length is chosen by the application that uses the library (admittedly, library users may benefit from a minimum value and a mech\u2026",
+      "fixed_versions": [],
+      "url": "https://osv.dev/vulnerability/PYSEC-2025-183",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "medium",
+      "explanation": "Reachable from app `core/views.py (registers http routes)`: 4 hop(s) to `jwt.decode`.",
+      "entry_point": "core/views.py (registers http routes)",
+      "path": [
+        {
+          "node": "core.views:<module>",
+          "display": "core/views.py (module)",
+          "file": "core/views.py",
+          "line": 477,
+          "def_line": 1,
+          "edge": "ref"
+        },
+        {
+          "node": "core.views:Query",
+          "display": "core/views.py:Query",
+          "file": "core/views.py",
+          "line": 269,
+          "def_line": 269,
+          "edge": "framework"
+        },
+        {
+          "node": "core.views:Query.resolve_me",
+          "display": "core/views.py:Query.resolve_me()",
+          "file": "core/views.py",
+          "line": 286,
+          "def_line": 283,
+          "edge": "call"
+        },
+        {
+          "node": "core.helpers:get_identity",
+          "display": "core/helpers.py:get_identity()",
+          "file": "core/helpers.py",
+          "line": 21,
+          "def_line": 20,
+          "edge": "call"
+        },
+        {
+          "node": "ext:jwt.decode",
+          "display": "jwt.decode()",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [
+        {
+          "file": "core/helpers.py",
+          "line": 5,
+          "kind": "import",
+          "symbol": "jwt",
+          "scope": "core/helpers.py (module)",
+          "test": false
+        },
+        {
+          "file": "core/helpers.py",
+          "line": 21,
+          "kind": "call",
+          "symbol": "jwt.decode",
+          "scope": "core/helpers.py:get_identity()",
+          "test": false
+        },
+        {
+          "file": "core/helpers.py",
+          "line": 21,
+          "kind": "call",
+          "symbol": "jwt.decode.get",
+          "scope": "core/helpers.py:get_identity()",
+          "test": false
+        }
+      ],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-2gx3-rcp4-g85q",
+      "display_id": "GHSA-2gx3-rcp4-g85q",
+      "aliases": [
+        "CVE-2026-101917",
+        "PYSEC-2026-4140"
+      ],
+      "package": "pyjwt",
+      "package_display": "PyJWT",
+      "version": "2.0.1",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "CVE-2026-48524 (GHSA-fhv5-28vv-h8m8, \"PyJWKClient unbounded JWKS endpoint requests via attacker-controlled kid values (DoS)\") was fixed in 2.13.0 by stopping fetch_data() from clearing the cache on a fetch error. That closed one amplificati\u2026",
+      "fixed_versions": [
+        "2.14.0"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-2gx3-rcp4-g85q",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "medium",
+      "explanation": "Reachable from app `core/views.py (registers http routes)`: 4 hop(s) to `jwt.decode`.",
+      "entry_point": "core/views.py (registers http routes)",
+      "path": [
+        {
+          "node": "core.views:<module>",
+          "display": "core/views.py (module)",
+          "file": "core/views.py",
+          "line": 477,
+          "def_line": 1,
+          "edge": "ref"
+        },
+        {
+          "node": "core.views:Query",
+          "display": "core/views.py:Query",
+          "file": "core/views.py",
+          "line": 269,
+          "def_line": 269,
+          "edge": "framework"
+        },
+        {
+          "node": "core.views:Query.resolve_me",
+          "display": "core/views.py:Query.resolve_me()",
+          "file": "core/views.py",
+          "line": 286,
+          "def_line": 283,
+          "edge": "call"
+        },
+        {
+          "node": "core.helpers:get_identity",
+          "display": "core/helpers.py:get_identity()",
+          "file": "core/helpers.py",
+          "line": 21,
+          "def_line": 20,
+          "edge": "call"
+        },
+        {
+          "node": "ext:jwt.decode",
+          "display": "jwt.decode()",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [
+        {
+          "file": "core/helpers.py",
+          "line": 5,
+          "kind": "import",
+          "symbol": "jwt",
+          "scope": "core/helpers.py (module)",
+          "test": false
+        },
+        {
+          "file": "core/helpers.py",
+          "line": 21,
+          "kind": "call",
+          "symbol": "jwt.decode",
+          "scope": "core/helpers.py:get_identity()",
+          "test": false
+        },
+        {
+          "file": "core/helpers.py",
+          "line": 21,
+          "kind": "call",
+          "symbol": "jwt.decode.get",
+          "scope": "core/helpers.py:get_identity()",
+          "test": false
+        }
+      ],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-42vr-xj54-vc7v",
+      "display_id": "GHSA-42vr-xj54-vc7v",
+      "aliases": [
+        "CVE-2026-101918",
+        "PYSEC-2026-4141"
+      ],
+      "package": "pyjwt",
+      "package_display": "PyJWT",
+      "version": "2.0.1",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "`PyJWKClient.get_signing_key_from_jwt(token)` \u2014 the first step of the JWKS",
+      "fixed_versions": [
+        "2.15.0"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-42vr-xj54-vc7v",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "medium",
+      "explanation": "Reachable from app `core/views.py (registers http routes)`: 4 hop(s) to `jwt.decode`.",
+      "entry_point": "core/views.py (registers http routes)",
+      "path": [
+        {
+          "node": "core.views:<module>",
+          "display": "core/views.py (module)",
+          "file": "core/views.py",
+          "line": 477,
+          "def_line": 1,
+          "edge": "ref"
+        },
+        {
+          "node": "core.views:Query",
+          "display": "core/views.py:Query",
+          "file": "core/views.py",
+          "line": 269,
+          "def_line": 269,
+          "edge": "framework"
+        },
+        {
+          "node": "core.views:Query.resolve_me",
+          "display": "core/views.py:Query.resolve_me()",
+          "file": "core/views.py",
+          "line": 286,
+          "def_line": 283,
+          "edge": "call"
+        },
+        {
+          "node": "core.helpers:get_identity",
+          "display": "core/helpers.py:get_identity()",
+          "file": "core/helpers.py",
+          "line": 21,
+          "def_line": 20,
+          "edge": "call"
+        },
+        {
+          "node": "ext:jwt.decode",
+          "display": "jwt.decode()",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [
+        {
+          "file": "core/helpers.py",
+          "line": 5,
+          "kind": "import",
+          "symbol": "jwt",
+          "scope": "core/helpers.py (module)",
+          "test": false
+        },
+        {
+          "file": "core/helpers.py",
+          "line": 21,
+          "kind": "call",
+          "symbol": "jwt.decode",
+          "scope": "core/helpers.py:get_identity()",
+          "test": false
+        },
+        {
+          "file": "core/helpers.py",
+          "line": 21,
+          "kind": "call",
+          "symbol": "jwt.decode.get",
+          "scope": "core/helpers.py:get_identity()",
+          "test": false
+        }
+      ],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-752w-5fwx-jx9f",
+      "display_id": "GHSA-752w-5fwx-jx9f",
+      "aliases": [
+        "CVE-2026-32597",
+        "PYSEC-2026-120"
+      ],
+      "package": "pyjwt",
+      "package_display": "PyJWT",
+      "version": "2.0.1",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "PyJWT does not validate the `crit` (Critical) Header Parameter defined in",
+      "fixed_versions": [
+        "2.12.0"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-752w-5fwx-jx9f",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "medium",
+      "explanation": "Reachable from app `core/views.py (registers http routes)`: 4 hop(s) to `jwt.decode`.",
+      "entry_point": "core/views.py (registers http routes)",
+      "path": [
+        {
+          "node": "core.views:<module>",
+          "display": "core/views.py (module)",
+          "file": "core/views.py",
+          "line": 477,
+          "def_line": 1,
+          "edge": "ref"
+        },
+        {
+          "node": "core.views:Query",
+          "display": "core/views.py:Query",
+          "file": "core/views.py",
+          "line": 269,
+          "def_line": 269,
+          "edge": "framework"
+        },
+        {
+          "node": "core.views:Query.resolve_me",
+          "display": "core/views.py:Query.resolve_me()",
+          "file": "core/views.py",
+          "line": 286,
+          "def_line": 283,
+          "edge": "call"
+        },
+        {
+          "node": "core.helpers:get_identity",
+          "display": "core/helpers.py:get_identity()",
+          "file": "core/helpers.py",
+          "line": 21,
+          "def_line": 20,
+          "edge": "call"
+        },
+        {
+          "node": "ext:jwt.decode",
+          "display": "jwt.decode()",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [
+        {
+          "file": "core/helpers.py",
+          "line": 5,
+          "kind": "import",
+          "symbol": "jwt",
+          "scope": "core/helpers.py (module)",
+          "test": false
+        },
+        {
+          "file": "core/helpers.py",
+          "line": 21,
+          "kind": "call",
+          "symbol": "jwt.decode",
+          "scope": "core/helpers.py:get_identity()",
+          "test": false
+        },
+        {
+          "file": "core/helpers.py",
+          "line": 21,
+          "kind": "call",
+          "symbol": "jwt.decode.get",
+          "scope": "core/helpers.py:get_identity()",
+          "test": false
+        }
+      ],
+      "baseline": null
+    },
+    {
+      "id": "PYSEC-2026-175",
+      "display_id": "GHSA-993g-76c3-p5m4",
+      "aliases": [
+        "CVE-2026-48522",
+        "GHSA-993g-76c3-p5m4"
+      ],
+      "package": "pyjwt",
+      "package_display": "PyJWT",
+      "version": "2.0.1",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "PyJWT is a JSON Web Token implementation in Python. Prior to 2.13.0, PyJWKClient passes its uri argument directly to urllib.request.urlopen() which uses Python stdlib's default OpenerDirector registering HTTPHandler, HTTPSHandler, FTPHandle\u2026",
+      "fixed_versions": [
+        "2.13.0"
+      ],
+      "url": "https://osv.dev/vulnerability/PYSEC-2026-175",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "medium",
+      "explanation": "Reachable from app `core/views.py (registers http routes)`: 4 hop(s) to `jwt.decode`.",
+      "entry_point": "core/views.py (registers http routes)",
+      "path": [
+        {
+          "node": "core.views:<module>",
+          "display": "core/views.py (module)",
+          "file": "core/views.py",
+          "line": 477,
+          "def_line": 1,
+          "edge": "ref"
+        },
+        {
+          "node": "core.views:Query",
+          "display": "core/views.py:Query",
+          "file": "core/views.py",
+          "line": 269,
+          "def_line": 269,
+          "edge": "framework"
+        },
+        {
+          "node": "core.views:Query.resolve_me",
+          "display": "core/views.py:Query.resolve_me()",
+          "file": "core/views.py",
+          "line": 286,
+          "def_line": 283,
+          "edge": "call"
+        },
+        {
+          "node": "core.helpers:get_identity",
+          "display": "core/helpers.py:get_identity()",
+          "file": "core/helpers.py",
+          "line": 21,
+          "def_line": 20,
+          "edge": "call"
+        },
+        {
+          "node": "ext:jwt.decode",
+          "display": "jwt.decode()",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [
+        {
+          "file": "core/helpers.py",
+          "line": 5,
+          "kind": "import",
+          "symbol": "jwt",
+          "scope": "core/helpers.py (module)",
+          "test": false
+        },
+        {
+          "file": "core/helpers.py",
+          "line": 21,
+          "kind": "call",
+          "symbol": "jwt.decode",
+          "scope": "core/helpers.py:get_identity()",
+          "test": false
+        },
+        {
+          "file": "core/helpers.py",
+          "line": 21,
+          "kind": "call",
+          "symbol": "jwt.decode.get",
+          "scope": "core/helpers.py:get_identity()",
+          "test": false
+        }
+      ],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-9v7f-9g4p-ffgj",
+      "display_id": "GHSA-9v7f-9g4p-ffgj",
+      "aliases": [
+        "CVE-2026-102267",
+        "PYSEC-2026-4144"
+      ],
+      "package": "pyjwt",
+      "package_display": "PyJWT",
+      "version": "2.0.1",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "PyJWT 2.13.0 `PyJWKClient` followed HTTP redirects while fetching a JWKS,",
+      "fixed_versions": [
+        "2.14.0"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-9v7f-9g4p-ffgj",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "medium",
+      "explanation": "Reachable from app `core/views.py (registers http routes)`: 4 hop(s) to `jwt.decode`.",
+      "entry_point": "core/views.py (registers http routes)",
+      "path": [
+        {
+          "node": "core.views:<module>",
+          "display": "core/views.py (module)",
+          "file": "core/views.py",
+          "line": 477,
+          "def_line": 1,
+          "edge": "ref"
+        },
+        {
+          "node": "core.views:Query",
+          "display": "core/views.py:Query",
+          "file": "core/views.py",
+          "line": 269,
+          "def_line": 269,
+          "edge": "framework"
+        },
+        {
+          "node": "core.views:Query.resolve_me",
+          "display": "core/views.py:Query.resolve_me()",
+          "file": "core/views.py",
+          "line": 286,
+          "def_line": 283,
+          "edge": "call"
+        },
+        {
+          "node": "core.helpers:get_identity",
+          "display": "core/helpers.py:get_identity()",
+          "file": "core/helpers.py",
+          "line": 21,
+          "def_line": 20,
+          "edge": "call"
+        },
+        {
+          "node": "ext:jwt.decode",
+          "display": "jwt.decode()",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [
+        {
+          "file": "core/helpers.py",
+          "line": 5,
+          "kind": "import",
+          "symbol": "jwt",
+          "scope": "core/helpers.py (module)",
+          "test": false
+        },
+        {
+          "file": "core/helpers.py",
+          "line": 21,
+          "kind": "call",
+          "symbol": "jwt.decode",
+          "scope": "core/helpers.py:get_identity()",
+          "test": false
+        },
+        {
+          "file": "core/helpers.py",
+          "line": 21,
+          "kind": "call",
+          "symbol": "jwt.decode.get",
+          "scope": "core/helpers.py:get_identity()",
+          "test": false
+        }
+      ],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-ffc3-869f-jxw9",
+      "display_id": "GHSA-ffc3-869f-jxw9",
+      "aliases": [
+        "CVE-2026-102268",
+        "PYSEC-2026-4145"
+      ],
+      "package": "pyjwt",
+      "package_display": "PyJWT",
+      "version": "2.0.1",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "Prerequisites** (both conditions must hold; both are deployment properties, not attacker-controlled at request time):",
+      "fixed_versions": [
+        "2.14.0"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-ffc3-869f-jxw9",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "medium",
+      "explanation": "Reachable from app `core/views.py (registers http routes)`: 4 hop(s) to `jwt.decode`.",
+      "entry_point": "core/views.py (registers http routes)",
+      "path": [
+        {
+          "node": "core.views:<module>",
+          "display": "core/views.py (module)",
+          "file": "core/views.py",
+          "line": 477,
+          "def_line": 1,
+          "edge": "ref"
+        },
+        {
+          "node": "core.views:Query",
+          "display": "core/views.py:Query",
+          "file": "core/views.py",
+          "line": 269,
+          "def_line": 269,
+          "edge": "framework"
+        },
+        {
+          "node": "core.views:Query.resolve_me",
+          "display": "core/views.py:Query.resolve_me()",
+          "file": "core/views.py",
+          "line": 286,
+          "def_line": 283,
+          "edge": "call"
+        },
+        {
+          "node": "core.helpers:get_identity",
+          "display": "core/helpers.py:get_identity()",
+          "file": "core/helpers.py",
+          "line": 21,
+          "def_line": 20,
+          "edge": "call"
+        },
+        {
+          "node": "ext:jwt.decode",
+          "display": "jwt.decode()",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [
+        {
+          "file": "core/helpers.py",
+          "line": 5,
+          "kind": "import",
+          "symbol": "jwt",
+          "scope": "core/helpers.py (module)",
+          "test": false
+        },
+        {
+          "file": "core/helpers.py",
+          "line": 21,
+          "kind": "call",
+          "symbol": "jwt.decode",
+          "scope": "core/helpers.py:get_identity()",
+          "test": false
+        },
+        {
+          "file": "core/helpers.py",
+          "line": 21,
+          "kind": "call",
+          "symbol": "jwt.decode.get",
+          "scope": "core/helpers.py:get_identity()",
+          "test": false
+        }
+      ],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-ffqj-6fqr-9h24",
+      "display_id": "GHSA-ffqj-6fqr-9h24",
+      "aliases": [
+        "CVE-2022-29217",
+        "PYSEC-2022-202"
+      ],
+      "package": "pyjwt",
+      "package_display": "PyJWT",
+      "version": "2.0.1",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "_What kind of vulnerability is it? Who is impacted?_",
+      "fixed_versions": [
+        "2.4.0"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-ffqj-6fqr-9h24",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "medium",
+      "explanation": "Reachable from app `core/views.py (registers http routes)`: 4 hop(s) to `jwt.decode`.",
+      "entry_point": "core/views.py (registers http routes)",
+      "path": [
+        {
+          "node": "core.views:<module>",
+          "display": "core/views.py (module)",
+          "file": "core/views.py",
+          "line": 477,
+          "def_line": 1,
+          "edge": "ref"
+        },
+        {
+          "node": "core.views:Query",
+          "display": "core/views.py:Query",
+          "file": "core/views.py",
+          "line": 269,
+          "def_line": 269,
+          "edge": "framework"
+        },
+        {
+          "node": "core.views:Query.resolve_me",
+          "display": "core/views.py:Query.resolve_me()",
+          "file": "core/views.py",
+          "line": 286,
+          "def_line": 283,
+          "edge": "call"
+        },
+        {
+          "node": "core.helpers:get_identity",
+          "display": "core/helpers.py:get_identity()",
+          "file": "core/helpers.py",
+          "line": 21,
+          "def_line": 20,
+          "edge": "call"
+        },
+        {
+          "node": "ext:jwt.decode",
+          "display": "jwt.decode()",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [
+        {
+          "file": "core/helpers.py",
+          "line": 5,
+          "kind": "import",
+          "symbol": "jwt",
+          "scope": "core/helpers.py (module)",
+          "test": false
+        },
+        {
+          "file": "core/helpers.py",
+          "line": 21,
+          "kind": "call",
+          "symbol": "jwt.decode",
+          "scope": "core/helpers.py:get_identity()",
+          "test": false
+        },
+        {
+          "file": "core/helpers.py",
+          "line": 21,
+          "kind": "call",
+          "symbol": "jwt.decode.get",
+          "scope": "core/helpers.py:get_identity()",
+          "test": false
+        }
+      ],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-fhv5-28vv-h8m8",
+      "display_id": "GHSA-fhv5-28vv-h8m8",
+      "aliases": [
+        "CVE-2026-48524",
+        "PYSEC-2026-177"
+      ],
+      "package": "pyjwt",
+      "package_display": "PyJWT",
+      "version": "2.0.1",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "[!NOTE]",
+      "fixed_versions": [
+        "2.13.0"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-fhv5-28vv-h8m8",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "medium",
+      "explanation": "Reachable from app `core/views.py (registers http routes)`: 4 hop(s) to `jwt.decode`.",
+      "entry_point": "core/views.py (registers http routes)",
+      "path": [
+        {
+          "node": "core.views:<module>",
+          "display": "core/views.py (module)",
+          "file": "core/views.py",
+          "line": 477,
+          "def_line": 1,
+          "edge": "ref"
+        },
+        {
+          "node": "core.views:Query",
+          "display": "core/views.py:Query",
+          "file": "core/views.py",
+          "line": 269,
+          "def_line": 269,
+          "edge": "framework"
+        },
+        {
+          "node": "core.views:Query.resolve_me",
+          "display": "core/views.py:Query.resolve_me()",
+          "file": "core/views.py",
+          "line": 286,
+          "def_line": 283,
+          "edge": "call"
+        },
+        {
+          "node": "core.helpers:get_identity",
+          "display": "core/helpers.py:get_identity()",
+          "file": "core/helpers.py",
+          "line": 21,
+          "def_line": 20,
+          "edge": "call"
+        },
+        {
+          "node": "ext:jwt.decode",
+          "display": "jwt.decode()",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [
+        {
+          "file": "core/helpers.py",
+          "line": 5,
+          "kind": "import",
+          "symbol": "jwt",
+          "scope": "core/helpers.py (module)",
+          "test": false
+        },
+        {
+          "file": "core/helpers.py",
+          "line": 21,
+          "kind": "call",
+          "symbol": "jwt.decode",
+          "scope": "core/helpers.py:get_identity()",
+          "test": false
+        },
+        {
+          "file": "core/helpers.py",
+          "line": 21,
+          "kind": "call",
+          "symbol": "jwt.decode.get",
+          "scope": "core/helpers.py:get_identity()",
+          "test": false
+        }
+      ],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-hxm8-2xgr-2p9m",
+      "display_id": "GHSA-hxm8-2xgr-2p9m",
+      "aliases": [
+        "CVE-2026-102269",
+        "PYSEC-2026-4147"
+      ],
+      "package": "pyjwt",
+      "package_display": "PyJWT",
+      "version": "2.0.1",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "PyJWT 2.13.0 accepts compact JWS signature segments containing characters that",
+      "fixed_versions": [
+        "2.14.0"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-hxm8-2xgr-2p9m",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "medium",
+      "explanation": "Reachable from app `core/views.py (registers http routes)`: 4 hop(s) to `jwt.decode`.",
+      "entry_point": "core/views.py (registers http routes)",
+      "path": [
+        {
+          "node": "core.views:<module>",
+          "display": "core/views.py (module)",
+          "file": "core/views.py",
+          "line": 477,
+          "def_line": 1,
+          "edge": "ref"
+        },
+        {
+          "node": "core.views:Query",
+          "display": "core/views.py:Query",
+          "file": "core/views.py",
+          "line": 269,
+          "def_line": 269,
+          "edge": "framework"
+        },
+        {
+          "node": "core.views:Query.resolve_me",
+          "display": "core/views.py:Query.resolve_me()",
+          "file": "core/views.py",
+          "line": 286,
+          "def_line": 283,
+          "edge": "call"
+        },
+        {
+          "node": "core.helpers:get_identity",
+          "display": "core/helpers.py:get_identity()",
+          "file": "core/helpers.py",
+          "line": 21,
+          "def_line": 20,
+          "edge": "call"
+        },
+        {
+          "node": "ext:jwt.decode",
+          "display": "jwt.decode()",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [
+        {
+          "file": "core/helpers.py",
+          "line": 5,
+          "kind": "import",
+          "symbol": "jwt",
+          "scope": "core/helpers.py (module)",
+          "test": false
+        },
+        {
+          "file": "core/helpers.py",
+          "line": 21,
+          "kind": "call",
+          "symbol": "jwt.decode",
+          "scope": "core/helpers.py:get_identity()",
+          "test": false
+        },
+        {
+          "file": "core/helpers.py",
+          "line": 21,
+          "kind": "call",
+          "symbol": "jwt.decode.get",
+          "scope": "core/helpers.py:get_identity()",
+          "test": false
+        }
+      ],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-jwrc-g2q2-pq5p",
+      "display_id": "GHSA-jwrc-g2q2-pq5p",
+      "aliases": [
+        "CVE-2026-102270",
+        "PYSEC-2026-4148"
+      ],
+      "package": "pyjwt",
+      "package_display": "PyJWT",
+      "version": "2.0.1",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "There is a Re-DoS vulnerability in the `is_pem_format` function which results in a intesive CPU usage if an attacker is been able to provide a custom certificate.",
+      "fixed_versions": [
+        "2.14.0"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-jwrc-g2q2-pq5p",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "medium",
+      "explanation": "Reachable from app `core/views.py (registers http routes)`: 4 hop(s) to `jwt.decode`.",
+      "entry_point": "core/views.py (registers http routes)",
+      "path": [
+        {
+          "node": "core.views:<module>",
+          "display": "core/views.py (module)",
+          "file": "core/views.py",
+          "line": 477,
+          "def_line": 1,
+          "edge": "ref"
+        },
+        {
+          "node": "core.views:Query",
+          "display": "core/views.py:Query",
+          "file": "core/views.py",
+          "line": 269,
+          "def_line": 269,
+          "edge": "framework"
+        },
+        {
+          "node": "core.views:Query.resolve_me",
+          "display": "core/views.py:Query.resolve_me()",
+          "file": "core/views.py",
+          "line": 286,
+          "def_line": 283,
+          "edge": "call"
+        },
+        {
+          "node": "core.helpers:get_identity",
+          "display": "core/helpers.py:get_identity()",
+          "file": "core/helpers.py",
+          "line": 21,
+          "def_line": 20,
+          "edge": "call"
+        },
+        {
+          "node": "ext:jwt.decode",
+          "display": "jwt.decode()",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [
+        {
+          "file": "core/helpers.py",
+          "line": 5,
+          "kind": "import",
+          "symbol": "jwt",
+          "scope": "core/helpers.py (module)",
+          "test": false
+        },
+        {
+          "file": "core/helpers.py",
+          "line": 21,
+          "kind": "call",
+          "symbol": "jwt.decode",
+          "scope": "core/helpers.py:get_identity()",
+          "test": false
+        },
+        {
+          "file": "core/helpers.py",
+          "line": 21,
+          "kind": "call",
+          "symbol": "jwt.decode.get",
+          "scope": "core/helpers.py:get_identity()",
+          "test": false
+        }
+      ],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-pxh4-856f-4h89",
+      "display_id": "GHSA-pxh4-856f-4h89",
+      "aliases": [],
+      "package": "pyjwt",
+      "package_display": "PyJWT",
+      "version": "2.0.1",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "`HMACAlgorithm.from_jwk` accepts a symmetric (`kty=oct`) JWK whose `k` value is",
+      "fixed_versions": [
+        "2.14.0"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-pxh4-856f-4h89",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "medium",
+      "explanation": "Reachable from app `core/views.py (registers http routes)`: 4 hop(s) to `jwt.decode`.",
+      "entry_point": "core/views.py (registers http routes)",
+      "path": [
+        {
+          "node": "core.views:<module>",
+          "display": "core/views.py (module)",
+          "file": "core/views.py",
+          "line": 477,
+          "def_line": 1,
+          "edge": "ref"
+        },
+        {
+          "node": "core.views:Query",
+          "display": "core/views.py:Query",
+          "file": "core/views.py",
+          "line": 269,
+          "def_line": 269,
+          "edge": "framework"
+        },
+        {
+          "node": "core.views:Query.resolve_me",
+          "display": "core/views.py:Query.resolve_me()",
+          "file": "core/views.py",
+          "line": 286,
+          "def_line": 283,
+          "edge": "call"
+        },
+        {
+          "node": "core.helpers:get_identity",
+          "display": "core/helpers.py:get_identity()",
+          "file": "core/helpers.py",
+          "line": 21,
+          "def_line": 20,
+          "edge": "call"
+        },
+        {
+          "node": "ext:jwt.decode",
+          "display": "jwt.decode()",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [
+        {
+          "file": "core/helpers.py",
+          "line": 5,
+          "kind": "import",
+          "symbol": "jwt",
+          "scope": "core/helpers.py (module)",
+          "test": false
+        },
+        {
+          "file": "core/helpers.py",
+          "line": 21,
+          "kind": "call",
+          "symbol": "jwt.decode",
+          "scope": "core/helpers.py:get_identity()",
+          "test": false
+        },
+        {
+          "file": "core/helpers.py",
+          "line": 21,
+          "kind": "call",
+          "symbol": "jwt.decode.get",
+          "scope": "core/helpers.py:get_identity()",
+          "test": false
+        }
+      ],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-xgmm-8j9v-c9wx",
+      "display_id": "GHSA-xgmm-8j9v-c9wx",
+      "aliases": [
+        "CVE-2026-48526",
+        "PYSEC-2026-179"
+      ],
+      "package": "pyjwt",
+      "package_display": "PyJWT",
+      "version": "2.0.1",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "[!NOTE]",
+      "fixed_versions": [
+        "2.13.0"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-xgmm-8j9v-c9wx",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "medium",
+      "explanation": "Reachable from app `core/views.py (registers http routes)`: 4 hop(s) to `jwt.decode`.",
+      "entry_point": "core/views.py (registers http routes)",
+      "path": [
+        {
+          "node": "core.views:<module>",
+          "display": "core/views.py (module)",
+          "file": "core/views.py",
+          "line": 477,
+          "def_line": 1,
+          "edge": "ref"
+        },
+        {
+          "node": "core.views:Query",
+          "display": "core/views.py:Query",
+          "file": "core/views.py",
+          "line": 269,
+          "def_line": 269,
+          "edge": "framework"
+        },
+        {
+          "node": "core.views:Query.resolve_me",
+          "display": "core/views.py:Query.resolve_me()",
+          "file": "core/views.py",
+          "line": 286,
+          "def_line": 283,
+          "edge": "call"
+        },
+        {
+          "node": "core.helpers:get_identity",
+          "display": "core/helpers.py:get_identity()",
+          "file": "core/helpers.py",
+          "line": 21,
+          "def_line": 20,
+          "edge": "call"
+        },
+        {
+          "node": "ext:jwt.decode",
+          "display": "jwt.decode()",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [
+        {
+          "file": "core/helpers.py",
+          "line": 5,
+          "kind": "import",
+          "symbol": "jwt",
+          "scope": "core/helpers.py (module)",
+          "test": false
+        },
+        {
+          "file": "core/helpers.py",
+          "line": 21,
+          "kind": "call",
+          "symbol": "jwt.decode",
+          "scope": "core/helpers.py:get_identity()",
+          "test": false
+        },
+        {
+          "file": "core/helpers.py",
+          "line": 21,
+          "kind": "call",
+          "symbol": "jwt.decode.get",
+          "scope": "core/helpers.py:get_identity()",
+          "test": false
+        }
+      ],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-29vq-49wr-vm6x",
+      "display_id": "GHSA-29vq-49wr-vm6x",
+      "aliases": [
+        "CVE-2026-27199",
+        "PYSEC-2026-2320"
+      ],
+      "package": "werkzeug",
+      "package_display": "Werkzeug",
+      "version": "2.2.2",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "Werkzeug's `safe_join` function allows Windows device names as filenames if when preceded by other path segments.",
+      "fixed_versions": [
+        "3.1.6"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-29vq-49wr-vm6x",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "medium",
+      "explanation": "Reachable from app `core/views.py (registers http routes)`: 4 hop(s) to `werkzeug.exceptions.SecurityError`.",
+      "entry_point": "core/views.py (registers http routes)",
+      "path": [
+        {
+          "node": "core.views:<module>",
+          "display": "core/views.py (module)",
+          "file": "core/views.py",
+          "line": 5,
+          "def_line": 1,
+          "edge": "import"
+        },
+        {
+          "node": "core.middleware:<module>",
+          "display": "core/middleware.py (module)",
+          "file": "core/middleware.py",
+          "line": 70,
+          "def_line": 1,
+          "edge": "def"
+        },
+        {
+          "node": "core.middleware:OpNameProtectionMiddleware.<body>",
+          "display": "core/middleware.py:class OpNameProtectionMiddleware",
+          "file": "core/middleware.py",
+          "line": 72,
+          "def_line": 70,
+          "edge": "decorator"
+        },
+        {
+          "node": "core.middleware:OpNameProtectionMiddleware.resolve",
+          "display": "core/middleware.py:OpNameProtectionMiddleware.resolve()",
+          "file": "core/middleware.py",
+          "line": 82,
+          "def_line": 72,
+          "edge": "call"
+        },
+        {
+          "node": "ext:werkzeug.exceptions.SecurityError",
+          "display": "werkzeug.exceptions.SecurityError()",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [
+        {
+          "file": "core/middleware.py",
+          "line": 1,
+          "kind": "import",
+          "symbol": "werkzeug",
+          "scope": "core/middleware.py (module)",
+          "test": false
+        },
+        {
+          "file": "core/middleware.py",
+          "line": 38,
+          "kind": "call",
+          "symbol": "werkzeug.exceptions.SecurityError",
+          "scope": "core/middleware.py:DepthProtectionMiddleware.resolve()",
+          "test": false
+        },
+        {
+          "file": "core/middleware.py",
+          "line": 66,
+          "kind": "call",
+          "symbol": "werkzeug.exceptions.SecurityError",
+          "scope": "core/middleware.py:CostProtectionMiddleware.resolve()",
+          "test": false
+        },
+        {
+          "file": "core/middleware.py",
+          "line": 82,
+          "kind": "call",
+          "symbol": "werkzeug.exceptions.SecurityError",
+          "scope": "core/middleware.py:OpNameProtectionMiddleware.resolve()",
+          "test": false
+        },
+        {
+          "file": "core/middleware.py",
+          "line": 101,
+          "kind": "call",
+          "symbol": "werkzeug.exceptions.SecurityError",
+          "scope": "core/middleware.py:processMiddleware.resolve()",
+          "test": false
+        },
+        {
+          "file": "core/middleware.py",
+          "line": 112,
+          "kind": "call",
+          "symbol": "werkzeug.exceptions.SecurityError",
+          "scope": "core/middleware.py:IntrospectionMiddleware.resolve()",
+          "test": false
+        },
+        {
+          "file": "core/middleware.py",
+          "line": 120,
+          "kind": "call",
+          "symbol": "werkzeug.exceptions.SecurityError",
+          "scope": "core/middleware.py:IGQLProtectionMiddleware.resolve()",
+          "test": false
+        }
+      ],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-2g68-c3qc-8985",
+      "display_id": "GHSA-2g68-c3qc-8985",
+      "aliases": [
+        "CVE-2024-34069",
+        "PYSEC-2026-2043"
+      ],
+      "package": "werkzeug",
+      "package_display": "Werkzeug",
+      "version": "2.2.2",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "The debugger in affected versions of Werkzeug can allow an attacker to execute code on a developer's machine under some circumstances. This requires the attacker to get the developer to interact with a domain and subdomain they control, and\u2026",
+      "fixed_versions": [
+        "3.0.3"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-2g68-c3qc-8985",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "medium",
+      "explanation": "Reachable from app `core/views.py (registers http routes)`: 4 hop(s) to `werkzeug.exceptions.SecurityError`.",
+      "entry_point": "core/views.py (registers http routes)",
+      "path": [
+        {
+          "node": "core.views:<module>",
+          "display": "core/views.py (module)",
+          "file": "core/views.py",
+          "line": 5,
+          "def_line": 1,
+          "edge": "import"
+        },
+        {
+          "node": "core.middleware:<module>",
+          "display": "core/middleware.py (module)",
+          "file": "core/middleware.py",
+          "line": 70,
+          "def_line": 1,
+          "edge": "def"
+        },
+        {
+          "node": "core.middleware:OpNameProtectionMiddleware.<body>",
+          "display": "core/middleware.py:class OpNameProtectionMiddleware",
+          "file": "core/middleware.py",
+          "line": 72,
+          "def_line": 70,
+          "edge": "decorator"
+        },
+        {
+          "node": "core.middleware:OpNameProtectionMiddleware.resolve",
+          "display": "core/middleware.py:OpNameProtectionMiddleware.resolve()",
+          "file": "core/middleware.py",
+          "line": 82,
+          "def_line": 72,
+          "edge": "call"
+        },
+        {
+          "node": "ext:werkzeug.exceptions.SecurityError",
+          "display": "werkzeug.exceptions.SecurityError()",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [
+        {
+          "file": "core/middleware.py",
+          "line": 1,
+          "kind": "import",
+          "symbol": "werkzeug",
+          "scope": "core/middleware.py (module)",
+          "test": false
+        },
+        {
+          "file": "core/middleware.py",
+          "line": 38,
+          "kind": "call",
+          "symbol": "werkzeug.exceptions.SecurityError",
+          "scope": "core/middleware.py:DepthProtectionMiddleware.resolve()",
+          "test": false
+        },
+        {
+          "file": "core/middleware.py",
+          "line": 66,
+          "kind": "call",
+          "symbol": "werkzeug.exceptions.SecurityError",
+          "scope": "core/middleware.py:CostProtectionMiddleware.resolve()",
+          "test": false
+        },
+        {
+          "file": "core/middleware.py",
+          "line": 82,
+          "kind": "call",
+          "symbol": "werkzeug.exceptions.SecurityError",
+          "scope": "core/middleware.py:OpNameProtectionMiddleware.resolve()",
+          "test": false
+        },
+        {
+          "file": "core/middleware.py",
+          "line": 101,
+          "kind": "call",
+          "symbol": "werkzeug.exceptions.SecurityError",
+          "scope": "core/middleware.py:processMiddleware.resolve()",
+          "test": false
+        },
+        {
+          "file": "core/middleware.py",
+          "line": 112,
+          "kind": "call",
+          "symbol": "werkzeug.exceptions.SecurityError",
+          "scope": "core/middleware.py:IntrospectionMiddleware.resolve()",
+          "test": false
+        },
+        {
+          "file": "core/middleware.py",
+          "line": 120,
+          "kind": "call",
+          "symbol": "werkzeug.exceptions.SecurityError",
+          "scope": "core/middleware.py:IGQLProtectionMiddleware.resolve()",
+          "test": false
+        }
+      ],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-87hc-h4r5-73f7",
+      "display_id": "GHSA-87hc-h4r5-73f7",
+      "aliases": [
+        "CVE-2026-21860",
+        "PYSEC-2026-2044"
+      ],
+      "package": "werkzeug",
+      "package_display": "Werkzeug",
+      "version": "2.2.2",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "Werkzeug's `safe_join` function allows path segments with Windows device names that have file extensions or trailing spaces. On Windows, there are special device names such as `CON`, `AUX`, etc that are implicitly present and readable in ev\u2026",
+      "fixed_versions": [
+        "3.1.5"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-87hc-h4r5-73f7",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "medium",
+      "explanation": "Reachable from app `core/views.py (registers http routes)`: 4 hop(s) to `werkzeug.exceptions.SecurityError`.",
+      "entry_point": "core/views.py (registers http routes)",
+      "path": [
+        {
+          "node": "core.views:<module>",
+          "display": "core/views.py (module)",
+          "file": "core/views.py",
+          "line": 5,
+          "def_line": 1,
+          "edge": "import"
+        },
+        {
+          "node": "core.middleware:<module>",
+          "display": "core/middleware.py (module)",
+          "file": "core/middleware.py",
+          "line": 70,
+          "def_line": 1,
+          "edge": "def"
+        },
+        {
+          "node": "core.middleware:OpNameProtectionMiddleware.<body>",
+          "display": "core/middleware.py:class OpNameProtectionMiddleware",
+          "file": "core/middleware.py",
+          "line": 72,
+          "def_line": 70,
+          "edge": "decorator"
+        },
+        {
+          "node": "core.middleware:OpNameProtectionMiddleware.resolve",
+          "display": "core/middleware.py:OpNameProtectionMiddleware.resolve()",
+          "file": "core/middleware.py",
+          "line": 82,
+          "def_line": 72,
+          "edge": "call"
+        },
+        {
+          "node": "ext:werkzeug.exceptions.SecurityError",
+          "display": "werkzeug.exceptions.SecurityError()",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [
+        {
+          "file": "core/middleware.py",
+          "line": 1,
+          "kind": "import",
+          "symbol": "werkzeug",
+          "scope": "core/middleware.py (module)",
+          "test": false
+        },
+        {
+          "file": "core/middleware.py",
+          "line": 38,
+          "kind": "call",
+          "symbol": "werkzeug.exceptions.SecurityError",
+          "scope": "core/middleware.py:DepthProtectionMiddleware.resolve()",
+          "test": false
+        },
+        {
+          "file": "core/middleware.py",
+          "line": 66,
+          "kind": "call",
+          "symbol": "werkzeug.exceptions.SecurityError",
+          "scope": "core/middleware.py:CostProtectionMiddleware.resolve()",
+          "test": false
+        },
+        {
+          "file": "core/middleware.py",
+          "line": 82,
+          "kind": "call",
+          "symbol": "werkzeug.exceptions.SecurityError",
+          "scope": "core/middleware.py:OpNameProtectionMiddleware.resolve()",
+          "test": false
+        },
+        {
+          "file": "core/middleware.py",
+          "line": 101,
+          "kind": "call",
+          "symbol": "werkzeug.exceptions.SecurityError",
+          "scope": "core/middleware.py:processMiddleware.resolve()",
+          "test": false
+        },
+        {
+          "file": "core/middleware.py",
+          "line": 112,
+          "kind": "call",
+          "symbol": "werkzeug.exceptions.SecurityError",
+          "scope": "core/middleware.py:IntrospectionMiddleware.resolve()",
+          "test": false
+        },
+        {
+          "file": "core/middleware.py",
+          "line": 120,
+          "kind": "call",
+          "symbol": "werkzeug.exceptions.SecurityError",
+          "scope": "core/middleware.py:IGQLProtectionMiddleware.resolve()",
+          "test": false
+        }
+      ],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-f9vj-2wh5-fj8j",
+      "display_id": "GHSA-f9vj-2wh5-fj8j",
+      "aliases": [
+        "CVE-2024-49766",
+        "PYSEC-2026-2045"
+      ],
+      "package": "werkzeug",
+      "package_display": "Werkzeug",
+      "version": "2.2.2",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "On Python < 3.11 on Windows, `os.path.isabs()` does not catch UNC paths like `//server/share`. Werkzeug's `safe_join()` relies on this check, and so can produce a path that is not safe, potentially allowing unintended access to data. Applic\u2026",
+      "fixed_versions": [
+        "3.0.6"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-f9vj-2wh5-fj8j",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "medium",
+      "explanation": "Reachable from app `core/views.py (registers http routes)`: 4 hop(s) to `werkzeug.exceptions.SecurityError`.",
+      "entry_point": "core/views.py (registers http routes)",
+      "path": [
+        {
+          "node": "core.views:<module>",
+          "display": "core/views.py (module)",
+          "file": "core/views.py",
+          "line": 5,
+          "def_line": 1,
+          "edge": "import"
+        },
+        {
+          "node": "core.middleware:<module>",
+          "display": "core/middleware.py (module)",
+          "file": "core/middleware.py",
+          "line": 70,
+          "def_line": 1,
+          "edge": "def"
+        },
+        {
+          "node": "core.middleware:OpNameProtectionMiddleware.<body>",
+          "display": "core/middleware.py:class OpNameProtectionMiddleware",
+          "file": "core/middleware.py",
+          "line": 72,
+          "def_line": 70,
+          "edge": "decorator"
+        },
+        {
+          "node": "core.middleware:OpNameProtectionMiddleware.resolve",
+          "display": "core/middleware.py:OpNameProtectionMiddleware.resolve()",
+          "file": "core/middleware.py",
+          "line": 82,
+          "def_line": 72,
+          "edge": "call"
+        },
+        {
+          "node": "ext:werkzeug.exceptions.SecurityError",
+          "display": "werkzeug.exceptions.SecurityError()",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [
+        {
+          "file": "core/middleware.py",
+          "line": 1,
+          "kind": "import",
+          "symbol": "werkzeug",
+          "scope": "core/middleware.py (module)",
+          "test": false
+        },
+        {
+          "file": "core/middleware.py",
+          "line": 38,
+          "kind": "call",
+          "symbol": "werkzeug.exceptions.SecurityError",
+          "scope": "core/middleware.py:DepthProtectionMiddleware.resolve()",
+          "test": false
+        },
+        {
+          "file": "core/middleware.py",
+          "line": 66,
+          "kind": "call",
+          "symbol": "werkzeug.exceptions.SecurityError",
+          "scope": "core/middleware.py:CostProtectionMiddleware.resolve()",
+          "test": false
+        },
+        {
+          "file": "core/middleware.py",
+          "line": 82,
+          "kind": "call",
+          "symbol": "werkzeug.exceptions.SecurityError",
+          "scope": "core/middleware.py:OpNameProtectionMiddleware.resolve()",
+          "test": false
+        },
+        {
+          "file": "core/middleware.py",
+          "line": 101,
+          "kind": "call",
+          "symbol": "werkzeug.exceptions.SecurityError",
+          "scope": "core/middleware.py:processMiddleware.resolve()",
+          "test": false
+        },
+        {
+          "file": "core/middleware.py",
+          "line": 112,
+          "kind": "call",
+          "symbol": "werkzeug.exceptions.SecurityError",
+          "scope": "core/middleware.py:IntrospectionMiddleware.resolve()",
+          "test": false
+        },
+        {
+          "file": "core/middleware.py",
+          "line": 120,
+          "kind": "call",
+          "symbol": "werkzeug.exceptions.SecurityError",
+          "scope": "core/middleware.py:IGQLProtectionMiddleware.resolve()",
+          "test": false
+        }
+      ],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-g6x2-hccm-hh4m",
+      "display_id": "GHSA-g6x2-hccm-hh4m",
+      "aliases": [
+        "CVE-2026-102598",
+        "PYSEC-2026-4312"
+      ],
+      "package": "werkzeug",
+      "package_display": "Werkzeug",
+      "version": "2.2.2",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "Werkzeug's `safe_join` function allows Windows device names as filenames when they have an empty ADS marker on NTFS.",
+      "fixed_versions": [
+        "3.1.9"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-g6x2-hccm-hh4m",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "medium",
+      "explanation": "Reachable from app `core/views.py (registers http routes)`: 4 hop(s) to `werkzeug.exceptions.SecurityError`.",
+      "entry_point": "core/views.py (registers http routes)",
+      "path": [
+        {
+          "node": "core.views:<module>",
+          "display": "core/views.py (module)",
+          "file": "core/views.py",
+          "line": 5,
+          "def_line": 1,
+          "edge": "import"
+        },
+        {
+          "node": "core.middleware:<module>",
+          "display": "core/middleware.py (module)",
+          "file": "core/middleware.py",
+          "line": 70,
+          "def_line": 1,
+          "edge": "def"
+        },
+        {
+          "node": "core.middleware:OpNameProtectionMiddleware.<body>",
+          "display": "core/middleware.py:class OpNameProtectionMiddleware",
+          "file": "core/middleware.py",
+          "line": 72,
+          "def_line": 70,
+          "edge": "decorator"
+        },
+        {
+          "node": "core.middleware:OpNameProtectionMiddleware.resolve",
+          "display": "core/middleware.py:OpNameProtectionMiddleware.resolve()",
+          "file": "core/middleware.py",
+          "line": 82,
+          "def_line": 72,
+          "edge": "call"
+        },
+        {
+          "node": "ext:werkzeug.exceptions.SecurityError",
+          "display": "werkzeug.exceptions.SecurityError()",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [
+        {
+          "file": "core/middleware.py",
+          "line": 1,
+          "kind": "import",
+          "symbol": "werkzeug",
+          "scope": "core/middleware.py (module)",
+          "test": false
+        },
+        {
+          "file": "core/middleware.py",
+          "line": 38,
+          "kind": "call",
+          "symbol": "werkzeug.exceptions.SecurityError",
+          "scope": "core/middleware.py:DepthProtectionMiddleware.resolve()",
+          "test": false
+        },
+        {
+          "file": "core/middleware.py",
+          "line": 66,
+          "kind": "call",
+          "symbol": "werkzeug.exceptions.SecurityError",
+          "scope": "core/middleware.py:CostProtectionMiddleware.resolve()",
+          "test": false
+        },
+        {
+          "file": "core/middleware.py",
+          "line": 82,
+          "kind": "call",
+          "symbol": "werkzeug.exceptions.SecurityError",
+          "scope": "core/middleware.py:OpNameProtectionMiddleware.resolve()",
+          "test": false
+        },
+        {
+          "file": "core/middleware.py",
+          "line": 101,
+          "kind": "call",
+          "symbol": "werkzeug.exceptions.SecurityError",
+          "scope": "core/middleware.py:processMiddleware.resolve()",
+          "test": false
+        },
+        {
+          "file": "core/middleware.py",
+          "line": 112,
+          "kind": "call",
+          "symbol": "werkzeug.exceptions.SecurityError",
+          "scope": "core/middleware.py:IntrospectionMiddleware.resolve()",
+          "test": false
+        },
+        {
+          "file": "core/middleware.py",
+          "line": 120,
+          "kind": "call",
+          "symbol": "werkzeug.exceptions.SecurityError",
+          "scope": "core/middleware.py:IGQLProtectionMiddleware.resolve()",
+          "test": false
+        }
+      ],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-hgf8-39gv-g3f2",
+      "display_id": "GHSA-hgf8-39gv-g3f2",
+      "aliases": [
+        "CVE-2025-66221",
+        "PYSEC-2026-2046"
+      ],
+      "package": "werkzeug",
+      "package_display": "Werkzeug",
+      "version": "2.2.2",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "Werkzeug's `safe_join` function allows path segments with Windows device names. On Windows, there are special device names such as `CON`, `AUX`, etc that are implicitly present and readable in every directory. `send_from_directory` uses `sa\u2026",
+      "fixed_versions": [
+        "3.1.4"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-hgf8-39gv-g3f2",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "medium",
+      "explanation": "Reachable from app `core/views.py (registers http routes)`: 4 hop(s) to `werkzeug.exceptions.SecurityError`.",
+      "entry_point": "core/views.py (registers http routes)",
+      "path": [
+        {
+          "node": "core.views:<module>",
+          "display": "core/views.py (module)",
+          "file": "core/views.py",
+          "line": 5,
+          "def_line": 1,
+          "edge": "import"
+        },
+        {
+          "node": "core.middleware:<module>",
+          "display": "core/middleware.py (module)",
+          "file": "core/middleware.py",
+          "line": 70,
+          "def_line": 1,
+          "edge": "def"
+        },
+        {
+          "node": "core.middleware:OpNameProtectionMiddleware.<body>",
+          "display": "core/middleware.py:class OpNameProtectionMiddleware",
+          "file": "core/middleware.py",
+          "line": 72,
+          "def_line": 70,
+          "edge": "decorator"
+        },
+        {
+          "node": "core.middleware:OpNameProtectionMiddleware.resolve",
+          "display": "core/middleware.py:OpNameProtectionMiddleware.resolve()",
+          "file": "core/middleware.py",
+          "line": 82,
+          "def_line": 72,
+          "edge": "call"
+        },
+        {
+          "node": "ext:werkzeug.exceptions.SecurityError",
+          "display": "werkzeug.exceptions.SecurityError()",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [
+        {
+          "file": "core/middleware.py",
+          "line": 1,
+          "kind": "import",
+          "symbol": "werkzeug",
+          "scope": "core/middleware.py (module)",
+          "test": false
+        },
+        {
+          "file": "core/middleware.py",
+          "line": 38,
+          "kind": "call",
+          "symbol": "werkzeug.exceptions.SecurityError",
+          "scope": "core/middleware.py:DepthProtectionMiddleware.resolve()",
+          "test": false
+        },
+        {
+          "file": "core/middleware.py",
+          "line": 66,
+          "kind": "call",
+          "symbol": "werkzeug.exceptions.SecurityError",
+          "scope": "core/middleware.py:CostProtectionMiddleware.resolve()",
+          "test": false
+        },
+        {
+          "file": "core/middleware.py",
+          "line": 82,
+          "kind": "call",
+          "symbol": "werkzeug.exceptions.SecurityError",
+          "scope": "core/middleware.py:OpNameProtectionMiddleware.resolve()",
+          "test": false
+        },
+        {
+          "file": "core/middleware.py",
+          "line": 101,
+          "kind": "call",
+          "symbol": "werkzeug.exceptions.SecurityError",
+          "scope": "core/middleware.py:processMiddleware.resolve()",
+          "test": false
+        },
+        {
+          "file": "core/middleware.py",
+          "line": 112,
+          "kind": "call",
+          "symbol": "werkzeug.exceptions.SecurityError",
+          "scope": "core/middleware.py:IntrospectionMiddleware.resolve()",
+          "test": false
+        },
+        {
+          "file": "core/middleware.py",
+          "line": 120,
+          "kind": "call",
+          "symbol": "werkzeug.exceptions.SecurityError",
+          "scope": "core/middleware.py:IGQLProtectionMiddleware.resolve()",
+          "test": false
+        }
+      ],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-hrfv-mqp8-q5rw",
+      "display_id": "GHSA-hrfv-mqp8-q5rw",
+      "aliases": [
+        "CVE-2023-46136",
+        "PYSEC-2023-221"
+      ],
+      "package": "werkzeug",
+      "package_display": "Werkzeug",
+      "version": "2.2.2",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "Werkzeug multipart data parser needs to find a boundary that may be between consecutive chunks. That's why parsing is based on looking for newline characters. Unfortunately, code looking for partial boundary in the buffer is written ineffic\u2026",
+      "fixed_versions": [
+        "3.0.1",
+        "2.3.8"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-hrfv-mqp8-q5rw",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "medium",
+      "explanation": "Reachable from app `core/views.py (registers http routes)`: 4 hop(s) to `werkzeug.exceptions.SecurityError`.",
+      "entry_point": "core/views.py (registers http routes)",
+      "path": [
+        {
+          "node": "core.views:<module>",
+          "display": "core/views.py (module)",
+          "file": "core/views.py",
+          "line": 5,
+          "def_line": 1,
+          "edge": "import"
+        },
+        {
+          "node": "core.middleware:<module>",
+          "display": "core/middleware.py (module)",
+          "file": "core/middleware.py",
+          "line": 70,
+          "def_line": 1,
+          "edge": "def"
+        },
+        {
+          "node": "core.middleware:OpNameProtectionMiddleware.<body>",
+          "display": "core/middleware.py:class OpNameProtectionMiddleware",
+          "file": "core/middleware.py",
+          "line": 72,
+          "def_line": 70,
+          "edge": "decorator"
+        },
+        {
+          "node": "core.middleware:OpNameProtectionMiddleware.resolve",
+          "display": "core/middleware.py:OpNameProtectionMiddleware.resolve()",
+          "file": "core/middleware.py",
+          "line": 82,
+          "def_line": 72,
+          "edge": "call"
+        },
+        {
+          "node": "ext:werkzeug.exceptions.SecurityError",
+          "display": "werkzeug.exceptions.SecurityError()",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [
+        {
+          "file": "core/middleware.py",
+          "line": 1,
+          "kind": "import",
+          "symbol": "werkzeug",
+          "scope": "core/middleware.py (module)",
+          "test": false
+        },
+        {
+          "file": "core/middleware.py",
+          "line": 38,
+          "kind": "call",
+          "symbol": "werkzeug.exceptions.SecurityError",
+          "scope": "core/middleware.py:DepthProtectionMiddleware.resolve()",
+          "test": false
+        },
+        {
+          "file": "core/middleware.py",
+          "line": 66,
+          "kind": "call",
+          "symbol": "werkzeug.exceptions.SecurityError",
+          "scope": "core/middleware.py:CostProtectionMiddleware.resolve()",
+          "test": false
+        },
+        {
+          "file": "core/middleware.py",
+          "line": 82,
+          "kind": "call",
+          "symbol": "werkzeug.exceptions.SecurityError",
+          "scope": "core/middleware.py:OpNameProtectionMiddleware.resolve()",
+          "test": false
+        },
+        {
+          "file": "core/middleware.py",
+          "line": 101,
+          "kind": "call",
+          "symbol": "werkzeug.exceptions.SecurityError",
+          "scope": "core/middleware.py:processMiddleware.resolve()",
+          "test": false
+        },
+        {
+          "file": "core/middleware.py",
+          "line": 112,
+          "kind": "call",
+          "symbol": "werkzeug.exceptions.SecurityError",
+          "scope": "core/middleware.py:IntrospectionMiddleware.resolve()",
+          "test": false
+        },
+        {
+          "file": "core/middleware.py",
+          "line": 120,
+          "kind": "call",
+          "symbol": "werkzeug.exceptions.SecurityError",
+          "scope": "core/middleware.py:IGQLProtectionMiddleware.resolve()",
+          "test": false
+        }
+      ],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-px8h-6qxv-m22q",
+      "display_id": "GHSA-px8h-6qxv-m22q",
+      "aliases": [
+        "CVE-2023-23934",
+        "PYSEC-2023-57"
+      ],
+      "package": "werkzeug",
+      "package_display": "Werkzeug",
+      "version": "2.2.2",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "Browsers may allow \"nameless\" cookies that look like `=value` instead of `key=value`. A vulnerable browser may allow a compromised application on an adjacent subdomain to exploit this to set a cookie like `=__Host-test=bad` for another subd\u2026",
+      "fixed_versions": [
+        "2.2.3"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-px8h-6qxv-m22q",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "medium",
+      "explanation": "Reachable from app `core/views.py (registers http routes)`: 4 hop(s) to `werkzeug.exceptions.SecurityError`.",
+      "entry_point": "core/views.py (registers http routes)",
+      "path": [
+        {
+          "node": "core.views:<module>",
+          "display": "core/views.py (module)",
+          "file": "core/views.py",
+          "line": 5,
+          "def_line": 1,
+          "edge": "import"
+        },
+        {
+          "node": "core.middleware:<module>",
+          "display": "core/middleware.py (module)",
+          "file": "core/middleware.py",
+          "line": 70,
+          "def_line": 1,
+          "edge": "def"
+        },
+        {
+          "node": "core.middleware:OpNameProtectionMiddleware.<body>",
+          "display": "core/middleware.py:class OpNameProtectionMiddleware",
+          "file": "core/middleware.py",
+          "line": 72,
+          "def_line": 70,
+          "edge": "decorator"
+        },
+        {
+          "node": "core.middleware:OpNameProtectionMiddleware.resolve",
+          "display": "core/middleware.py:OpNameProtectionMiddleware.resolve()",
+          "file": "core/middleware.py",
+          "line": 82,
+          "def_line": 72,
+          "edge": "call"
+        },
+        {
+          "node": "ext:werkzeug.exceptions.SecurityError",
+          "display": "werkzeug.exceptions.SecurityError()",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [
+        {
+          "file": "core/middleware.py",
+          "line": 1,
+          "kind": "import",
+          "symbol": "werkzeug",
+          "scope": "core/middleware.py (module)",
+          "test": false
+        },
+        {
+          "file": "core/middleware.py",
+          "line": 38,
+          "kind": "call",
+          "symbol": "werkzeug.exceptions.SecurityError",
+          "scope": "core/middleware.py:DepthProtectionMiddleware.resolve()",
+          "test": false
+        },
+        {
+          "file": "core/middleware.py",
+          "line": 66,
+          "kind": "call",
+          "symbol": "werkzeug.exceptions.SecurityError",
+          "scope": "core/middleware.py:CostProtectionMiddleware.resolve()",
+          "test": false
+        },
+        {
+          "file": "core/middleware.py",
+          "line": 82,
+          "kind": "call",
+          "symbol": "werkzeug.exceptions.SecurityError",
+          "scope": "core/middleware.py:OpNameProtectionMiddleware.resolve()",
+          "test": false
+        },
+        {
+          "file": "core/middleware.py",
+          "line": 101,
+          "kind": "call",
+          "symbol": "werkzeug.exceptions.SecurityError",
+          "scope": "core/middleware.py:processMiddleware.resolve()",
+          "test": false
+        },
+        {
+          "file": "core/middleware.py",
+          "line": 112,
+          "kind": "call",
+          "symbol": "werkzeug.exceptions.SecurityError",
+          "scope": "core/middleware.py:IntrospectionMiddleware.resolve()",
+          "test": false
+        },
+        {
+          "file": "core/middleware.py",
+          "line": 120,
+          "kind": "call",
+          "symbol": "werkzeug.exceptions.SecurityError",
+          "scope": "core/middleware.py:IGQLProtectionMiddleware.resolve()",
+          "test": false
+        }
+      ],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-q34m-jh98-gwm2",
+      "display_id": "GHSA-q34m-jh98-gwm2",
+      "aliases": [
+        "CVE-2024-49767",
+        "PYSEC-2026-1860",
+        "PYSEC-2026-3417"
+      ],
+      "package": "werkzeug",
+      "package_display": "Werkzeug",
+      "version": "2.2.2",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "Applications using Werkzeug to parse `multipart/form-data` requests are vulnerable to resource exhaustion. A specially crafted form body can bypass the `Request.max_form_memory_size` setting.",
+      "fixed_versions": [
+        "3.0.6"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-q34m-jh98-gwm2",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "medium",
+      "explanation": "Reachable from app `core/views.py (registers http routes)`: 4 hop(s) to `werkzeug.exceptions.SecurityError`.",
+      "entry_point": "core/views.py (registers http routes)",
+      "path": [
+        {
+          "node": "core.views:<module>",
+          "display": "core/views.py (module)",
+          "file": "core/views.py",
+          "line": 5,
+          "def_line": 1,
+          "edge": "import"
+        },
+        {
+          "node": "core.middleware:<module>",
+          "display": "core/middleware.py (module)",
+          "file": "core/middleware.py",
+          "line": 70,
+          "def_line": 1,
+          "edge": "def"
+        },
+        {
+          "node": "core.middleware:OpNameProtectionMiddleware.<body>",
+          "display": "core/middleware.py:class OpNameProtectionMiddleware",
+          "file": "core/middleware.py",
+          "line": 72,
+          "def_line": 70,
+          "edge": "decorator"
+        },
+        {
+          "node": "core.middleware:OpNameProtectionMiddleware.resolve",
+          "display": "core/middleware.py:OpNameProtectionMiddleware.resolve()",
+          "file": "core/middleware.py",
+          "line": 82,
+          "def_line": 72,
+          "edge": "call"
+        },
+        {
+          "node": "ext:werkzeug.exceptions.SecurityError",
+          "display": "werkzeug.exceptions.SecurityError()",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [
+        {
+          "file": "core/middleware.py",
+          "line": 1,
+          "kind": "import",
+          "symbol": "werkzeug",
+          "scope": "core/middleware.py (module)",
+          "test": false
+        },
+        {
+          "file": "core/middleware.py",
+          "line": 38,
+          "kind": "call",
+          "symbol": "werkzeug.exceptions.SecurityError",
+          "scope": "core/middleware.py:DepthProtectionMiddleware.resolve()",
+          "test": false
+        },
+        {
+          "file": "core/middleware.py",
+          "line": 66,
+          "kind": "call",
+          "symbol": "werkzeug.exceptions.SecurityError",
+          "scope": "core/middleware.py:CostProtectionMiddleware.resolve()",
+          "test": false
+        },
+        {
+          "file": "core/middleware.py",
+          "line": 82,
+          "kind": "call",
+          "symbol": "werkzeug.exceptions.SecurityError",
+          "scope": "core/middleware.py:OpNameProtectionMiddleware.resolve()",
+          "test": false
+        },
+        {
+          "file": "core/middleware.py",
+          "line": 101,
+          "kind": "call",
+          "symbol": "werkzeug.exceptions.SecurityError",
+          "scope": "core/middleware.py:processMiddleware.resolve()",
+          "test": false
+        },
+        {
+          "file": "core/middleware.py",
+          "line": 112,
+          "kind": "call",
+          "symbol": "werkzeug.exceptions.SecurityError",
+          "scope": "core/middleware.py:IntrospectionMiddleware.resolve()",
+          "test": false
+        },
+        {
+          "file": "core/middleware.py",
+          "line": 120,
+          "kind": "call",
+          "symbol": "werkzeug.exceptions.SecurityError",
+          "scope": "core/middleware.py:IGQLProtectionMiddleware.resolve()",
+          "test": false
+        }
+      ],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-xg9f-g7g7-2323",
+      "display_id": "GHSA-xg9f-g7g7-2323",
+      "aliases": [
+        "CVE-2023-25577",
+        "PYSEC-2023-58"
+      ],
+      "package": "werkzeug",
+      "package_display": "Werkzeug",
+      "version": "2.2.2",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "Werkzeug's multipart form data parser will parse an unlimited number of parts, including file parts. Parts can be a small amount of bytes, but each requires CPU time to parse and may use more memory as Python data. If a request can be made \u2026",
+      "fixed_versions": [
+        "2.2.3"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-xg9f-g7g7-2323",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "medium",
+      "explanation": "Reachable from app `core/views.py (registers http routes)`: 4 hop(s) to `werkzeug.exceptions.SecurityError`.",
+      "entry_point": "core/views.py (registers http routes)",
+      "path": [
+        {
+          "node": "core.views:<module>",
+          "display": "core/views.py (module)",
+          "file": "core/views.py",
+          "line": 5,
+          "def_line": 1,
+          "edge": "import"
+        },
+        {
+          "node": "core.middleware:<module>",
+          "display": "core/middleware.py (module)",
+          "file": "core/middleware.py",
+          "line": 70,
+          "def_line": 1,
+          "edge": "def"
+        },
+        {
+          "node": "core.middleware:OpNameProtectionMiddleware.<body>",
+          "display": "core/middleware.py:class OpNameProtectionMiddleware",
+          "file": "core/middleware.py",
+          "line": 72,
+          "def_line": 70,
+          "edge": "decorator"
+        },
+        {
+          "node": "core.middleware:OpNameProtectionMiddleware.resolve",
+          "display": "core/middleware.py:OpNameProtectionMiddleware.resolve()",
+          "file": "core/middleware.py",
+          "line": 82,
+          "def_line": 72,
+          "edge": "call"
+        },
+        {
+          "node": "ext:werkzeug.exceptions.SecurityError",
+          "display": "werkzeug.exceptions.SecurityError()",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [
+        {
+          "file": "core/middleware.py",
+          "line": 1,
+          "kind": "import",
+          "symbol": "werkzeug",
+          "scope": "core/middleware.py (module)",
+          "test": false
+        },
+        {
+          "file": "core/middleware.py",
+          "line": 38,
+          "kind": "call",
+          "symbol": "werkzeug.exceptions.SecurityError",
+          "scope": "core/middleware.py:DepthProtectionMiddleware.resolve()",
+          "test": false
+        },
+        {
+          "file": "core/middleware.py",
+          "line": 66,
+          "kind": "call",
+          "symbol": "werkzeug.exceptions.SecurityError",
+          "scope": "core/middleware.py:CostProtectionMiddleware.resolve()",
+          "test": false
+        },
+        {
+          "file": "core/middleware.py",
+          "line": 82,
+          "kind": "call",
+          "symbol": "werkzeug.exceptions.SecurityError",
+          "scope": "core/middleware.py:OpNameProtectionMiddleware.resolve()",
+          "test": false
+        },
+        {
+          "file": "core/middleware.py",
+          "line": 101,
+          "kind": "call",
+          "symbol": "werkzeug.exceptions.SecurityError",
+          "scope": "core/middleware.py:processMiddleware.resolve()",
+          "test": false
+        },
+        {
+          "file": "core/middleware.py",
+          "line": 112,
+          "kind": "call",
+          "symbol": "werkzeug.exceptions.SecurityError",
+          "scope": "core/middleware.py:IntrospectionMiddleware.resolve()",
+          "test": false
+        },
+        {
+          "file": "core/middleware.py",
+          "line": 120,
+          "kind": "call",
+          "symbol": "werkzeug.exceptions.SecurityError",
+          "scope": "core/middleware.py:IGQLProtectionMiddleware.resolve()",
+          "test": false
+        }
+      ],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-cpwx-vrp4-4pq7",
+      "display_id": "GHSA-cpwx-vrp4-4pq7",
+      "aliases": [
+        "CVE-2025-27516",
+        "PYSEC-2026-1471"
+      ],
+      "package": "jinja2",
+      "package_display": "Jinja2",
+      "version": "3.1.2",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "An oversight in how the Jinja sandboxed environment interacts with the `|attr` filter allows an attacker that controls the content of a template to execute arbitrary Python code.",
+      "fixed_versions": [
+        "3.1.6"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-cpwx-vrp4-4pq7",
+      "symbols": [
+        "jinja2.sandbox",
+        "jinja2.sandbox.SandboxedEnvironment",
+        "jinja2.sandbox.ImmutableSandboxedEnvironment"
+      ],
+      "symbols_source": "curated",
+      "status": "uncertain",
+      "reason": "transitive_path",
+      "confidence": "low",
+      "explanation": "Pulled in by reachable `flask` (flask \u2192 jinja2); vulnerable symbols are known but the dependency's own code is not analysed (use --deep).",
+      "entry_point": null,
+      "path": [
+        {
+          "node": "app:<module>",
+          "display": "app.py (module)",
+          "file": "app.py",
+          "line": 9,
+          "def_line": 1,
+          "edge": "call"
+        },
+        {
+          "node": "ext:flask.Flask",
+          "display": "flask.Flask()",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        },
+        {
+          "node": "dep:flask \u2192 jinja2",
+          "display": "flask \u2192 jinja2 (dependency chain)",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": "dependency"
+        }
+      ],
+      "via": [
+        "flask",
+        "jinja2"
+      ],
+      "dynamic_sites": [],
+      "usage_sites": [],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-q2x7-8rv6-6q7h",
+      "display_id": "GHSA-q2x7-8rv6-6q7h",
+      "aliases": [
+        "CVE-2024-56326",
+        "PYSEC-2026-1475"
+      ],
+      "package": "jinja2",
+      "package_display": "Jinja2",
+      "version": "3.1.2",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "An oversight in how the Jinja sandboxed environment detects calls to `str.format` allows an attacker that controls the content of a template to execute arbitrary Python code.",
+      "fixed_versions": [
+        "3.1.5"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-q2x7-8rv6-6q7h",
+      "symbols": [
+        "jinja2.sandbox",
+        "jinja2.sandbox.SandboxedEnvironment",
+        "jinja2.sandbox.ImmutableSandboxedEnvironment"
+      ],
+      "symbols_source": "curated",
+      "status": "uncertain",
+      "reason": "transitive_path",
+      "confidence": "low",
+      "explanation": "Pulled in by reachable `flask` (flask \u2192 jinja2); vulnerable symbols are known but the dependency's own code is not analysed (use --deep).",
+      "entry_point": null,
+      "path": [
+        {
+          "node": "app:<module>",
+          "display": "app.py (module)",
+          "file": "app.py",
+          "line": 9,
+          "def_line": 1,
+          "edge": "call"
+        },
+        {
+          "node": "ext:flask.Flask",
+          "display": "flask.Flask()",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        },
+        {
+          "node": "dep:flask \u2192 jinja2",
+          "display": "flask \u2192 jinja2 (dependency chain)",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": "dependency"
+        }
+      ],
+      "via": [
+        "flask",
+        "jinja2"
+      ],
+      "dynamic_sites": [],
+      "usage_sites": [],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-248v-346w-9cwc",
+      "display_id": "GHSA-248v-346w-9cwc",
+      "aliases": [
+        "CVE-2024-39689",
+        "PYSEC-2024-230"
+      ],
+      "package": "certifi",
+      "package_display": "certifi",
+      "version": "2022.12.7",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "Certifi 2024.07.04 removes root certificates from \"GLOBALTRUST\" from the root store. These are in the process of being removed from Mozilla's trust store.",
+      "fixed_versions": [
+        "2024.7.4"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-248v-346w-9cwc",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "unreachable",
+      "reason": "not_imported",
+      "confidence": "high",
+      "explanation": "Installed but never imported or referenced by the code (looked for certifi).",
+      "entry_point": null,
+      "path": [],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-6q48-6c7w-9gw2",
+      "display_id": "GHSA-6q48-6c7w-9gw2",
+      "aliases": [
+        "PYSEC-2026-4320"
+      ],
+      "package": "certifi",
+      "package_display": "certifi",
+      "version": "2022.12.7",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "Certifi versions before 2026.10.18 include the `emSign ECC Root CA - G3` root certificate in their bundled CA store. Eight eMudhra intermediate CA certificates that chain to this root have compromised private keys and the CA has revoked the\u2026",
+      "fixed_versions": [
+        "2026.10.18"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-6q48-6c7w-9gw2",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "unreachable",
+      "reason": "not_imported",
+      "confidence": "high",
+      "explanation": "Installed but never imported or referenced by the code (looked for certifi).",
+      "entry_point": null,
+      "path": [],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-xqr8-7jwr-rhp7",
+      "display_id": "GHSA-xqr8-7jwr-rhp7",
+      "aliases": [
+        "CVE-2023-37920",
+        "PYSEC-2023-135"
+      ],
+      "package": "certifi",
+      "package_display": "certifi",
+      "version": "2022.12.7",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "Certifi 2023.07.22 removes root certificates from \"e-Tugra\" from the root store. These are in the process of being removed from Mozilla's trust store.",
+      "fixed_versions": [
+        "2023.7.22"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-xqr8-7jwr-rhp7",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "unreachable",
+      "reason": "not_imported",
+      "confidence": "high",
+      "explanation": "Installed but never imported or referenced by the code (looked for certifi).",
+      "entry_point": null,
+      "path": [],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-vqfr-h8mv-ghfj",
+      "display_id": "GHSA-vqfr-h8mv-ghfj",
+      "aliases": [
+        "CVE-2025-43859",
+        "PYSEC-2026-348"
+      ],
+      "package": "h11",
+      "package_display": "h11",
+      "version": "0.14.0",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "A leniency in h11's parsing of line terminators in chunked-coding message bodies can lead to request smuggling vulnerabilities under certain conditions.",
+      "fixed_versions": [
+        "0.16.0"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-vqfr-h8mv-ghfj",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "unreachable",
+      "reason": "not_imported",
+      "confidence": "high",
+      "explanation": "Installed but never imported or referenced by the code (looked for h11).",
+      "entry_point": null,
+      "path": [],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-65pc-fj4g-8rjx",
+      "display_id": "GHSA-65pc-fj4g-8rjx",
+      "aliases": [
+        "CVE-2026-45409",
+        "PYSEC-2026-215"
+      ],
+      "package": "idna",
+      "package_display": "idna",
+      "version": "3.4",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "This is the same issue as CVE-2024-3651, however the original remediation in 2024 was not a complete fix. Payloads such as `\"\\u0660\" * N` or `\"\\u30fb\" * N + \"\\u6f22\"` utilize the `valid_contexto` function prior to length rejection, and for \u2026",
+      "fixed_versions": [
+        "3.15"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-65pc-fj4g-8rjx",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "unreachable",
+      "reason": "not_imported",
+      "confidence": "high",
+      "explanation": "Installed but never imported or referenced by the code (looked for idna).",
+      "entry_point": null,
+      "path": [],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-jjg7-2v4v-x38h",
+      "display_id": "GHSA-jjg7-2v4v-x38h",
+      "aliases": [
+        "CVE-2024-3651",
+        "PYSEC-2024-60"
+      ],
+      "package": "idna",
+      "package_display": "idna",
+      "version": "3.4",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "A specially crafted argument to the `idna.encode()` function could consume significant resources. This may lead to a denial-of-service.",
+      "fixed_versions": [
+        "3.7"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-jjg7-2v4v-x38h",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "unreachable",
+      "reason": "not_imported",
+      "confidence": "high",
+      "explanation": "Installed but never imported or referenced by the code (looked for idna).",
+      "entry_point": null,
+      "path": [],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-6w46-j5rx-g56g",
+      "display_id": "GHSA-6w46-j5rx-g56g",
+      "aliases": [
+        "CVE-2025-71176",
+        "PYSEC-2026-1845"
+      ],
+      "package": "pytest",
+      "package_display": "pytest",
+      "version": "7.2.0",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "pytest through 9.0.2 on UNIX relies on directories with the `/tmp/pytest-of-{user}` name pattern, which allows local users to cause a denial of service or possibly gain privileges.",
+      "fixed_versions": [
+        "9.0.3"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-6w46-j5rx-g56g",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "unreachable",
+      "reason": "not_imported",
+      "confidence": "high",
+      "explanation": "Installed but never imported or referenced by the code (looked for pytest).",
+      "entry_point": null,
+      "path": [],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-cgwc-pv48-fhj5",
+      "display_id": "GHSA-cgwc-pv48-fhj5",
+      "aliases": [
+        "CVE-2026-48802",
+        "PYSEC-2026-3032"
+      ],
+      "package": "python-engineio",
+      "package_display": "python-engineio",
+      "version": "4.3.4",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "An attacker can cause the creation of unnecessary background threads in the python-engineio server by exploiting the heartbeat mechanism, which launches a thread when a new connection is received, and when the client sends a PONG packet.",
+      "fixed_versions": [
+        "4.13.2"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-cgwc-pv48-fhj5",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "unreachable",
+      "reason": "not_imported",
+      "confidence": "high",
+      "explanation": "Installed but never imported or referenced by the code (looked for engineio).",
+      "entry_point": null,
+      "path": [],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-m9gh-vj53-gvh9",
+      "display_id": "GHSA-m9gh-vj53-gvh9",
+      "aliases": [
+        "CVE-2026-48809",
+        "PYSEC-2026-3033"
+      ],
+      "package": "python-engineio",
+      "package_display": "python-engineio",
+      "version": "4.3.4",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "There are two specific configurations of the python-engineio server in which the size of incoming messages is not checked before the messages are loaded into memory. An attacker can take advantage of these to cause unnecessary memory alloca\u2026",
+      "fixed_versions": [
+        "4.13.2"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-m9gh-vj53-gvh9",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "unreachable",
+      "reason": "not_imported",
+      "confidence": "high",
+      "explanation": "Installed but never imported or referenced by the code (looked for engineio).",
+      "entry_point": null,
+      "path": [],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-5w7q-77mv-v69f",
+      "display_id": "GHSA-5w7q-77mv-v69f",
+      "aliases": [
+        "CVE-2026-48804",
+        "PYSEC-2026-3042"
+      ],
+      "package": "python-socketio",
+      "package_display": "python-socketio",
+      "version": "5.7.2",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "The python-socketio server stores binary `EVENT` and `ACK` messages in memory while it waits to receive their binary attachments. Once all the attachments are received, these messages are then processed. An attacker can submit a binary mess\u2026",
+      "fixed_versions": [
+        "5.16.2"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-5w7q-77mv-v69f",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "unreachable",
+      "reason": "not_imported",
+      "confidence": "high",
+      "explanation": "Installed but never imported or referenced by the code (looked for socketio).",
+      "entry_point": null,
+      "path": [],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-g8c6-8fjj-2r4m",
+      "display_id": "GHSA-g8c6-8fjj-2r4m",
+      "aliases": [
+        "CVE-2025-61765",
+        "PYSEC-2026-1854"
+      ],
+      "package": "python-socketio",
+      "package_display": "python-socketio",
+      "version": "5.7.2",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "A remote code execution vulnerability in python-socketio versions prior to 5.14.0 allows attackers to execute arbitrary Python code through malicious pickle deserialization in multi-server deployments on which the attacker previously gained\u2026",
+      "fixed_versions": [
+        "5.14.0"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-g8c6-8fjj-2r4m",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "unreachable",
+      "reason": "not_imported",
+      "confidence": "high",
+      "explanation": "Installed but never imported or referenced by the code (looked for socketio).",
+      "entry_point": null,
+      "path": [],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-9hjg-9r4m-mvj7",
+      "display_id": "GHSA-9hjg-9r4m-mvj7",
+      "aliases": [
+        "CVE-2024-47081",
+        "PYSEC-2026-1872"
+      ],
+      "package": "requests",
+      "package_display": "requests",
+      "version": "2.28.1",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "Due to a URL parsing issue, Requests releases prior to 2.32.4 may leak .netrc credentials to third parties for specific maliciously-crafted URLs.",
+      "fixed_versions": [
+        "2.32.4"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-9hjg-9r4m-mvj7",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "unreachable",
+      "reason": "test_only",
+      "confidence": "medium",
+      "explanation": "Only used by tests / development tooling; not reachable from production entry points.",
+      "entry_point": null,
+      "path": [],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [
+        {
+          "file": "tests/common.py",
+          "line": 1,
+          "kind": "import",
+          "symbol": "requests",
+          "scope": "tests/common.py (module)",
+          "test": true
+        },
+        {
+          "file": "tests/common.py",
+          "line": 18,
+          "kind": "call",
+          "symbol": "requests.post",
+          "scope": "tests/common.py:graph_query()",
+          "test": true
+        },
+        {
+          "file": "tests/test_auth.py",
+          "line": 1,
+          "kind": "import",
+          "symbol": "requests",
+          "scope": "tests/test_auth.py (module)",
+          "test": true
+        },
+        {
+          "file": "tests/test_batching.py",
+          "line": 1,
+          "kind": "import",
+          "symbol": "requests",
+          "scope": "tests/test_batching.py (module)",
+          "test": true
+        },
+        {
+          "file": "tests/test_batching.py",
+          "line": 11,
+          "kind": "call",
+          "symbol": "requests.post",
+          "scope": "tests/test_batching.py:test_batching()",
+          "test": true
+        },
+        {
+          "file": "tests/test_batching.py",
+          "line": 12,
+          "kind": "ref",
+          "symbol": "requests.post.status_code",
+          "scope": "tests/test_batching.py:test_batching()",
+          "test": true
+        },
+        {
+          "file": "tests/test_batching.py",
+          "line": 13,
+          "kind": "call",
+          "symbol": "requests.post.json",
+          "scope": "tests/test_batching.py:test_batching()",
+          "test": true
+        },
+        {
+          "file": "tests/test_batching.py",
+          "line": 21,
+          "kind": "call",
+          "symbol": "requests.get",
+          "scope": "tests/test_batching.py:test_batched_operation_names()",
+          "test": true
+        }
+      ],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-9wx4-h78v-vm56",
+      "display_id": "GHSA-9wx4-h78v-vm56",
+      "aliases": [
+        "CVE-2024-35195",
+        "PYSEC-2026-1873"
+      ],
+      "package": "requests",
+      "package_display": "requests",
+      "version": "2.28.1",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "When using a `requests.Session`, if the first request to a given origin is made with `verify=False`, TLS certificate verification may remain disabled for all subsequent requests to that origin, even if `verify=True` is explicitly specified \u2026",
+      "fixed_versions": [
+        "2.32.0"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-9wx4-h78v-vm56",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "unreachable",
+      "reason": "test_only",
+      "confidence": "medium",
+      "explanation": "Only used by tests / development tooling; not reachable from production entry points.",
+      "entry_point": null,
+      "path": [],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [
+        {
+          "file": "tests/common.py",
+          "line": 1,
+          "kind": "import",
+          "symbol": "requests",
+          "scope": "tests/common.py (module)",
+          "test": true
+        },
+        {
+          "file": "tests/common.py",
+          "line": 18,
+          "kind": "call",
+          "symbol": "requests.post",
+          "scope": "tests/common.py:graph_query()",
+          "test": true
+        },
+        {
+          "file": "tests/test_auth.py",
+          "line": 1,
+          "kind": "import",
+          "symbol": "requests",
+          "scope": "tests/test_auth.py (module)",
+          "test": true
+        },
+        {
+          "file": "tests/test_batching.py",
+          "line": 1,
+          "kind": "import",
+          "symbol": "requests",
+          "scope": "tests/test_batching.py (module)",
+          "test": true
+        },
+        {
+          "file": "tests/test_batching.py",
+          "line": 11,
+          "kind": "call",
+          "symbol": "requests.post",
+          "scope": "tests/test_batching.py:test_batching()",
+          "test": true
+        },
+        {
+          "file": "tests/test_batching.py",
+          "line": 12,
+          "kind": "ref",
+          "symbol": "requests.post.status_code",
+          "scope": "tests/test_batching.py:test_batching()",
+          "test": true
+        },
+        {
+          "file": "tests/test_batching.py",
+          "line": 13,
+          "kind": "call",
+          "symbol": "requests.post.json",
+          "scope": "tests/test_batching.py:test_batching()",
+          "test": true
+        },
+        {
+          "file": "tests/test_batching.py",
+          "line": 21,
+          "kind": "call",
+          "symbol": "requests.get",
+          "scope": "tests/test_batching.py:test_batched_operation_names()",
+          "test": true
+        }
+      ],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-gc5v-m9x4-r6x2",
+      "display_id": "GHSA-gc5v-m9x4-r6x2",
+      "aliases": [
+        "CVE-2026-25645",
+        "PYSEC-2026-2275"
+      ],
+      "package": "requests",
+      "package_display": "requests",
+      "version": "2.28.1",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "The `requests.utils.extract_zipped_paths()` utility function uses a predictable filename when extracting files from zip archives into the system temporary directory. If the target file already exists, it is reused without validation. A loca\u2026",
+      "fixed_versions": [
+        "2.33.0"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-gc5v-m9x4-r6x2",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "unreachable",
+      "reason": "test_only",
+      "confidence": "medium",
+      "explanation": "Only used by tests / development tooling; not reachable from production entry points.",
+      "entry_point": null,
+      "path": [],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [
+        {
+          "file": "tests/common.py",
+          "line": 1,
+          "kind": "import",
+          "symbol": "requests",
+          "scope": "tests/common.py (module)",
+          "test": true
+        },
+        {
+          "file": "tests/common.py",
+          "line": 18,
+          "kind": "call",
+          "symbol": "requests.post",
+          "scope": "tests/common.py:graph_query()",
+          "test": true
+        },
+        {
+          "file": "tests/test_auth.py",
+          "line": 1,
+          "kind": "import",
+          "symbol": "requests",
+          "scope": "tests/test_auth.py (module)",
+          "test": true
+        },
+        {
+          "file": "tests/test_batching.py",
+          "line": 1,
+          "kind": "import",
+          "symbol": "requests",
+          "scope": "tests/test_batching.py (module)",
+          "test": true
+        },
+        {
+          "file": "tests/test_batching.py",
+          "line": 11,
+          "kind": "call",
+          "symbol": "requests.post",
+          "scope": "tests/test_batching.py:test_batching()",
+          "test": true
+        },
+        {
+          "file": "tests/test_batching.py",
+          "line": 12,
+          "kind": "ref",
+          "symbol": "requests.post.status_code",
+          "scope": "tests/test_batching.py:test_batching()",
+          "test": true
+        },
+        {
+          "file": "tests/test_batching.py",
+          "line": 13,
+          "kind": "call",
+          "symbol": "requests.post.json",
+          "scope": "tests/test_batching.py:test_batching()",
+          "test": true
+        },
+        {
+          "file": "tests/test_batching.py",
+          "line": 21,
+          "kind": "call",
+          "symbol": "requests.get",
+          "scope": "tests/test_batching.py:test_batched_operation_names()",
+          "test": true
+        }
+      ],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-j8r2-6x86-q33q",
+      "display_id": "GHSA-j8r2-6x86-q33q",
+      "aliases": [
+        "CVE-2023-32681",
+        "PYSEC-2023-74"
+      ],
+      "package": "requests",
+      "package_display": "requests",
+      "version": "2.28.1",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "Since Requests v2.3.0, Requests has been vulnerable to potentially leaking `Proxy-Authorization` headers to destination servers, specifically during redirects to an HTTPS origin. This is a product of how `rebuild_proxies` is used to recompu\u2026",
+      "fixed_versions": [
+        "2.31.0"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-j8r2-6x86-q33q",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "unreachable",
+      "reason": "test_only",
+      "confidence": "medium",
+      "explanation": "Only used by tests / development tooling; not reachable from production entry points.",
+      "entry_point": null,
+      "path": [],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [
+        {
+          "file": "tests/common.py",
+          "line": 1,
+          "kind": "import",
+          "symbol": "requests",
+          "scope": "tests/common.py (module)",
+          "test": true
+        },
+        {
+          "file": "tests/common.py",
+          "line": 18,
+          "kind": "call",
+          "symbol": "requests.post",
+          "scope": "tests/common.py:graph_query()",
+          "test": true
+        },
+        {
+          "file": "tests/test_auth.py",
+          "line": 1,
+          "kind": "import",
+          "symbol": "requests",
+          "scope": "tests/test_auth.py (module)",
+          "test": true
+        },
+        {
+          "file": "tests/test_batching.py",
+          "line": 1,
+          "kind": "import",
+          "symbol": "requests",
+          "scope": "tests/test_batching.py (module)",
+          "test": true
+        },
+        {
+          "file": "tests/test_batching.py",
+          "line": 11,
+          "kind": "call",
+          "symbol": "requests.post",
+          "scope": "tests/test_batching.py:test_batching()",
+          "test": true
+        },
+        {
+          "file": "tests/test_batching.py",
+          "line": 12,
+          "kind": "ref",
+          "symbol": "requests.post.status_code",
+          "scope": "tests/test_batching.py:test_batching()",
+          "test": true
+        },
+        {
+          "file": "tests/test_batching.py",
+          "line": 13,
+          "kind": "call",
+          "symbol": "requests.post.json",
+          "scope": "tests/test_batching.py:test_batching()",
+          "test": true
+        },
+        {
+          "file": "tests/test_batching.py",
+          "line": 21,
+          "kind": "call",
+          "symbol": "requests.get",
+          "scope": "tests/test_batching.py:test_batched_operation_names()",
+          "test": true
+        }
+      ],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-2xpw-w6gg-jr37",
+      "display_id": "GHSA-2xpw-w6gg-jr37",
+      "aliases": [
+        "CVE-2025-66471",
+        "PYSEC-2026-1994"
+      ],
+      "package": "urllib3",
+      "package_display": "urllib3",
+      "version": "1.26.13",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "urllib3's [streaming API](https://urllib3.readthedocs.io/en/2.5.0/advanced-usage.html#streaming-and-i-o) is designed for the efficient handling of large HTTP responses by reading the content in chunks, rather than loading the entire respons\u2026",
+      "fixed_versions": [
+        "2.6.0"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-2xpw-w6gg-jr37",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "unreachable",
+      "reason": "not_imported",
+      "confidence": "high",
+      "explanation": "Installed but never imported or referenced by the code (looked for urllib3).",
+      "entry_point": null,
+      "path": [],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-34jh-p97f-mpxf",
+      "display_id": "GHSA-34jh-p97f-mpxf",
+      "aliases": [
+        "CVE-2024-37891",
+        "PYSEC-2026-1995"
+      ],
+      "package": "urllib3",
+      "package_display": "urllib3",
+      "version": "1.26.13",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "When using urllib3's proxy support with `ProxyManager`, the `Proxy-Authorization` header is only sent to the configured proxy, as expected.",
+      "fixed_versions": [
+        "1.26.19",
+        "2.2.2"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-34jh-p97f-mpxf",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "unreachable",
+      "reason": "not_imported",
+      "confidence": "high",
+      "explanation": "Installed but never imported or referenced by the code (looked for urllib3).",
+      "entry_point": null,
+      "path": [],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-38jv-5279-wg99",
+      "display_id": "GHSA-38jv-5279-wg99",
+      "aliases": [
+        "CVE-2026-21441",
+        "PYSEC-2026-1996"
+      ],
+      "package": "urllib3",
+      "package_display": "urllib3",
+      "version": "1.26.13",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "urllib3's [streaming API](https://urllib3.readthedocs.io/en/2.6.2/advanced-usage.html#streaming-and-i-o) is designed for the efficient handling of large HTTP responses by reading the content in chunks, rather than loading the entire respons\u2026",
+      "fixed_versions": [
+        "2.6.3"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-38jv-5279-wg99",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "unreachable",
+      "reason": "not_imported",
+      "confidence": "high",
+      "explanation": "Installed but never imported or referenced by the code (looked for urllib3).",
+      "entry_point": null,
+      "path": [],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-8988-9cw3-xx77",
+      "display_id": "GHSA-8988-9cw3-xx77",
+      "aliases": [
+        "CVE-2026-97687",
+        "PYSEC-2026-4175"
+      ],
+      "package": "urllib3",
+      "package_display": "urllib3",
+      "version": "1.26.13",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "urllib3 supports configuring TLS independently for an HTTPS proxy and the target server.",
+      "fixed_versions": [
+        "2.8.0"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-8988-9cw3-xx77",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "unreachable",
+      "reason": "not_imported",
+      "confidence": "high",
+      "explanation": "Installed but never imported or referenced by the code (looked for urllib3).",
+      "entry_point": null,
+      "path": [],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-g4mx-q9vg-27p4",
+      "display_id": "GHSA-g4mx-q9vg-27p4",
+      "aliases": [
+        "CVE-2023-45803",
+        "PYSEC-2023-212"
+      ],
+      "package": "urllib3",
+      "package_display": "urllib3",
+      "version": "1.26.13",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "urllib3 previously wouldn't remove the HTTP request body when an HTTP redirect response using status 303 \"See Other\" after the request had its method changed from one that could accept a request body (like `POST`) to `GET` as is required by\u2026",
+      "fixed_versions": [
+        "2.0.7",
+        "1.26.18"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-g4mx-q9vg-27p4",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "unreachable",
+      "reason": "not_imported",
+      "confidence": "high",
+      "explanation": "Installed but never imported or referenced by the code (looked for urllib3).",
+      "entry_point": null,
+      "path": [],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-gm62-xv2j-4w53",
+      "display_id": "GHSA-gm62-xv2j-4w53",
+      "aliases": [
+        "CVE-2025-66418",
+        "PYSEC-2026-1998"
+      ],
+      "package": "urllib3",
+      "package_display": "urllib3",
+      "version": "1.26.13",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "urllib3 supports chained HTTP encoding algorithms for response content according to RFC 9110 (e.g., `Content-Encoding: gzip, zstd`).",
+      "fixed_versions": [
+        "2.6.0"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-gm62-xv2j-4w53",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "unreachable",
+      "reason": "not_imported",
+      "confidence": "high",
+      "explanation": "Installed but never imported or referenced by the code (looked for urllib3).",
+      "entry_point": null,
+      "path": [],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-pq67-6m6q-mj2v",
+      "display_id": "GHSA-pq67-6m6q-mj2v",
+      "aliases": [
+        "CVE-2025-50181",
+        "PYSEC-2026-1999"
+      ],
+      "package": "urllib3",
+      "package_display": "urllib3",
+      "version": "1.26.13",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "urllib3 handles redirects and retries using the same mechanism, which is controlled by the `Retry` object. The most common way to disable redirects is at the request level, as follows:",
+      "fixed_versions": [
+        "2.5.0"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-pq67-6m6q-mj2v",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "unreachable",
+      "reason": "not_imported",
+      "confidence": "high",
+      "explanation": "Installed but never imported or referenced by the code (looked for urllib3).",
+      "entry_point": null,
+      "path": [],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-qccp-gfcp-xxvc",
+      "display_id": "GHSA-qccp-gfcp-xxvc",
+      "aliases": [
+        "CVE-2026-44431",
+        "PYSEC-2026-141"
+      ],
+      "package": "urllib3",
+      "package_display": "urllib3",
+      "version": "1.26.13",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "When following cross-origin redirects for requests made using urllib3\u2019s high-level APIs, such as `urllib3.request()`, `PoolManager.request()`, and `ProxyManager.request()`, sensitive headers \u2014 `Authorization`, `Cookie`, and `Proxy-Authoriza\u2026",
+      "fixed_versions": [
+        "2.7.0"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-qccp-gfcp-xxvc",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "unreachable",
+      "reason": "not_imported",
+      "confidence": "high",
+      "explanation": "Installed but never imported or referenced by the code (looked for urllib3).",
+      "entry_point": null,
+      "path": [],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-v845-jxx5-vc9f",
+      "display_id": "GHSA-v845-jxx5-vc9f",
+      "aliases": [
+        "CVE-2023-43804",
+        "PYSEC-2023-192"
+      ],
+      "package": "urllib3",
+      "package_display": "urllib3",
+      "version": "1.26.13",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "urllib3 doesn't treat the `Cookie` HTTP header special or provide any helpers for managing cookies over HTTP, that is the responsibility of the user. However, it is possible for a user to specify a `Cookie` header and unknowingly leak infor\u2026",
+      "fixed_versions": [
+        "2.0.6",
+        "1.26.17"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-v845-jxx5-vc9f",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "unreachable",
+      "reason": "not_imported",
+      "confidence": "high",
+      "explanation": "Installed but never imported or referenced by the code (looked for urllib3).",
+      "entry_point": null,
+      "path": [],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-vxq7-64xx-v4gw",
+      "display_id": "GHSA-vxq7-64xx-v4gw",
+      "aliases": [
+        "CVE-2026-97689",
+        "PYSEC-2026-4177"
+      ],
+      "package": "urllib3",
+      "package_display": "urllib3",
+      "version": "1.26.13",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "urllib3's [streaming API](https://urllib3.readthedocs.io/en/2.7.0/advanced-usage.html#streaming-and-i-o) is designed for efficiently handling large HTTP responses by reading the content in chunks, rather than loading the entire response bod\u2026",
+      "fixed_versions": [
+        "2.8.0"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-vxq7-64xx-v4gw",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "unreachable",
+      "reason": "not_imported",
+      "confidence": "high",
+      "explanation": "Installed but never imported or referenced by the code (looked for urllib3).",
+      "entry_point": null,
+      "path": [],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [],
+      "baseline": null
+    }
+  ],
+  "entry_points": [
+    {
+      "node": "app:<module>",
+      "kind": "app",
+      "label": "app.py: app = flask.Flask()",
+      "file": "app.py",
+      "line": 1
+    },
+    {
+      "node": "app:<main>",
+      "kind": "main",
+      "label": "app.py: if __name__ == '__main__'",
+      "file": "app.py",
+      "line": 25
+    },
+    {
+      "node": "core.views:<module>",
+      "kind": "app",
+      "label": "core/views.py (registers http routes)",
+      "file": "core/views.py",
+      "line": 1
+    },
+    {
+      "node": "core.views:index",
+      "kind": "http_route",
+      "label": "@app.route",
+      "file": "core/views.py",
+      "line": 393
+    },
+    {
+      "node": "core.views:about",
+      "kind": "http_route",
+      "label": "@app.route",
+      "file": "core/views.py",
+      "line": 399
+    },
+    {
+      "node": "core.views:solutions",
+      "kind": "http_route",
+      "label": "@app.route",
+      "file": "core/views.py",
+      "line": 403
+    },
+    {
+      "node": "core.views:create_paste",
+      "kind": "http_route",
+      "label": "@app.route",
+      "file": "core/views.py",
+      "line": 407
+    },
+    {
+      "node": "core.views:import_paste",
+      "kind": "http_route",
+      "label": "@app.route",
+      "file": "core/views.py",
+      "line": 411
+    },
+    {
+      "node": "core.views:upload_paste",
+      "kind": "http_route",
+      "label": "@app.route",
+      "file": "core/views.py",
+      "line": 415
+    },
+    {
+      "node": "core.views:my_paste",
+      "kind": "http_route",
+      "label": "@app.route",
+      "file": "core/views.py",
+      "line": 419
+    },
+    {
+      "node": "core.views:public_paste",
+      "kind": "http_route",
+      "label": "@app.route",
+      "file": "core/views.py",
+      "line": 423
+    },
+    {
+      "node": "core.views:audit",
+      "kind": "http_route",
+      "label": "@app.route",
+      "file": "core/views.py",
+      "line": 427
+    },
+    {
+      "node": "core.views:start_over",
+      "kind": "http_route",
+      "label": "@app.route",
+      "file": "core/views.py",
+      "line": 432
+    },
+    {
+      "node": "core.views:difficulty",
+      "kind": "http_route",
+      "label": "@app.route",
+      "file": "core/views.py",
+      "line": 442
+    },
+    {
+      "node": "core.views:get_difficulty",
+      "kind": "hook",
+      "label": "@app.context_processor",
+      "file": "core/views.py",
+      "line": 455
+    },
+    {
+      "node": "core.views:get_server_info",
+      "kind": "hook",
+      "label": "@app.context_processor",
+      "file": "core/views.py",
+      "line": 464
+    },
+    {
+      "node": "core.views:set_difficulty",
+      "kind": "hook",
+      "label": "@app.before_request",
+      "file": "core/views.py",
+      "line": 469
+    },
+    {
+      "node": "setup:<module>",
+      "kind": "script",
+      "label": "setup.py (run as script)",
+      "file": "setup.py",
+      "line": 1
+    },
+    {
+      "node": "setup:<main>",
+      "kind": "main",
+      "label": "setup.py: if __name__ == '__main__'",
+      "file": "setup.py",
+      "line": 117
+    }
+  ],
+  "test_entry_points": 71,
+  "dependencies": [
+    {
+      "name": "aniso8601",
+      "version": "7.0.0",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "attrs",
+      "version": "22.1.0",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "bidict",
+      "version": "0.22.0",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "certifi",
+      "version": "2022.12.7",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "charset-normalizer",
+      "version": "2.1.1",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "click",
+      "version": "8.1.3",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "exceptiongroup",
+      "version": "1.0.4",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "flask",
+      "version": "2.2.2",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "click",
+        "itsdangerous",
+        "jinja2",
+        "werkzeug"
+      ]
+    },
+    {
+      "name": "flask-graphql",
+      "version": "2.0.1",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "flask-graphql-auth",
+      "version": "1.3.3",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "flask-socketio",
+      "version": "5.3.2",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "flask",
+        "python-socketio"
+      ]
+    },
+    {
+      "name": "flask-sqlalchemy",
+      "version": "3.0.2",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "flask",
+        "sqlalchemy"
+      ]
+    },
+    {
+      "name": "gevent",
+      "version": "22.10.2",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "gevent-websocket",
+      "version": "0.10.1",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "gevent"
+      ]
+    },
+    {
+      "name": "graphene",
+      "version": "2.1.9",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "aniso8601",
+        "graphql-core",
+        "graphql-relay",
+        "six"
+      ]
+    },
+    {
+      "name": "graphene-sqlalchemy",
+      "version": "2.3.0",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "graphene",
+        "promise",
+        "singledispatch",
+        "six",
+        "sqlalchemy"
+      ]
+    },
+    {
+      "name": "graphql-core",
+      "version": "2.3.2",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "promise",
+        "rx",
+        "six"
+      ]
+    },
+    {
+      "name": "graphql-relay",
+      "version": "2.0.1",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "graphql-core",
+        "promise",
+        "six"
+      ]
+    },
+    {
+      "name": "graphql-server-core",
+      "version": "1.2.0",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "graphql-ws",
+      "version": "0.4.4",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "graphql-core"
+      ]
+    },
+    {
+      "name": "greenlet",
+      "version": "2.0.1",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "h11",
+      "version": "0.14.0",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "idna",
+      "version": "3.4",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "iniconfig",
+      "version": "1.1.1",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "itsdangerous",
+      "version": "2.1.2",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "jinja2",
+      "version": "3.1.2",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "markupsafe"
+      ]
+    },
+    {
+      "name": "markupsafe",
+      "version": "2.1.1",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "packaging",
+      "version": "22.0",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "pluggy",
+      "version": "1.0.0",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "promise",
+      "version": "2.3",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "pyjwt",
+      "version": "2.0.1",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "pytest",
+      "version": "7.2.0",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "attrs",
+        "iniconfig",
+        "packaging",
+        "pluggy"
+      ]
+    },
+    {
+      "name": "python-engineio",
+      "version": "4.3.4",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "python-socketio",
+      "version": "5.7.2",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "bidict",
+        "python-engineio"
+      ]
+    },
+    {
+      "name": "requests",
+      "version": "2.28.1",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "certifi",
+        "charset-normalizer",
+        "idna",
+        "urllib3"
+      ]
+    },
+    {
+      "name": "rx",
+      "version": "1.6.1",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "simple-websocket",
+      "version": "0.9.0",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "wsproto"
+      ]
+    },
+    {
+      "name": "singledispatch",
+      "version": "3.7.0",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "six"
+      ]
+    },
+    {
+      "name": "six",
+      "version": "1.16.0",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "sqlalchemy",
+      "version": "1.4.44",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "tomli",
+      "version": "2.0.1",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "urllib3",
+      "version": "1.26.13",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "werkzeug",
+      "version": "2.2.2",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "markupsafe"
+      ]
+    },
+    {
+      "name": "wsproto",
+      "version": "1.2.0",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "h11"
+      ]
+    },
+    {
+      "name": "zope-event",
+      "version": "4.5.0",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "zope-interface",
+      "version": "5.5.2",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    }
+  ],
+  "dependency_graph": true,
+  "warnings": [
+    "pip resolution failed:   note: This error originates from a subprocess, and is likely not a problem with pip. | ERROR: Failed to build 'gevent' when getting requirements to build wheel",
+    "OSV API unavailable (URLError); used PyPI JSON advisories"
+  ],
+  "stats": {
+    "modules": 35,
+    "library_modules": 0,
+    "functions": 146,
+    "classes": 42,
+    "nodes_reached": 171,
+    "edges_computed": 741,
+    "dependencies": 46,
+    "vulnerable_dependencies": 13,
+    "parse_errors": 0,
+    "timings": {
+      "dependencies": 9.339,
+      "advisories": 1.081,
+      "parse": 0.034,
+      "reachability": 0.011,
+      "total": 10.466
+    },
+    "source": "pypi",
+    "deploy_files": [
+      "Dockerfile"
+    ],
+    "dependency_graph": true
+  }
+}

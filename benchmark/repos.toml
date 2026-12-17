@@ -1,0 +1,48 @@
+# Repositories used for the README benchmark. `ref` pins a commit for reproducibility
+# (omit it to benchmark the default branch head; the script records the SHA it scanned).
+
+[[repo]]
+name = "pygoat"
+url = "https://github.com/adeyosemanputra/pygoat"
+kind = "Django (OWASP training app)"
+
+[[repo]]
+name = "netbox"
+url = "https://github.com/netbox-community/netbox"
+kind = "Django app (large)"
+
+[[repo]]
+name = "dvga"
+url = "https://github.com/dolevf/Damn-Vulnerable-GraphQL-Application"
+kind = "Flask + Graphene"
+
+[[repo]]
+name = "microblog"
+url = "https://github.com/miguelgrinberg/microblog"
+kind = "Flask app"
+
+[[repo]]
+name = "redash"
+url = "https://github.com/getredash/redash"
+kind = "Flask app (large)"
+
+[[repo]]
+name = "ctfd"
+url = "https://github.com/CTFd/CTFd"
+kind = "Flask app"
+
+[[repo]]
+name = "lemur"
+url = "https://github.com/Netflix/lemur"
+kind = "Flask app (certificates)"
+
+[[repo]]
+name = "taiga-back"
+url = "https://github.com/taigaio/taiga-back"
+kind = "Django REST app"
+
+[[repo]]
+name = "kitsune"
+url = "https://github.com/mozilla/kitsune"
+kind = "Django app (large)"
+

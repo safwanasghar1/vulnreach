@@ -1,0 +1,5610 @@
+{
+  "tool": {
+    "name": "vulnreach",
+    "version": "0.1.0"
+  },
+  "generated_at": "2026-12-17T19:26:49+00:00",
+  "root": "microblog",
+  "summary": {
+    "total_alerts": 59,
+    "reachable": 54,
+    "uncertain": 0,
+    "unreachable": 5,
+    "noise_reduction_pct": 8.5,
+    "vulnerable_packages": 17,
+    "packages_by_status": {
+      "reachable": 15,
+      "uncertain": 0,
+      "unreachable": 3
+    },
+    "new_in_pr": 0,
+    "entry_points": 39,
+    "mode": "app"
+  },
+  "findings": [
+    {
+      "id": "GHSA-248v-346w-9cwc",
+      "display_id": "GHSA-248v-346w-9cwc",
+      "aliases": [
+        "CVE-2024-39689",
+        "PYSEC-2024-230"
+      ],
+      "package": "certifi",
+      "package_display": "certifi",
+      "version": "2023.11.17",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "Certifi 2024.07.04 removes root certificates from \"GLOBALTRUST\" from the root store. These are in the process of being removed from Mozilla's trust store.",
+      "fixed_versions": [
+        "2024.7.4"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-248v-346w-9cwc",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "high",
+      "explanation": "Reachable from app `app/main/routes.py (registers hooks)`: 4 hop(s) to `certifi.core.where`.",
+      "entry_point": "app/main/routes.py (registers hooks)",
+      "path": [
+        {
+          "node": "app.main.routes:<module>",
+          "display": "app/main/routes.py (module)",
+          "file": "app/main/routes.py",
+          "line": 12,
+          "def_line": 1,
+          "edge": "import"
+        },
+        {
+          "node": "app.translate:<module>",
+          "display": "app/translate.py (module)",
+          "file": "app/translate.py",
+          "line": 1,
+          "def_line": 1,
+          "edge": "import"
+        },
+        {
+          "node": "requests:<module>",
+          "display": "requests/__init__.py (module)",
+          "file": "requests/__init__.py",
+          "line": 147,
+          "def_line": 1,
+          "edge": "import"
+        },
+        {
+          "node": "requests.utils:<module>",
+          "display": "requests/utils.py (module)",
+          "file": "requests/utils.py",
+          "line": 63,
+          "def_line": 1,
+          "edge": "call"
+        },
+        {
+          "node": "certifi.core:where",
+          "display": "certifi/core.py:where()",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-6q48-6c7w-9gw2",
+      "display_id": "GHSA-6q48-6c7w-9gw2",
+      "aliases": [
+        "PYSEC-2026-4320"
+      ],
+      "package": "certifi",
+      "package_display": "certifi",
+      "version": "2023.11.17",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "Certifi versions before 2026.10.18 include the `emSign ECC Root CA - G3` root certificate in their bundled CA store. Eight eMudhra intermediate CA certificates that chain to this root have compromised private keys and the CA has revoked the\u2026",
+      "fixed_versions": [
+        "2026.10.18"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-6q48-6c7w-9gw2",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "high",
+      "explanation": "Reachable from app `app/main/routes.py (registers hooks)`: 4 hop(s) to `certifi.core.where`.",
+      "entry_point": "app/main/routes.py (registers hooks)",
+      "path": [
+        {
+          "node": "app.main.routes:<module>",
+          "display": "app/main/routes.py (module)",
+          "file": "app/main/routes.py",
+          "line": 12,
+          "def_line": 1,
+          "edge": "import"
+        },
+        {
+          "node": "app.translate:<module>",
+          "display": "app/translate.py (module)",
+          "file": "app/translate.py",
+          "line": 1,
+          "def_line": 1,
+          "edge": "import"
+        },
+        {
+          "node": "requests:<module>",
+          "display": "requests/__init__.py (module)",
+          "file": "requests/__init__.py",
+          "line": 147,
+          "def_line": 1,
+          "edge": "import"
+        },
+        {
+          "node": "requests.utils:<module>",
+          "display": "requests/utils.py (module)",
+          "file": "requests/utils.py",
+          "line": 63,
+          "def_line": 1,
+          "edge": "call"
+        },
+        {
+          "node": "certifi.core:where",
+          "display": "certifi/core.py:where()",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [],
+      "baseline": null
+    },
+    {
+      "id": "PYSEC-2026-1307",
+      "display_id": "GHSA-3rq5-2g8h-59hc",
+      "aliases": [
+        "CVE-2023-29483",
+        "GHSA-3rq5-2g8h-59hc"
+      ],
+      "package": "dnspython",
+      "package_display": "dnspython",
+      "version": "2.4.2",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "eventlet before 0.35.2, as used in dnspython before 2.6.0, allows remote attackers to interfere with DNS name resolution by quickly sending an invalid packet from the expected IP address and source port, aka a \"TuDoor\" attack. In other word\u2026",
+      "fixed_versions": [
+        "2.6.1"
+      ],
+      "url": "https://osv.dev/vulnerability/PYSEC-2026-1307",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "high",
+      "explanation": "Reachable from app `app/auth/routes.py (registers http routes)`: 7 hop(s) to `dns.exception.Timeout`.",
+      "entry_point": "app/auth/routes.py (registers http routes)",
+      "path": [
+        {
+          "node": "app.auth.routes:<module>",
+          "display": "app/auth/routes.py (module)",
+          "file": "app/auth/routes.py",
+          "line": 8,
+          "def_line": 1,
+          "edge": "import"
+        },
+        {
+          "node": "app.auth.forms:<module>",
+          "display": "app/auth/forms.py (module)",
+          "file": "app/auth/forms.py",
+          "line": 4,
+          "def_line": 1,
+          "edge": "import"
+        },
+        {
+          "node": "wtforms.validators:<module>",
+          "display": "wtforms/validators.py (module)",
+          "file": "wtforms/validators.py",
+          "line": 718,
+          "def_line": 1,
+          "edge": "ref"
+        },
+        {
+          "node": "wtforms.validators:Email",
+          "display": "wtforms/validators.py:Email",
+          "file": "wtforms/validators.py",
+          "line": 365,
+          "def_line": 365,
+          "edge": "dunder"
+        },
+        {
+          "node": "wtforms.validators:Email.__call__",
+          "display": "wtforms/validators.py:Email.__call__()",
+          "file": "wtforms/validators.py",
+          "line": 410,
+          "def_line": 399,
+          "edge": "call"
+        },
+        {
+          "node": "email_validator.validate_email:validate_email",
+          "display": "email_validator/validate_email.py:validate_email()",
+          "file": "email_validator/validate_email.py",
+          "line": 140,
+          "def_line": 8,
+          "edge": "call"
+        },
+        {
+          "node": "email_validator.deliverability:validate_email_deliverability",
+          "display": "email_validator/deliverability.py:validate_email_deliverability()",
+          "file": "email_validator/deliverability.py",
+          "line": 111,
+          "def_line": 19,
+          "edge": "ref"
+        },
+        {
+          "node": "dns.exception:Timeout",
+          "display": "dns/exception.py:Timeout",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-45c3-73f7-pv4m",
+      "display_id": "GHSA-45c3-73f7-pv4m",
+      "aliases": [
+        "CVE-2026-114605"
+      ],
+      "package": "dnspython",
+      "package_display": "dnspython",
+      "version": "2.4.2",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "A maliciously crafted DNS message may cause dns.name.from_wire_parser() to use excessive CPU for DNS name decompression.  Applications that process untrusted DNS wire form messages with dnspython may be degraded or DoS'd by the extra CPU us\u2026",
+      "fixed_versions": [
+        "2.9.0"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-45c3-73f7-pv4m",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "high",
+      "explanation": "Reachable from app `app/auth/routes.py (registers http routes)`: 7 hop(s) to `dns.exception.Timeout`.",
+      "entry_point": "app/auth/routes.py (registers http routes)",
+      "path": [
+        {
+          "node": "app.auth.routes:<module>",
+          "display": "app/auth/routes.py (module)",
+          "file": "app/auth/routes.py",
+          "line": 8,
+          "def_line": 1,
+          "edge": "import"
+        },
+        {
+          "node": "app.auth.forms:<module>",
+          "display": "app/auth/forms.py (module)",
+          "file": "app/auth/forms.py",
+          "line": 4,
+          "def_line": 1,
+          "edge": "import"
+        },
+        {
+          "node": "wtforms.validators:<module>",
+          "display": "wtforms/validators.py (module)",
+          "file": "wtforms/validators.py",
+          "line": 718,
+          "def_line": 1,
+          "edge": "ref"
+        },
+        {
+          "node": "wtforms.validators:Email",
+          "display": "wtforms/validators.py:Email",
+          "file": "wtforms/validators.py",
+          "line": 365,
+          "def_line": 365,
+          "edge": "dunder"
+        },
+        {
+          "node": "wtforms.validators:Email.__call__",
+          "display": "wtforms/validators.py:Email.__call__()",
+          "file": "wtforms/validators.py",
+          "line": 410,
+          "def_line": 399,
+          "edge": "call"
+        },
+        {
+          "node": "email_validator.validate_email:validate_email",
+          "display": "email_validator/validate_email.py:validate_email()",
+          "file": "email_validator/validate_email.py",
+          "line": 140,
+          "def_line": 8,
+          "edge": "call"
+        },
+        {
+          "node": "email_validator.deliverability:validate_email_deliverability",
+          "display": "email_validator/deliverability.py:validate_email_deliverability()",
+          "file": "email_validator/deliverability.py",
+          "line": 111,
+          "def_line": 19,
+          "edge": "ref"
+        },
+        {
+          "node": "dns.exception:Timeout",
+          "display": "dns/exception.py:Timeout",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-vvf4-9x63-8xvv",
+      "display_id": "GHSA-vvf4-9x63-8xvv",
+      "aliases": [
+        "CVE-2026-128089"
+      ],
+      "package": "dnspython",
+      "package_display": "dnspython",
+      "version": "2.4.2",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "A maliciously crafted zone file could use a WKS record to consume excessive memory and CPU, possibly causing the process to exit due to memory exhaustion.",
+      "fixed_versions": [
+        "2.9.2"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-vvf4-9x63-8xvv",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "high",
+      "explanation": "Reachable from app `app/auth/routes.py (registers http routes)`: 7 hop(s) to `dns.exception.Timeout`.",
+      "entry_point": "app/auth/routes.py (registers http routes)",
+      "path": [
+        {
+          "node": "app.auth.routes:<module>",
+          "display": "app/auth/routes.py (module)",
+          "file": "app/auth/routes.py",
+          "line": 8,
+          "def_line": 1,
+          "edge": "import"
+        },
+        {
+          "node": "app.auth.forms:<module>",
+          "display": "app/auth/forms.py (module)",
+          "file": "app/auth/forms.py",
+          "line": 4,
+          "def_line": 1,
+          "edge": "import"
+        },
+        {
+          "node": "wtforms.validators:<module>",
+          "display": "wtforms/validators.py (module)",
+          "file": "wtforms/validators.py",
+          "line": 718,
+          "def_line": 1,
+          "edge": "ref"
+        },
+        {
+          "node": "wtforms.validators:Email",
+          "display": "wtforms/validators.py:Email",
+          "file": "wtforms/validators.py",
+          "line": 365,
+          "def_line": 365,
+          "edge": "dunder"
+        },
+        {
+          "node": "wtforms.validators:Email.__call__",
+          "display": "wtforms/validators.py:Email.__call__()",
+          "file": "wtforms/validators.py",
+          "line": 410,
+          "def_line": 399,
+          "edge": "call"
+        },
+        {
+          "node": "email_validator.validate_email:validate_email",
+          "display": "email_validator/validate_email.py:validate_email()",
+          "file": "email_validator/validate_email.py",
+          "line": 140,
+          "def_line": 8,
+          "edge": "call"
+        },
+        {
+          "node": "email_validator.deliverability:validate_email_deliverability",
+          "display": "email_validator/deliverability.py:validate_email_deliverability()",
+          "file": "email_validator/deliverability.py",
+          "line": 111,
+          "def_line": 19,
+          "edge": "ref"
+        },
+        {
+          "node": "dns.exception:Timeout",
+          "display": "dns/exception.py:Timeout",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-68rp-wp8r-4726",
+      "display_id": "GHSA-68rp-wp8r-4726",
+      "aliases": [
+        "CVE-2026-27205",
+        "PYSEC-2026-2151"
+      ],
+      "package": "flask",
+      "package_display": "Flask",
+      "version": "3.0.0",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "When the `session` object is accessed, Flask should set the `Vary: Cookie` header. This instructs caches not to cache the response, as it may contain information specific to a logged in user. This is handled in most cases, but some forms of\u2026",
+      "fixed_versions": [
+        "3.1.3"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-68rp-wp8r-4726",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "high",
+      "explanation": "Reachable from app `app/cli.py (registers clis)`: 1 hop(s) to `flask.blueprints.Blueprint`.",
+      "entry_point": "app/cli.py (registers clis)",
+      "path": [
+        {
+          "node": "app.cli:<module>",
+          "display": "app/cli.py (module)",
+          "file": "app/cli.py",
+          "line": 5,
+          "def_line": 1,
+          "edge": "call"
+        },
+        {
+          "node": "flask.blueprints:Blueprint",
+          "display": "flask/blueprints.py:Blueprint",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [
+        {
+          "file": "app/__init__.py",
+          "line": 4,
+          "kind": "import",
+          "symbol": "flask",
+          "scope": "app/__init__.py (module)",
+          "test": false
+        },
+        {
+          "file": "app/__init__.py",
+          "line": 32,
+          "kind": "call",
+          "symbol": "flask.app.Flask",
+          "scope": "app/__init__.py:create_app()",
+          "test": false
+        },
+        {
+          "file": "app/__init__.py",
+          "line": 33,
+          "kind": "call",
+          "symbol": "flask.config.Config.from_object",
+          "scope": "app/__init__.py:create_app()",
+          "test": false
+        },
+        {
+          "file": "app/__init__.py",
+          "line": 47,
+          "kind": "call",
+          "symbol": "flask.sansio.app.App.register_blueprint",
+          "scope": "app/__init__.py:create_app()",
+          "test": false
+        },
+        {
+          "file": "app/cli.py",
+          "line": 2,
+          "kind": "import",
+          "symbol": "flask",
+          "scope": "app/cli.py (module)",
+          "test": false
+        },
+        {
+          "file": "app/cli.py",
+          "line": 5,
+          "kind": "call",
+          "symbol": "flask.blueprints.Blueprint",
+          "scope": "app/cli.py (module)",
+          "test": false
+        },
+        {
+          "file": "app/cli.py",
+          "line": 8,
+          "kind": "call",
+          "symbol": "flask.cli.AppGroup.group",
+          "scope": "app/cli.py (module)",
+          "test": false
+        },
+        {
+          "file": "app/email.py",
+          "line": 2,
+          "kind": "import",
+          "symbol": "flask",
+          "scope": "app/email.py (module)",
+          "test": false
+        }
+      ],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-p44q-vqpr-4xmg",
+      "display_id": "GHSA-p44q-vqpr-4xmg",
+      "aliases": [
+        "CVE-2026-34531",
+        "PYSEC-2026-2152"
+      ],
+      "package": "flask-httpauth",
+      "package_display": "Flask-HTTPAuth",
+      "version": "4.8.0",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "In a situation where the client makes a request to a token protected resource without passing a token, or passing an empty token, Flask-HTTPAuth would invoke the application's token verification callback function with the `token` argument s\u2026",
+      "fixed_versions": [
+        "4.8.1"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-p44q-vqpr-4xmg",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "high",
+      "explanation": "Reachable from http route `@bp.route`: 1 hop(s) to `flask_httpauth.HTTPAuth.current_user`.",
+      "entry_point": "@bp.route",
+      "path": [
+        {
+          "node": "app.api.tokens:get_token",
+          "display": "app/api/tokens.py:get_token()",
+          "file": "app/api/tokens.py",
+          "line": 9,
+          "def_line": 8,
+          "edge": "call"
+        },
+        {
+          "node": "flask_httpauth:HTTPAuth.current_user",
+          "display": "flask_httpauth.py:HTTPAuth.current_user()",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [
+        {
+          "file": "app/api/auth.py",
+          "line": 2,
+          "kind": "import",
+          "symbol": "flask_httpauth",
+          "scope": "app/api/auth.py (module)",
+          "test": false
+        },
+        {
+          "file": "app/api/auth.py",
+          "line": 7,
+          "kind": "call",
+          "symbol": "flask_httpauth.HTTPBasicAuth",
+          "scope": "app/api/auth.py (module)",
+          "test": false
+        },
+        {
+          "file": "app/api/auth.py",
+          "line": 8,
+          "kind": "call",
+          "symbol": "flask_httpauth.HTTPTokenAuth",
+          "scope": "app/api/auth.py (module)",
+          "test": false
+        },
+        {
+          "file": "app/api/auth.py",
+          "line": 11,
+          "kind": "ref",
+          "symbol": "flask_httpauth.HTTPBasicAuth.verify_password",
+          "scope": "app/api/auth.py (module)",
+          "test": false
+        },
+        {
+          "file": "app/api/auth.py",
+          "line": 18,
+          "kind": "ref",
+          "symbol": "flask_httpauth.HTTPAuth.error_handler",
+          "scope": "app/api/auth.py (module)",
+          "test": false
+        },
+        {
+          "file": "app/api/auth.py",
+          "line": 23,
+          "kind": "ref",
+          "symbol": "flask_httpauth.HTTPTokenAuth.verify_token",
+          "scope": "app/api/auth.py (module)",
+          "test": false
+        },
+        {
+          "file": "app/api/tokens.py",
+          "line": 7,
+          "kind": "ref",
+          "symbol": "flask_httpauth.HTTPAuth.login_required",
+          "scope": "app/api/tokens.py (module)",
+          "test": false
+        },
+        {
+          "file": "app/api/tokens.py",
+          "line": 9,
+          "kind": "call",
+          "symbol": "flask_httpauth.HTTPAuth.current_user",
+          "scope": "app/api/tokens.py:get_token()",
+          "test": false
+        }
+      ],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-hc5x-x2vx-497g",
+      "display_id": "GHSA-hc5x-x2vx-497g",
+      "aliases": [
+        "CVE-2024-6827",
+        "PYSEC-2026-1433"
+      ],
+      "package": "gunicorn",
+      "package_display": "gunicorn",
+      "version": "21.2.0",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "Gunicorn version 21.2.0 does not properly validate the value of the 'Transfer-Encoding' header as specified in the RFC standards, which leads to the default fallback method of 'Content-Length,' making it vulnerable to TE.CL request smugglin\u2026",
+      "fixed_versions": [
+        "22.0.0"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-hc5x-x2vx-497g",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "runtime_launcher",
+      "confidence": "high",
+      "explanation": "`gunicorn` is the process runner: `web: flask db upgrade; flask translate compile; gunicorn microblog:app` (Procfile:1).",
+      "entry_point": "Procfile:1",
+      "path": [
+        {
+          "node": "deploy:Procfile",
+          "display": "web: flask db upgrade; flask translate compile; gunicorn microblog:app",
+          "file": "Procfile",
+          "line": 1,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-w3h3-4rj7-4ph4",
+      "display_id": "GHSA-w3h3-4rj7-4ph4",
+      "aliases": [
+        "CVE-2024-1135",
+        "PYSEC-2026-1434"
+      ],
+      "package": "gunicorn",
+      "package_display": "gunicorn",
+      "version": "21.2.0",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "Gunicorn fails to properly validate Transfer-Encoding headers, leading to HTTP Request Smuggling (HRS) vulnerabilities. By crafting requests with conflicting Transfer-Encoding headers, attackers can bypass security restrictions and access r\u2026",
+      "fixed_versions": [
+        "22.0.0"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-w3h3-4rj7-4ph4",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "runtime_launcher",
+      "confidence": "high",
+      "explanation": "`gunicorn` is the process runner: `web: flask db upgrade; flask translate compile; gunicorn microblog:app` (Procfile:1).",
+      "entry_point": "Procfile:1",
+      "path": [
+        {
+          "node": "deploy:Procfile",
+          "display": "web: flask db upgrade; flask translate compile; gunicorn microblog:app",
+          "file": "Procfile",
+          "line": 1,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-65pc-fj4g-8rjx",
+      "display_id": "GHSA-65pc-fj4g-8rjx",
+      "aliases": [
+        "CVE-2026-45409",
+        "PYSEC-2026-215"
+      ],
+      "package": "idna",
+      "package_display": "idna",
+      "version": "3.4",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "This is the same issue as CVE-2024-3651, however the original remediation in 2024 was not a complete fix. Payloads such as `\"\\u0660\" * N` or `\"\\u30fb\" * N + \"\\u6f22\"` utilize the `valid_contexto` function prior to length rejection, and for \u2026",
+      "fixed_versions": [
+        "3.15"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-65pc-fj4g-8rjx",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "high",
+      "explanation": "Reachable from app `app/auth/routes.py (registers http routes)`: 7 hop(s) to `idna.core.IDNAError`.",
+      "entry_point": "app/auth/routes.py (registers http routes)",
+      "path": [
+        {
+          "node": "app.auth.routes:<module>",
+          "display": "app/auth/routes.py (module)",
+          "file": "app/auth/routes.py",
+          "line": 8,
+          "def_line": 1,
+          "edge": "import"
+        },
+        {
+          "node": "app.auth.forms:<module>",
+          "display": "app/auth/forms.py (module)",
+          "file": "app/auth/forms.py",
+          "line": 4,
+          "def_line": 1,
+          "edge": "import"
+        },
+        {
+          "node": "wtforms.validators:<module>",
+          "display": "wtforms/validators.py (module)",
+          "file": "wtforms/validators.py",
+          "line": 718,
+          "def_line": 1,
+          "edge": "ref"
+        },
+        {
+          "node": "wtforms.validators:Email",
+          "display": "wtforms/validators.py:Email",
+          "file": "wtforms/validators.py",
+          "line": 365,
+          "def_line": 365,
+          "edge": "dunder"
+        },
+        {
+          "node": "wtforms.validators:Email.__call__",
+          "display": "wtforms/validators.py:Email.__call__()",
+          "file": "wtforms/validators.py",
+          "line": 410,
+          "def_line": 399,
+          "edge": "call"
+        },
+        {
+          "node": "email_validator.validate_email:validate_email",
+          "display": "email_validator/validate_email.py:validate_email()",
+          "file": "email_validator/validate_email.py",
+          "line": 112,
+          "def_line": 8,
+          "edge": "call"
+        },
+        {
+          "node": "email_validator.syntax:validate_email_domain_name",
+          "display": "email_validator/syntax.py:validate_email_domain_name()",
+          "file": "email_validator/syntax.py",
+          "line": 330,
+          "def_line": 304,
+          "edge": "ref"
+        },
+        {
+          "node": "idna.core:IDNAError",
+          "display": "idna/core.py:IDNAError",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-jjg7-2v4v-x38h",
+      "display_id": "GHSA-jjg7-2v4v-x38h",
+      "aliases": [
+        "CVE-2024-3651",
+        "PYSEC-2024-60"
+      ],
+      "package": "idna",
+      "package_display": "idna",
+      "version": "3.4",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "A specially crafted argument to the `idna.encode()` function could consume significant resources. This may lead to a denial-of-service.",
+      "fixed_versions": [
+        "3.7"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-jjg7-2v4v-x38h",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "high",
+      "explanation": "Reachable from app `app/auth/routes.py (registers http routes)`: 7 hop(s) to `idna.core.IDNAError`.",
+      "entry_point": "app/auth/routes.py (registers http routes)",
+      "path": [
+        {
+          "node": "app.auth.routes:<module>",
+          "display": "app/auth/routes.py (module)",
+          "file": "app/auth/routes.py",
+          "line": 8,
+          "def_line": 1,
+          "edge": "import"
+        },
+        {
+          "node": "app.auth.forms:<module>",
+          "display": "app/auth/forms.py (module)",
+          "file": "app/auth/forms.py",
+          "line": 4,
+          "def_line": 1,
+          "edge": "import"
+        },
+        {
+          "node": "wtforms.validators:<module>",
+          "display": "wtforms/validators.py (module)",
+          "file": "wtforms/validators.py",
+          "line": 718,
+          "def_line": 1,
+          "edge": "ref"
+        },
+        {
+          "node": "wtforms.validators:Email",
+          "display": "wtforms/validators.py:Email",
+          "file": "wtforms/validators.py",
+          "line": 365,
+          "def_line": 365,
+          "edge": "dunder"
+        },
+        {
+          "node": "wtforms.validators:Email.__call__",
+          "display": "wtforms/validators.py:Email.__call__()",
+          "file": "wtforms/validators.py",
+          "line": 410,
+          "def_line": 399,
+          "edge": "call"
+        },
+        {
+          "node": "email_validator.validate_email:validate_email",
+          "display": "email_validator/validate_email.py:validate_email()",
+          "file": "email_validator/validate_email.py",
+          "line": 112,
+          "def_line": 8,
+          "edge": "call"
+        },
+        {
+          "node": "email_validator.syntax:validate_email_domain_name",
+          "display": "email_validator/syntax.py:validate_email_domain_name()",
+          "file": "email_validator/syntax.py",
+          "line": 330,
+          "def_line": 304,
+          "edge": "ref"
+        },
+        {
+          "node": "idna.core:IDNAError",
+          "display": "idna/core.py:IDNAError",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-gmj6-6f8f-6699",
+      "display_id": "GHSA-gmj6-6f8f-6699",
+      "aliases": [
+        "CVE-2024-56201",
+        "PYSEC-2026-1472"
+      ],
+      "package": "jinja2",
+      "package_display": "Jinja2",
+      "version": "3.1.2",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "A bug in the Jinja compiler allows an attacker that controls both the content and filename of a template to execute arbitrary Python code, regardless of if Jinja's sandbox is used.",
+      "fixed_versions": [
+        "3.1.5"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-gmj6-6f8f-6699",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "high",
+      "explanation": "Reachable from app `app/api/users.py (registers http routes)`: 3 hop(s) to `jinja2.environment.Environment`.",
+      "entry_point": "app/api/users.py (registers http routes)",
+      "path": [
+        {
+          "node": "app.api.users:<module>",
+          "display": "app/api/users.py (module)",
+          "file": "app/api/users.py",
+          "line": 2,
+          "def_line": 1,
+          "edge": "import"
+        },
+        {
+          "node": "flask:<module>",
+          "display": "flask/__init__.py (module)",
+          "file": "flask/__init__.py",
+          "line": 38,
+          "def_line": 1,
+          "edge": "import"
+        },
+        {
+          "node": "flask.templating:<module>",
+          "display": "flask/templating.py (module)",
+          "file": "flask/templating.py",
+          "line": 39,
+          "def_line": 1,
+          "edge": "ref"
+        },
+        {
+          "node": "jinja2.environment:Environment",
+          "display": "jinja2/environment.py:Environment",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-h5c8-rqwp-cp95",
+      "display_id": "GHSA-h5c8-rqwp-cp95",
+      "aliases": [
+        "CVE-2024-22195",
+        "PYSEC-2026-1473"
+      ],
+      "package": "jinja2",
+      "package_display": "Jinja2",
+      "version": "3.1.2",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "The `xmlattr` filter in affected versions of Jinja accepts keys containing spaces. XML/HTML attributes cannot contain spaces, as each would then be interpreted as a separate attribute. If an application accepts keys (as opposed to only valu\u2026",
+      "fixed_versions": [
+        "3.1.3"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-h5c8-rqwp-cp95",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "high",
+      "explanation": "Reachable from app `app/api/users.py (registers http routes)`: 3 hop(s) to `jinja2.environment.Environment`.",
+      "entry_point": "app/api/users.py (registers http routes)",
+      "path": [
+        {
+          "node": "app.api.users:<module>",
+          "display": "app/api/users.py (module)",
+          "file": "app/api/users.py",
+          "line": 2,
+          "def_line": 1,
+          "edge": "import"
+        },
+        {
+          "node": "flask:<module>",
+          "display": "flask/__init__.py (module)",
+          "file": "flask/__init__.py",
+          "line": 38,
+          "def_line": 1,
+          "edge": "import"
+        },
+        {
+          "node": "flask.templating:<module>",
+          "display": "flask/templating.py (module)",
+          "file": "flask/templating.py",
+          "line": 39,
+          "def_line": 1,
+          "edge": "ref"
+        },
+        {
+          "node": "jinja2.environment:Environment",
+          "display": "jinja2/environment.py:Environment",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-h75v-3vvj-5mfj",
+      "display_id": "GHSA-h75v-3vvj-5mfj",
+      "aliases": [
+        "CVE-2024-34064",
+        "PYSEC-2026-1474"
+      ],
+      "package": "jinja2",
+      "package_display": "Jinja2",
+      "version": "3.1.2",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "The `xmlattr` filter in affected versions of Jinja accepts keys containing non-attribute characters. XML/HTML attributes cannot contain spaces, `/`, `>`, or `=`, as each would then be interpreted as starting a separate attribute. If an appl\u2026",
+      "fixed_versions": [
+        "3.1.4"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-h75v-3vvj-5mfj",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "high",
+      "explanation": "Reachable from app `app/api/users.py (registers http routes)`: 3 hop(s) to `jinja2.environment.Environment`.",
+      "entry_point": "app/api/users.py (registers http routes)",
+      "path": [
+        {
+          "node": "app.api.users:<module>",
+          "display": "app/api/users.py (module)",
+          "file": "app/api/users.py",
+          "line": 2,
+          "def_line": 1,
+          "edge": "import"
+        },
+        {
+          "node": "flask:<module>",
+          "display": "flask/__init__.py (module)",
+          "file": "flask/__init__.py",
+          "line": 38,
+          "def_line": 1,
+          "edge": "import"
+        },
+        {
+          "node": "flask.templating:<module>",
+          "display": "flask/templating.py (module)",
+          "file": "flask/templating.py",
+          "line": 39,
+          "def_line": 1,
+          "edge": "ref"
+        },
+        {
+          "node": "jinja2.environment:Environment",
+          "display": "jinja2/environment.py:Environment",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-2h4p-vjrc-8xpq",
+      "display_id": "GHSA-2h4p-vjrc-8xpq",
+      "aliases": [
+        "CVE-2026-44307",
+        "PYSEC-2026-2617"
+      ],
+      "package": "mako",
+      "package_display": "Mako",
+      "version": "1.3.0",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "On Windows, a URI using backslash traversal (e.g. `\\..\\..\\ secret.txt`) bypasses the directory traversal check in `Template.__init__` and the `posixpath`-based normalization in `TemplateLookup.get_template()`, allowing reads of files outsid\u2026",
+      "fixed_versions": [
+        "1.3.12"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-2h4p-vjrc-8xpq",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "high",
+      "explanation": "Reachable from app `app/api/errors.py (registers hooks)`: 6 hop(s) to `mako.exceptions.MakoException`.",
+      "entry_point": "app/api/errors.py (registers hooks)",
+      "path": [
+        {
+          "node": "app.api.errors:<module>",
+          "display": "app/api/errors.py (module)",
+          "file": "app/api/errors.py",
+          "line": 3,
+          "def_line": 1,
+          "edge": "import"
+        },
+        {
+          "node": "app:<module>",
+          "display": "app/__init__.py (module)",
+          "file": "app/__init__.py",
+          "line": 6,
+          "def_line": 1,
+          "edge": "import"
+        },
+        {
+          "node": "flask_migrate:<module>",
+          "display": "flask_migrate/__init__.py (module)",
+          "file": "flask_migrate/__init__.py",
+          "line": 10,
+          "def_line": 1,
+          "edge": "import"
+        },
+        {
+          "node": "alembic.util:<module>",
+          "display": "alembic/util/__init__.py (module)",
+          "file": "alembic/util/__init__.py",
+          "line": 24,
+          "def_line": 1,
+          "edge": "import"
+        },
+        {
+          "node": "alembic.util.pyfiles:<module>",
+          "display": "alembic/util/pyfiles.py (module)",
+          "file": "alembic/util/pyfiles.py",
+          "line": 13,
+          "def_line": 1,
+          "edge": "import"
+        },
+        {
+          "node": "mako.exceptions:<module>",
+          "display": "mako/exceptions.py (module)",
+          "file": "mako/exceptions.py",
+          "line": 20,
+          "def_line": 1,
+          "edge": "ref"
+        },
+        {
+          "node": "mako.exceptions:MakoException",
+          "display": "mako/exceptions.py:MakoException",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-5239-wwwm-4pmq",
+      "display_id": "GHSA-5239-wwwm-4pmq",
+      "aliases": [
+        "CVE-2026-4539",
+        "PYSEC-2026-2987"
+      ],
+      "package": "pygments",
+      "package_display": "Pygments",
+      "version": "2.17.1",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "A security flaw has been discovered in pygments before 2.20.0. The impacted element is the function AdlLexer of the file pygments/lexers/archetype.py. The manipulation results in inefficient regular expression complexity. The attack is only\u2026",
+      "fixed_versions": [
+        "2.20.0"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-5239-wwwm-4pmq",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "high",
+      "explanation": "Reachable from app `app/api/errors.py (registers hooks)`: 9 hop(s) to `pygments.formatters.html.HtmlFormatter`.",
+      "entry_point": "app/api/errors.py (registers hooks)",
+      "path": [
+        {
+          "node": "app.api.errors:<module>",
+          "display": "app/api/errors.py (module)",
+          "file": "app/api/errors.py",
+          "line": 3,
+          "def_line": 1,
+          "edge": "import"
+        },
+        {
+          "node": "app:<module>",
+          "display": "app/__init__.py (module)",
+          "file": "app/__init__.py",
+          "line": 6,
+          "def_line": 1,
+          "edge": "import"
+        },
+        {
+          "node": "flask_migrate:<module>",
+          "display": "flask_migrate/__init__.py (module)",
+          "file": "flask_migrate/__init__.py",
+          "line": 10,
+          "def_line": 1,
+          "edge": "import"
+        },
+        {
+          "node": "alembic.util:<module>",
+          "display": "alembic/util/__init__.py (module)",
+          "file": "alembic/util/__init__.py",
+          "line": 24,
+          "def_line": 1,
+          "edge": "import"
+        },
+        {
+          "node": "alembic.util.pyfiles:<module>",
+          "display": "alembic/util/pyfiles.py (module)",
+          "file": "alembic/util/pyfiles.py",
+          "line": 13,
+          "def_line": 1,
+          "edge": "import"
+        },
+        {
+          "node": "mako.exceptions:<module>",
+          "display": "mako/exceptions.py (module)",
+          "file": "mako/exceptions.py",
+          "line": 292,
+          "def_line": 1,
+          "edge": "call"
+        },
+        {
+          "node": "mako.exceptions:_install_highlighting",
+          "display": "mako/exceptions.py:_install_highlighting()",
+          "file": "mako/exceptions.py",
+          "line": 287,
+          "def_line": 285,
+          "edge": "call"
+        },
+        {
+          "node": "mako.exceptions:_install_pygments",
+          "display": "mako/exceptions.py:_install_pygments()",
+          "file": "mako/exceptions.py",
+          "line": 271,
+          "def_line": 269,
+          "edge": "import"
+        },
+        {
+          "node": "mako.ext.pygmentplugin:<module>",
+          "display": "mako/ext/pygmentplugin.py (module)",
+          "file": "mako/ext/pygmentplugin.py",
+          "line": 136,
+          "def_line": 1,
+          "edge": "call"
+        },
+        {
+          "node": "pygments.formatters.html:HtmlFormatter",
+          "display": "pygments/formatters/html.py:HtmlFormatter",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [],
+      "baseline": null
+    },
+    {
+      "id": "PYSEC-2025-183",
+      "display_id": "CVE-2025-45768",
+      "aliases": [
+        "CVE-2025-45768"
+      ],
+      "package": "pyjwt",
+      "package_display": "PyJWT",
+      "version": "2.8.0",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "pyjwt v2.10.1 was discovered to contain weak encryption. NOTE: this is disputed by the Supplier because the key length is chosen by the application that uses the library (admittedly, library users may benefit from a minimum value and a mech\u2026",
+      "fixed_versions": [],
+      "url": "https://osv.dev/vulnerability/PYSEC-2025-183",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "high",
+      "explanation": "Reachable from http route `@bp.route`: 2 hop(s) to `jwt.api_jwt.PyJWT.decode`.",
+      "entry_point": "@bp.route",
+      "path": [
+        {
+          "node": "app.auth.routes:reset_password",
+          "display": "app/auth/routes.py:reset_password()",
+          "file": "app/auth/routes.py",
+          "line": 76,
+          "def_line": 73,
+          "edge": "call"
+        },
+        {
+          "node": "app.models:User.verify_reset_password_token",
+          "display": "app/models.py:User.verify_reset_password_token()",
+          "file": "app/models.py",
+          "line": 189,
+          "def_line": 187,
+          "edge": "call"
+        },
+        {
+          "node": "jwt.api_jwt:PyJWT.decode",
+          "display": "jwt/api_jwt.py:PyJWT.decode()",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [
+        {
+          "file": "app/models.py",
+          "line": 12,
+          "kind": "import",
+          "symbol": "jwt",
+          "scope": "app/models.py (module)",
+          "test": false
+        },
+        {
+          "file": "app/models.py",
+          "line": 182,
+          "kind": "call",
+          "symbol": "jwt.api_jwt.PyJWT.encode",
+          "scope": "app/models.py:User.get_reset_password_token()",
+          "test": false
+        },
+        {
+          "file": "app/models.py",
+          "line": 189,
+          "kind": "call",
+          "symbol": "jwt.api_jwt.PyJWT.decode",
+          "scope": "app/models.py:User.verify_reset_password_token()",
+          "test": false
+        }
+      ],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-2gx3-rcp4-g85q",
+      "display_id": "GHSA-2gx3-rcp4-g85q",
+      "aliases": [
+        "CVE-2026-101917",
+        "PYSEC-2026-4140"
+      ],
+      "package": "pyjwt",
+      "package_display": "PyJWT",
+      "version": "2.8.0",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "CVE-2026-48524 (GHSA-fhv5-28vv-h8m8, \"PyJWKClient unbounded JWKS endpoint requests via attacker-controlled kid values (DoS)\") was fixed in 2.13.0 by stopping fetch_data() from clearing the cache on a fetch error. That closed one amplificati\u2026",
+      "fixed_versions": [
+        "2.14.0"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-2gx3-rcp4-g85q",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "high",
+      "explanation": "Reachable from http route `@bp.route`: 2 hop(s) to `jwt.api_jwt.PyJWT.decode`.",
+      "entry_point": "@bp.route",
+      "path": [
+        {
+          "node": "app.auth.routes:reset_password",
+          "display": "app/auth/routes.py:reset_password()",
+          "file": "app/auth/routes.py",
+          "line": 76,
+          "def_line": 73,
+          "edge": "call"
+        },
+        {
+          "node": "app.models:User.verify_reset_password_token",
+          "display": "app/models.py:User.verify_reset_password_token()",
+          "file": "app/models.py",
+          "line": 189,
+          "def_line": 187,
+          "edge": "call"
+        },
+        {
+          "node": "jwt.api_jwt:PyJWT.decode",
+          "display": "jwt/api_jwt.py:PyJWT.decode()",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [
+        {
+          "file": "app/models.py",
+          "line": 12,
+          "kind": "import",
+          "symbol": "jwt",
+          "scope": "app/models.py (module)",
+          "test": false
+        },
+        {
+          "file": "app/models.py",
+          "line": 182,
+          "kind": "call",
+          "symbol": "jwt.api_jwt.PyJWT.encode",
+          "scope": "app/models.py:User.get_reset_password_token()",
+          "test": false
+        },
+        {
+          "file": "app/models.py",
+          "line": 189,
+          "kind": "call",
+          "symbol": "jwt.api_jwt.PyJWT.decode",
+          "scope": "app/models.py:User.verify_reset_password_token()",
+          "test": false
+        }
+      ],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-42vr-xj54-vc7v",
+      "display_id": "GHSA-42vr-xj54-vc7v",
+      "aliases": [
+        "CVE-2026-101918",
+        "PYSEC-2026-4141"
+      ],
+      "package": "pyjwt",
+      "package_display": "PyJWT",
+      "version": "2.8.0",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "`PyJWKClient.get_signing_key_from_jwt(token)` \u2014 the first step of the JWKS",
+      "fixed_versions": [
+        "2.15.0"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-42vr-xj54-vc7v",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "high",
+      "explanation": "Reachable from http route `@bp.route`: 2 hop(s) to `jwt.api_jwt.PyJWT.decode`.",
+      "entry_point": "@bp.route",
+      "path": [
+        {
+          "node": "app.auth.routes:reset_password",
+          "display": "app/auth/routes.py:reset_password()",
+          "file": "app/auth/routes.py",
+          "line": 76,
+          "def_line": 73,
+          "edge": "call"
+        },
+        {
+          "node": "app.models:User.verify_reset_password_token",
+          "display": "app/models.py:User.verify_reset_password_token()",
+          "file": "app/models.py",
+          "line": 189,
+          "def_line": 187,
+          "edge": "call"
+        },
+        {
+          "node": "jwt.api_jwt:PyJWT.decode",
+          "display": "jwt/api_jwt.py:PyJWT.decode()",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [
+        {
+          "file": "app/models.py",
+          "line": 12,
+          "kind": "import",
+          "symbol": "jwt",
+          "scope": "app/models.py (module)",
+          "test": false
+        },
+        {
+          "file": "app/models.py",
+          "line": 182,
+          "kind": "call",
+          "symbol": "jwt.api_jwt.PyJWT.encode",
+          "scope": "app/models.py:User.get_reset_password_token()",
+          "test": false
+        },
+        {
+          "file": "app/models.py",
+          "line": 189,
+          "kind": "call",
+          "symbol": "jwt.api_jwt.PyJWT.decode",
+          "scope": "app/models.py:User.verify_reset_password_token()",
+          "test": false
+        }
+      ],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-752w-5fwx-jx9f",
+      "display_id": "GHSA-752w-5fwx-jx9f",
+      "aliases": [
+        "CVE-2026-32597",
+        "PYSEC-2026-120"
+      ],
+      "package": "pyjwt",
+      "package_display": "PyJWT",
+      "version": "2.8.0",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "PyJWT does not validate the `crit` (Critical) Header Parameter defined in",
+      "fixed_versions": [
+        "2.12.0"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-752w-5fwx-jx9f",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "high",
+      "explanation": "Reachable from http route `@bp.route`: 2 hop(s) to `jwt.api_jwt.PyJWT.decode`.",
+      "entry_point": "@bp.route",
+      "path": [
+        {
+          "node": "app.auth.routes:reset_password",
+          "display": "app/auth/routes.py:reset_password()",
+          "file": "app/auth/routes.py",
+          "line": 76,
+          "def_line": 73,
+          "edge": "call"
+        },
+        {
+          "node": "app.models:User.verify_reset_password_token",
+          "display": "app/models.py:User.verify_reset_password_token()",
+          "file": "app/models.py",
+          "line": 189,
+          "def_line": 187,
+          "edge": "call"
+        },
+        {
+          "node": "jwt.api_jwt:PyJWT.decode",
+          "display": "jwt/api_jwt.py:PyJWT.decode()",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [
+        {
+          "file": "app/models.py",
+          "line": 12,
+          "kind": "import",
+          "symbol": "jwt",
+          "scope": "app/models.py (module)",
+          "test": false
+        },
+        {
+          "file": "app/models.py",
+          "line": 182,
+          "kind": "call",
+          "symbol": "jwt.api_jwt.PyJWT.encode",
+          "scope": "app/models.py:User.get_reset_password_token()",
+          "test": false
+        },
+        {
+          "file": "app/models.py",
+          "line": 189,
+          "kind": "call",
+          "symbol": "jwt.api_jwt.PyJWT.decode",
+          "scope": "app/models.py:User.verify_reset_password_token()",
+          "test": false
+        }
+      ],
+      "baseline": null
+    },
+    {
+      "id": "PYSEC-2026-175",
+      "display_id": "GHSA-993g-76c3-p5m4",
+      "aliases": [
+        "CVE-2026-48522",
+        "GHSA-993g-76c3-p5m4"
+      ],
+      "package": "pyjwt",
+      "package_display": "PyJWT",
+      "version": "2.8.0",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "PyJWT is a JSON Web Token implementation in Python. Prior to 2.13.0, PyJWKClient passes its uri argument directly to urllib.request.urlopen() which uses Python stdlib's default OpenerDirector registering HTTPHandler, HTTPSHandler, FTPHandle\u2026",
+      "fixed_versions": [
+        "2.13.0"
+      ],
+      "url": "https://osv.dev/vulnerability/PYSEC-2026-175",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "high",
+      "explanation": "Reachable from http route `@bp.route`: 2 hop(s) to `jwt.api_jwt.PyJWT.decode`.",
+      "entry_point": "@bp.route",
+      "path": [
+        {
+          "node": "app.auth.routes:reset_password",
+          "display": "app/auth/routes.py:reset_password()",
+          "file": "app/auth/routes.py",
+          "line": 76,
+          "def_line": 73,
+          "edge": "call"
+        },
+        {
+          "node": "app.models:User.verify_reset_password_token",
+          "display": "app/models.py:User.verify_reset_password_token()",
+          "file": "app/models.py",
+          "line": 189,
+          "def_line": 187,
+          "edge": "call"
+        },
+        {
+          "node": "jwt.api_jwt:PyJWT.decode",
+          "display": "jwt/api_jwt.py:PyJWT.decode()",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [
+        {
+          "file": "app/models.py",
+          "line": 12,
+          "kind": "import",
+          "symbol": "jwt",
+          "scope": "app/models.py (module)",
+          "test": false
+        },
+        {
+          "file": "app/models.py",
+          "line": 182,
+          "kind": "call",
+          "symbol": "jwt.api_jwt.PyJWT.encode",
+          "scope": "app/models.py:User.get_reset_password_token()",
+          "test": false
+        },
+        {
+          "file": "app/models.py",
+          "line": 189,
+          "kind": "call",
+          "symbol": "jwt.api_jwt.PyJWT.decode",
+          "scope": "app/models.py:User.verify_reset_password_token()",
+          "test": false
+        }
+      ],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-9v7f-9g4p-ffgj",
+      "display_id": "GHSA-9v7f-9g4p-ffgj",
+      "aliases": [
+        "CVE-2026-102267",
+        "PYSEC-2026-4144"
+      ],
+      "package": "pyjwt",
+      "package_display": "PyJWT",
+      "version": "2.8.0",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "PyJWT 2.13.0 `PyJWKClient` followed HTTP redirects while fetching a JWKS,",
+      "fixed_versions": [
+        "2.14.0"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-9v7f-9g4p-ffgj",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "high",
+      "explanation": "Reachable from http route `@bp.route`: 2 hop(s) to `jwt.api_jwt.PyJWT.decode`.",
+      "entry_point": "@bp.route",
+      "path": [
+        {
+          "node": "app.auth.routes:reset_password",
+          "display": "app/auth/routes.py:reset_password()",
+          "file": "app/auth/routes.py",
+          "line": 76,
+          "def_line": 73,
+          "edge": "call"
+        },
+        {
+          "node": "app.models:User.verify_reset_password_token",
+          "display": "app/models.py:User.verify_reset_password_token()",
+          "file": "app/models.py",
+          "line": 189,
+          "def_line": 187,
+          "edge": "call"
+        },
+        {
+          "node": "jwt.api_jwt:PyJWT.decode",
+          "display": "jwt/api_jwt.py:PyJWT.decode()",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [
+        {
+          "file": "app/models.py",
+          "line": 12,
+          "kind": "import",
+          "symbol": "jwt",
+          "scope": "app/models.py (module)",
+          "test": false
+        },
+        {
+          "file": "app/models.py",
+          "line": 182,
+          "kind": "call",
+          "symbol": "jwt.api_jwt.PyJWT.encode",
+          "scope": "app/models.py:User.get_reset_password_token()",
+          "test": false
+        },
+        {
+          "file": "app/models.py",
+          "line": 189,
+          "kind": "call",
+          "symbol": "jwt.api_jwt.PyJWT.decode",
+          "scope": "app/models.py:User.verify_reset_password_token()",
+          "test": false
+        }
+      ],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-ffc3-869f-jxw9",
+      "display_id": "GHSA-ffc3-869f-jxw9",
+      "aliases": [
+        "CVE-2026-102268",
+        "PYSEC-2026-4145"
+      ],
+      "package": "pyjwt",
+      "package_display": "PyJWT",
+      "version": "2.8.0",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "Prerequisites** (both conditions must hold; both are deployment properties, not attacker-controlled at request time):",
+      "fixed_versions": [
+        "2.14.0"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-ffc3-869f-jxw9",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "high",
+      "explanation": "Reachable from http route `@bp.route`: 2 hop(s) to `jwt.api_jwt.PyJWT.decode`.",
+      "entry_point": "@bp.route",
+      "path": [
+        {
+          "node": "app.auth.routes:reset_password",
+          "display": "app/auth/routes.py:reset_password()",
+          "file": "app/auth/routes.py",
+          "line": 76,
+          "def_line": 73,
+          "edge": "call"
+        },
+        {
+          "node": "app.models:User.verify_reset_password_token",
+          "display": "app/models.py:User.verify_reset_password_token()",
+          "file": "app/models.py",
+          "line": 189,
+          "def_line": 187,
+          "edge": "call"
+        },
+        {
+          "node": "jwt.api_jwt:PyJWT.decode",
+          "display": "jwt/api_jwt.py:PyJWT.decode()",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [
+        {
+          "file": "app/models.py",
+          "line": 12,
+          "kind": "import",
+          "symbol": "jwt",
+          "scope": "app/models.py (module)",
+          "test": false
+        },
+        {
+          "file": "app/models.py",
+          "line": 182,
+          "kind": "call",
+          "symbol": "jwt.api_jwt.PyJWT.encode",
+          "scope": "app/models.py:User.get_reset_password_token()",
+          "test": false
+        },
+        {
+          "file": "app/models.py",
+          "line": 189,
+          "kind": "call",
+          "symbol": "jwt.api_jwt.PyJWT.decode",
+          "scope": "app/models.py:User.verify_reset_password_token()",
+          "test": false
+        }
+      ],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-fhv5-28vv-h8m8",
+      "display_id": "GHSA-fhv5-28vv-h8m8",
+      "aliases": [
+        "CVE-2026-48524",
+        "PYSEC-2026-177"
+      ],
+      "package": "pyjwt",
+      "package_display": "PyJWT",
+      "version": "2.8.0",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "[!NOTE]",
+      "fixed_versions": [
+        "2.13.0"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-fhv5-28vv-h8m8",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "high",
+      "explanation": "Reachable from http route `@bp.route`: 2 hop(s) to `jwt.api_jwt.PyJWT.decode`.",
+      "entry_point": "@bp.route",
+      "path": [
+        {
+          "node": "app.auth.routes:reset_password",
+          "display": "app/auth/routes.py:reset_password()",
+          "file": "app/auth/routes.py",
+          "line": 76,
+          "def_line": 73,
+          "edge": "call"
+        },
+        {
+          "node": "app.models:User.verify_reset_password_token",
+          "display": "app/models.py:User.verify_reset_password_token()",
+          "file": "app/models.py",
+          "line": 189,
+          "def_line": 187,
+          "edge": "call"
+        },
+        {
+          "node": "jwt.api_jwt:PyJWT.decode",
+          "display": "jwt/api_jwt.py:PyJWT.decode()",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [
+        {
+          "file": "app/models.py",
+          "line": 12,
+          "kind": "import",
+          "symbol": "jwt",
+          "scope": "app/models.py (module)",
+          "test": false
+        },
+        {
+          "file": "app/models.py",
+          "line": 182,
+          "kind": "call",
+          "symbol": "jwt.api_jwt.PyJWT.encode",
+          "scope": "app/models.py:User.get_reset_password_token()",
+          "test": false
+        },
+        {
+          "file": "app/models.py",
+          "line": 189,
+          "kind": "call",
+          "symbol": "jwt.api_jwt.PyJWT.decode",
+          "scope": "app/models.py:User.verify_reset_password_token()",
+          "test": false
+        }
+      ],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-hxm8-2xgr-2p9m",
+      "display_id": "GHSA-hxm8-2xgr-2p9m",
+      "aliases": [
+        "CVE-2026-102269",
+        "PYSEC-2026-4147"
+      ],
+      "package": "pyjwt",
+      "package_display": "PyJWT",
+      "version": "2.8.0",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "PyJWT 2.13.0 accepts compact JWS signature segments containing characters that",
+      "fixed_versions": [
+        "2.14.0"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-hxm8-2xgr-2p9m",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "high",
+      "explanation": "Reachable from http route `@bp.route`: 2 hop(s) to `jwt.api_jwt.PyJWT.decode`.",
+      "entry_point": "@bp.route",
+      "path": [
+        {
+          "node": "app.auth.routes:reset_password",
+          "display": "app/auth/routes.py:reset_password()",
+          "file": "app/auth/routes.py",
+          "line": 76,
+          "def_line": 73,
+          "edge": "call"
+        },
+        {
+          "node": "app.models:User.verify_reset_password_token",
+          "display": "app/models.py:User.verify_reset_password_token()",
+          "file": "app/models.py",
+          "line": 189,
+          "def_line": 187,
+          "edge": "call"
+        },
+        {
+          "node": "jwt.api_jwt:PyJWT.decode",
+          "display": "jwt/api_jwt.py:PyJWT.decode()",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [
+        {
+          "file": "app/models.py",
+          "line": 12,
+          "kind": "import",
+          "symbol": "jwt",
+          "scope": "app/models.py (module)",
+          "test": false
+        },
+        {
+          "file": "app/models.py",
+          "line": 182,
+          "kind": "call",
+          "symbol": "jwt.api_jwt.PyJWT.encode",
+          "scope": "app/models.py:User.get_reset_password_token()",
+          "test": false
+        },
+        {
+          "file": "app/models.py",
+          "line": 189,
+          "kind": "call",
+          "symbol": "jwt.api_jwt.PyJWT.decode",
+          "scope": "app/models.py:User.verify_reset_password_token()",
+          "test": false
+        }
+      ],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-jwrc-g2q2-pq5p",
+      "display_id": "GHSA-jwrc-g2q2-pq5p",
+      "aliases": [
+        "CVE-2026-102270",
+        "PYSEC-2026-4148"
+      ],
+      "package": "pyjwt",
+      "package_display": "PyJWT",
+      "version": "2.8.0",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "There is a Re-DoS vulnerability in the `is_pem_format` function which results in a intesive CPU usage if an attacker is been able to provide a custom certificate.",
+      "fixed_versions": [
+        "2.14.0"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-jwrc-g2q2-pq5p",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "high",
+      "explanation": "Reachable from http route `@bp.route`: 2 hop(s) to `jwt.api_jwt.PyJWT.decode`.",
+      "entry_point": "@bp.route",
+      "path": [
+        {
+          "node": "app.auth.routes:reset_password",
+          "display": "app/auth/routes.py:reset_password()",
+          "file": "app/auth/routes.py",
+          "line": 76,
+          "def_line": 73,
+          "edge": "call"
+        },
+        {
+          "node": "app.models:User.verify_reset_password_token",
+          "display": "app/models.py:User.verify_reset_password_token()",
+          "file": "app/models.py",
+          "line": 189,
+          "def_line": 187,
+          "edge": "call"
+        },
+        {
+          "node": "jwt.api_jwt:PyJWT.decode",
+          "display": "jwt/api_jwt.py:PyJWT.decode()",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [
+        {
+          "file": "app/models.py",
+          "line": 12,
+          "kind": "import",
+          "symbol": "jwt",
+          "scope": "app/models.py (module)",
+          "test": false
+        },
+        {
+          "file": "app/models.py",
+          "line": 182,
+          "kind": "call",
+          "symbol": "jwt.api_jwt.PyJWT.encode",
+          "scope": "app/models.py:User.get_reset_password_token()",
+          "test": false
+        },
+        {
+          "file": "app/models.py",
+          "line": 189,
+          "kind": "call",
+          "symbol": "jwt.api_jwt.PyJWT.decode",
+          "scope": "app/models.py:User.verify_reset_password_token()",
+          "test": false
+        }
+      ],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-p4g4-x82p-q773",
+      "display_id": "GHSA-p4g4-x82p-q773",
+      "aliases": [
+        "CVE-2026-102271",
+        "PYSEC-2026-4149"
+      ],
+      "package": "pyjwt",
+      "package_display": "PyJWT",
+      "version": "2.8.0",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "`HMACAlgorithm.prepare_key` blocks asymmetric keys from being used as HMAC secrets by searching for text markers only. It looks for `-----BEGIN` and for an `ssh-` prefix. The same key in DER form is binary ASN.1 and has neither marker, so i\u2026",
+      "fixed_versions": [
+        "2.14.0"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-p4g4-x82p-q773",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "high",
+      "explanation": "Reachable from http route `@bp.route`: 2 hop(s) to `jwt.api_jwt.PyJWT.decode`.",
+      "entry_point": "@bp.route",
+      "path": [
+        {
+          "node": "app.auth.routes:reset_password",
+          "display": "app/auth/routes.py:reset_password()",
+          "file": "app/auth/routes.py",
+          "line": 76,
+          "def_line": 73,
+          "edge": "call"
+        },
+        {
+          "node": "app.models:User.verify_reset_password_token",
+          "display": "app/models.py:User.verify_reset_password_token()",
+          "file": "app/models.py",
+          "line": 189,
+          "def_line": 187,
+          "edge": "call"
+        },
+        {
+          "node": "jwt.api_jwt:PyJWT.decode",
+          "display": "jwt/api_jwt.py:PyJWT.decode()",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [
+        {
+          "file": "app/models.py",
+          "line": 12,
+          "kind": "import",
+          "symbol": "jwt",
+          "scope": "app/models.py (module)",
+          "test": false
+        },
+        {
+          "file": "app/models.py",
+          "line": 182,
+          "kind": "call",
+          "symbol": "jwt.api_jwt.PyJWT.encode",
+          "scope": "app/models.py:User.get_reset_password_token()",
+          "test": false
+        },
+        {
+          "file": "app/models.py",
+          "line": 189,
+          "kind": "call",
+          "symbol": "jwt.api_jwt.PyJWT.decode",
+          "scope": "app/models.py:User.verify_reset_password_token()",
+          "test": false
+        }
+      ],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-pxh4-856f-4h89",
+      "display_id": "GHSA-pxh4-856f-4h89",
+      "aliases": [],
+      "package": "pyjwt",
+      "package_display": "PyJWT",
+      "version": "2.8.0",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "`HMACAlgorithm.from_jwk` accepts a symmetric (`kty=oct`) JWK whose `k` value is",
+      "fixed_versions": [
+        "2.14.0"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-pxh4-856f-4h89",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "high",
+      "explanation": "Reachable from http route `@bp.route`: 2 hop(s) to `jwt.api_jwt.PyJWT.decode`.",
+      "entry_point": "@bp.route",
+      "path": [
+        {
+          "node": "app.auth.routes:reset_password",
+          "display": "app/auth/routes.py:reset_password()",
+          "file": "app/auth/routes.py",
+          "line": 76,
+          "def_line": 73,
+          "edge": "call"
+        },
+        {
+          "node": "app.models:User.verify_reset_password_token",
+          "display": "app/models.py:User.verify_reset_password_token()",
+          "file": "app/models.py",
+          "line": 189,
+          "def_line": 187,
+          "edge": "call"
+        },
+        {
+          "node": "jwt.api_jwt:PyJWT.decode",
+          "display": "jwt/api_jwt.py:PyJWT.decode()",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [
+        {
+          "file": "app/models.py",
+          "line": 12,
+          "kind": "import",
+          "symbol": "jwt",
+          "scope": "app/models.py (module)",
+          "test": false
+        },
+        {
+          "file": "app/models.py",
+          "line": 182,
+          "kind": "call",
+          "symbol": "jwt.api_jwt.PyJWT.encode",
+          "scope": "app/models.py:User.get_reset_password_token()",
+          "test": false
+        },
+        {
+          "file": "app/models.py",
+          "line": 189,
+          "kind": "call",
+          "symbol": "jwt.api_jwt.PyJWT.decode",
+          "scope": "app/models.py:User.verify_reset_password_token()",
+          "test": false
+        }
+      ],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-w7vc-732c-9m39",
+      "display_id": "GHSA-w7vc-732c-9m39",
+      "aliases": [
+        "CVE-2026-48525",
+        "PYSEC-2026-178"
+      ],
+      "package": "pyjwt",
+      "package_display": "PyJWT",
+      "version": "2.8.0",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "[!NOTE]",
+      "fixed_versions": [
+        "2.13.0"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-w7vc-732c-9m39",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "high",
+      "explanation": "Reachable from http route `@bp.route`: 2 hop(s) to `jwt.api_jwt.PyJWT.decode`.",
+      "entry_point": "@bp.route",
+      "path": [
+        {
+          "node": "app.auth.routes:reset_password",
+          "display": "app/auth/routes.py:reset_password()",
+          "file": "app/auth/routes.py",
+          "line": 76,
+          "def_line": 73,
+          "edge": "call"
+        },
+        {
+          "node": "app.models:User.verify_reset_password_token",
+          "display": "app/models.py:User.verify_reset_password_token()",
+          "file": "app/models.py",
+          "line": 189,
+          "def_line": 187,
+          "edge": "call"
+        },
+        {
+          "node": "jwt.api_jwt:PyJWT.decode",
+          "display": "jwt/api_jwt.py:PyJWT.decode()",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [
+        {
+          "file": "app/models.py",
+          "line": 12,
+          "kind": "import",
+          "symbol": "jwt",
+          "scope": "app/models.py (module)",
+          "test": false
+        },
+        {
+          "file": "app/models.py",
+          "line": 182,
+          "kind": "call",
+          "symbol": "jwt.api_jwt.PyJWT.encode",
+          "scope": "app/models.py:User.get_reset_password_token()",
+          "test": false
+        },
+        {
+          "file": "app/models.py",
+          "line": 189,
+          "kind": "call",
+          "symbol": "jwt.api_jwt.PyJWT.decode",
+          "scope": "app/models.py:User.verify_reset_password_token()",
+          "test": false
+        }
+      ],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-x33g-cr3x-6449",
+      "display_id": "GHSA-x33g-cr3x-6449",
+      "aliases": [
+        "CVE-2026-102275",
+        "PYSEC-2026-4183"
+      ],
+      "package": "pyjwt",
+      "package_display": "PyJWT",
+      "version": "2.8.0",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "PyJWT accepts internally inconsistent OKP private JWKs where the declared public key `x` does not correspond to the supplied private key `d`.",
+      "fixed_versions": [
+        "2.15.0"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-x33g-cr3x-6449",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "high",
+      "explanation": "Reachable from http route `@bp.route`: 2 hop(s) to `jwt.api_jwt.PyJWT.decode`.",
+      "entry_point": "@bp.route",
+      "path": [
+        {
+          "node": "app.auth.routes:reset_password",
+          "display": "app/auth/routes.py:reset_password()",
+          "file": "app/auth/routes.py",
+          "line": 76,
+          "def_line": 73,
+          "edge": "call"
+        },
+        {
+          "node": "app.models:User.verify_reset_password_token",
+          "display": "app/models.py:User.verify_reset_password_token()",
+          "file": "app/models.py",
+          "line": 189,
+          "def_line": 187,
+          "edge": "call"
+        },
+        {
+          "node": "jwt.api_jwt:PyJWT.decode",
+          "display": "jwt/api_jwt.py:PyJWT.decode()",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [
+        {
+          "file": "app/models.py",
+          "line": 12,
+          "kind": "import",
+          "symbol": "jwt",
+          "scope": "app/models.py (module)",
+          "test": false
+        },
+        {
+          "file": "app/models.py",
+          "line": 182,
+          "kind": "call",
+          "symbol": "jwt.api_jwt.PyJWT.encode",
+          "scope": "app/models.py:User.get_reset_password_token()",
+          "test": false
+        },
+        {
+          "file": "app/models.py",
+          "line": 189,
+          "kind": "call",
+          "symbol": "jwt.api_jwt.PyJWT.decode",
+          "scope": "app/models.py:User.verify_reset_password_token()",
+          "test": false
+        }
+      ],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-xgmm-8j9v-c9wx",
+      "display_id": "GHSA-xgmm-8j9v-c9wx",
+      "aliases": [
+        "CVE-2026-48526",
+        "PYSEC-2026-179"
+      ],
+      "package": "pyjwt",
+      "package_display": "PyJWT",
+      "version": "2.8.0",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "[!NOTE]",
+      "fixed_versions": [
+        "2.13.0"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-xgmm-8j9v-c9wx",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "high",
+      "explanation": "Reachable from http route `@bp.route`: 2 hop(s) to `jwt.api_jwt.PyJWT.decode`.",
+      "entry_point": "@bp.route",
+      "path": [
+        {
+          "node": "app.auth.routes:reset_password",
+          "display": "app/auth/routes.py:reset_password()",
+          "file": "app/auth/routes.py",
+          "line": 76,
+          "def_line": 73,
+          "edge": "call"
+        },
+        {
+          "node": "app.models:User.verify_reset_password_token",
+          "display": "app/models.py:User.verify_reset_password_token()",
+          "file": "app/models.py",
+          "line": 189,
+          "def_line": 187,
+          "edge": "call"
+        },
+        {
+          "node": "jwt.api_jwt:PyJWT.decode",
+          "display": "jwt/api_jwt.py:PyJWT.decode()",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [
+        {
+          "file": "app/models.py",
+          "line": 12,
+          "kind": "import",
+          "symbol": "jwt",
+          "scope": "app/models.py (module)",
+          "test": false
+        },
+        {
+          "file": "app/models.py",
+          "line": 182,
+          "kind": "call",
+          "symbol": "jwt.api_jwt.PyJWT.encode",
+          "scope": "app/models.py:User.get_reset_password_token()",
+          "test": false
+        },
+        {
+          "file": "app/models.py",
+          "line": 189,
+          "kind": "call",
+          "symbol": "jwt.api_jwt.PyJWT.decode",
+          "scope": "app/models.py:User.verify_reset_password_token()",
+          "test": false
+        }
+      ],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-mf9w-mj56-hr94",
+      "display_id": "GHSA-mf9w-mj56-hr94",
+      "aliases": [
+        "CVE-2026-28684",
+        "PYSEC-2026-2270"
+      ],
+      "package": "python-dotenv",
+      "package_display": "python-dotenv",
+      "version": "1.0.0",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "`set_key()` and `unset_key()` in python-dotenv follow symbolic links when rewriting `.env` files, allowing a local attacker to overwrite arbitrary files via a crafted symlink when a cross-device rename fallback is triggered.",
+      "fixed_versions": [
+        "1.2.2"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-mf9w-mj56-hr94",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "high",
+      "explanation": "Reachable from app `app/api/errors.py (registers hooks)`: 3 hop(s) to `dotenv.main.load_dotenv`.",
+      "entry_point": "app/api/errors.py (registers hooks)",
+      "path": [
+        {
+          "node": "app.api.errors:<module>",
+          "display": "app/api/errors.py (module)",
+          "file": "app/api/errors.py",
+          "line": 3,
+          "def_line": 1,
+          "edge": "import"
+        },
+        {
+          "node": "app:<module>",
+          "display": "app/__init__.py (module)",
+          "file": "app/__init__.py",
+          "line": 14,
+          "def_line": 1,
+          "edge": "import"
+        },
+        {
+          "node": "config:<module>",
+          "display": "config.py (module)",
+          "file": "config.py",
+          "line": 5,
+          "def_line": 1,
+          "edge": "call"
+        },
+        {
+          "node": "dotenv.main:load_dotenv",
+          "display": "dotenv/main.py:load_dotenv()",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [
+        {
+          "file": "config.py",
+          "line": 2,
+          "kind": "import",
+          "symbol": "dotenv",
+          "scope": "config.py (module)",
+          "test": false
+        },
+        {
+          "file": "config.py",
+          "line": 5,
+          "kind": "call",
+          "symbol": "dotenv.main.load_dotenv",
+          "scope": "config.py (module)",
+          "test": false
+        }
+      ],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-9hjg-9r4m-mvj7",
+      "display_id": "GHSA-9hjg-9r4m-mvj7",
+      "aliases": [
+        "CVE-2024-47081",
+        "PYSEC-2026-1872"
+      ],
+      "package": "requests",
+      "package_display": "requests",
+      "version": "2.31.0",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "Due to a URL parsing issue, Requests releases prior to 2.32.4 may leak .netrc credentials to third parties for specific maliciously-crafted URLs.",
+      "fixed_versions": [
+        "2.32.4"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-9hjg-9r4m-mvj7",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "high",
+      "explanation": "Reachable from http route `@bp.route`: 2 hop(s) to `requests.api.post`.",
+      "entry_point": "@bp.route",
+      "path": [
+        {
+          "node": "app.main.routes:translate_text",
+          "display": "app/main/routes.py:translate_text()",
+          "file": "app/main/routes.py",
+          "line": 160,
+          "def_line": 158,
+          "edge": "call"
+        },
+        {
+          "node": "app.translate:translate",
+          "display": "app/translate.py:translate()",
+          "file": "app/translate.py",
+          "line": 14,
+          "def_line": 6,
+          "edge": "call"
+        },
+        {
+          "node": "requests.api:post",
+          "display": "requests/api.py:post()",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [
+        {
+          "file": "app/translate.py",
+          "line": 1,
+          "kind": "import",
+          "symbol": "requests",
+          "scope": "app/translate.py (module)",
+          "test": false
+        },
+        {
+          "file": "app/translate.py",
+          "line": 14,
+          "kind": "call",
+          "symbol": "requests.api.post",
+          "scope": "app/translate.py:translate()",
+          "test": false
+        }
+      ],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-9wx4-h78v-vm56",
+      "display_id": "GHSA-9wx4-h78v-vm56",
+      "aliases": [
+        "CVE-2024-35195",
+        "PYSEC-2026-1873"
+      ],
+      "package": "requests",
+      "package_display": "requests",
+      "version": "2.31.0",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "When using a `requests.Session`, if the first request to a given origin is made with `verify=False`, TLS certificate verification may remain disabled for all subsequent requests to that origin, even if `verify=True` is explicitly specified \u2026",
+      "fixed_versions": [
+        "2.32.0"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-9wx4-h78v-vm56",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "high",
+      "explanation": "Reachable from http route `@bp.route`: 2 hop(s) to `requests.api.post`.",
+      "entry_point": "@bp.route",
+      "path": [
+        {
+          "node": "app.main.routes:translate_text",
+          "display": "app/main/routes.py:translate_text()",
+          "file": "app/main/routes.py",
+          "line": 160,
+          "def_line": 158,
+          "edge": "call"
+        },
+        {
+          "node": "app.translate:translate",
+          "display": "app/translate.py:translate()",
+          "file": "app/translate.py",
+          "line": 14,
+          "def_line": 6,
+          "edge": "call"
+        },
+        {
+          "node": "requests.api:post",
+          "display": "requests/api.py:post()",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [
+        {
+          "file": "app/translate.py",
+          "line": 1,
+          "kind": "import",
+          "symbol": "requests",
+          "scope": "app/translate.py (module)",
+          "test": false
+        },
+        {
+          "file": "app/translate.py",
+          "line": 14,
+          "kind": "call",
+          "symbol": "requests.api.post",
+          "scope": "app/translate.py:translate()",
+          "test": false
+        }
+      ],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-gc5v-m9x4-r6x2",
+      "display_id": "GHSA-gc5v-m9x4-r6x2",
+      "aliases": [
+        "CVE-2026-25645",
+        "PYSEC-2026-2275"
+      ],
+      "package": "requests",
+      "package_display": "requests",
+      "version": "2.31.0",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "The `requests.utils.extract_zipped_paths()` utility function uses a predictable filename when extracting files from zip archives into the system temporary directory. If the target file already exists, it is reused without validation. A loca\u2026",
+      "fixed_versions": [
+        "2.33.0"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-gc5v-m9x4-r6x2",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "high",
+      "explanation": "Reachable from http route `@bp.route`: 2 hop(s) to `requests.api.post`.",
+      "entry_point": "@bp.route",
+      "path": [
+        {
+          "node": "app.main.routes:translate_text",
+          "display": "app/main/routes.py:translate_text()",
+          "file": "app/main/routes.py",
+          "line": 160,
+          "def_line": 158,
+          "edge": "call"
+        },
+        {
+          "node": "app.translate:translate",
+          "display": "app/translate.py:translate()",
+          "file": "app/translate.py",
+          "line": 14,
+          "def_line": 6,
+          "edge": "call"
+        },
+        {
+          "node": "requests.api:post",
+          "display": "requests/api.py:post()",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [
+        {
+          "file": "app/translate.py",
+          "line": 1,
+          "kind": "import",
+          "symbol": "requests",
+          "scope": "app/translate.py (module)",
+          "test": false
+        },
+        {
+          "file": "app/translate.py",
+          "line": 14,
+          "kind": "call",
+          "symbol": "requests.api.post",
+          "scope": "app/translate.py:translate()",
+          "test": false
+        }
+      ],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-5rjg-fvgr-3xxf",
+      "display_id": "GHSA-5rjg-fvgr-3xxf",
+      "aliases": [
+        "BIT-setuptools-2025-47273",
+        "CVE-2025-47273",
+        "PYSEC-2025-49"
+      ],
+      "package": "setuptools",
+      "package_display": "setuptools",
+      "version": "68.2.2",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "A path traversal vulnerability in `PackageIndex` was fixed in setuptools version 78.1.1",
+      "fixed_versions": [
+        "78.1.1"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-5rjg-fvgr-3xxf",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "high",
+      "explanation": "Reachable from app `app/auth/routes.py (registers http routes)`: 5 hop(s) to `pkg_resources.DefaultProvider`.",
+      "entry_point": "app/auth/routes.py (registers http routes)",
+      "path": [
+        {
+          "node": "app.auth.routes:<module>",
+          "display": "app/auth/routes.py (module)",
+          "file": "app/auth/routes.py",
+          "line": 4,
+          "def_line": 1,
+          "edge": "import"
+        },
+        {
+          "node": "flask_babel:<module>",
+          "display": "flask_babel/__init__.py (module)",
+          "file": "flask_babel/__init__.py",
+          "line": 273,
+          "def_line": 1,
+          "edge": "ref"
+        },
+        {
+          "node": "pytz:timezone",
+          "display": "pytz/__init__.py:timezone()",
+          "file": "pytz/__init__.py",
+          "line": 182,
+          "def_line": 130,
+          "edge": "call"
+        },
+        {
+          "node": "pytz:open_resource",
+          "display": "pytz/__init__.py:open_resource()",
+          "file": "pytz/__init__.py",
+          "line": 102,
+          "def_line": 78,
+          "edge": "import"
+        },
+        {
+          "node": "pkg_resources:<module>",
+          "display": "pkg_resources/__init__.py (module)",
+          "file": "pkg_resources/__init__.py",
+          "line": 1741,
+          "def_line": 1,
+          "edge": "ref"
+        },
+        {
+          "node": "pkg_resources:DefaultProvider",
+          "display": "pkg_resources/__init__.py:DefaultProvider",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-cx63-2mw6-8hw5",
+      "display_id": "GHSA-cx63-2mw6-8hw5",
+      "aliases": [
+        "BIT-setuptools-2024-6345",
+        "CVE-2024-6345",
+        "PYSEC-2026-1918"
+      ],
+      "package": "setuptools",
+      "package_display": "setuptools",
+      "version": "68.2.2",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "A vulnerability in the `package_index` module of pypa/setuptools versions up to 69.1.1 allows for remote code execution via its download functions. These functions, which are used to download packages from URLs provided by users or retrieve\u2026",
+      "fixed_versions": [
+        "70.0.0"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-cx63-2mw6-8hw5",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "high",
+      "explanation": "Reachable from app `app/auth/routes.py (registers http routes)`: 5 hop(s) to `pkg_resources.DefaultProvider`.",
+      "entry_point": "app/auth/routes.py (registers http routes)",
+      "path": [
+        {
+          "node": "app.auth.routes:<module>",
+          "display": "app/auth/routes.py (module)",
+          "file": "app/auth/routes.py",
+          "line": 4,
+          "def_line": 1,
+          "edge": "import"
+        },
+        {
+          "node": "flask_babel:<module>",
+          "display": "flask_babel/__init__.py (module)",
+          "file": "flask_babel/__init__.py",
+          "line": 273,
+          "def_line": 1,
+          "edge": "ref"
+        },
+        {
+          "node": "pytz:timezone",
+          "display": "pytz/__init__.py:timezone()",
+          "file": "pytz/__init__.py",
+          "line": 182,
+          "def_line": 130,
+          "edge": "call"
+        },
+        {
+          "node": "pytz:open_resource",
+          "display": "pytz/__init__.py:open_resource()",
+          "file": "pytz/__init__.py",
+          "line": 102,
+          "def_line": 78,
+          "edge": "import"
+        },
+        {
+          "node": "pkg_resources:<module>",
+          "display": "pkg_resources/__init__.py (module)",
+          "file": "pkg_resources/__init__.py",
+          "line": 1741,
+          "def_line": 1,
+          "edge": "ref"
+        },
+        {
+          "node": "pkg_resources:DefaultProvider",
+          "display": "pkg_resources/__init__.py:DefaultProvider",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-h35f-9h28-mq5c",
+      "display_id": "GHSA-h35f-9h28-mq5c",
+      "aliases": [
+        "BIT-setuptools-2026-59890",
+        "CVE-2026-59890",
+        "PYSEC-2026-3447"
+      ],
+      "package": "setuptools",
+      "package_display": "setuptools",
+      "version": "68.2.2",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "When building a source distribution (`python -m build --sdist` / `setup.py sdist`), setuptools' `FileList` applies `MANIFEST.in` directives (`exclude`, `global-exclude`, `recursive-exclude`, `prune`) by matching a compiled glob against on-d\u2026",
+      "fixed_versions": [
+        "83.0.0"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-h35f-9h28-mq5c",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "high",
+      "explanation": "Reachable from app `app/auth/routes.py (registers http routes)`: 5 hop(s) to `pkg_resources.DefaultProvider`.",
+      "entry_point": "app/auth/routes.py (registers http routes)",
+      "path": [
+        {
+          "node": "app.auth.routes:<module>",
+          "display": "app/auth/routes.py (module)",
+          "file": "app/auth/routes.py",
+          "line": 4,
+          "def_line": 1,
+          "edge": "import"
+        },
+        {
+          "node": "flask_babel:<module>",
+          "display": "flask_babel/__init__.py (module)",
+          "file": "flask_babel/__init__.py",
+          "line": 273,
+          "def_line": 1,
+          "edge": "ref"
+        },
+        {
+          "node": "pytz:timezone",
+          "display": "pytz/__init__.py:timezone()",
+          "file": "pytz/__init__.py",
+          "line": 182,
+          "def_line": 130,
+          "edge": "call"
+        },
+        {
+          "node": "pytz:open_resource",
+          "display": "pytz/__init__.py:open_resource()",
+          "file": "pytz/__init__.py",
+          "line": 102,
+          "def_line": 78,
+          "edge": "import"
+        },
+        {
+          "node": "pkg_resources:<module>",
+          "display": "pkg_resources/__init__.py (module)",
+          "file": "pkg_resources/__init__.py",
+          "line": 1741,
+          "def_line": 1,
+          "edge": "ref"
+        },
+        {
+          "node": "pkg_resources:DefaultProvider",
+          "display": "pkg_resources/__init__.py:DefaultProvider",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-xmj3-9gf7-h52w",
+      "display_id": "GHSA-xmj3-9gf7-h52w",
+      "aliases": [],
+      "package": "setuptools",
+      "package_display": "setuptools",
+      "version": "68.2.2",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "On Windows, attacker-controlled content in a wheel's",
+      "fixed_versions": [
+        "84.1.0"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-xmj3-9gf7-h52w",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "high",
+      "explanation": "Reachable from app `app/auth/routes.py (registers http routes)`: 5 hop(s) to `pkg_resources.DefaultProvider`.",
+      "entry_point": "app/auth/routes.py (registers http routes)",
+      "path": [
+        {
+          "node": "app.auth.routes:<module>",
+          "display": "app/auth/routes.py (module)",
+          "file": "app/auth/routes.py",
+          "line": 4,
+          "def_line": 1,
+          "edge": "import"
+        },
+        {
+          "node": "flask_babel:<module>",
+          "display": "flask_babel/__init__.py (module)",
+          "file": "flask_babel/__init__.py",
+          "line": 273,
+          "def_line": 1,
+          "edge": "ref"
+        },
+        {
+          "node": "pytz:timezone",
+          "display": "pytz/__init__.py:timezone()",
+          "file": "pytz/__init__.py",
+          "line": 182,
+          "def_line": 130,
+          "edge": "call"
+        },
+        {
+          "node": "pytz:open_resource",
+          "display": "pytz/__init__.py:open_resource()",
+          "file": "pytz/__init__.py",
+          "line": 102,
+          "def_line": 78,
+          "edge": "import"
+        },
+        {
+          "node": "pkg_resources:<module>",
+          "display": "pkg_resources/__init__.py (module)",
+          "file": "pkg_resources/__init__.py",
+          "line": 1741,
+          "def_line": 1,
+          "edge": "ref"
+        },
+        {
+          "node": "pkg_resources:DefaultProvider",
+          "display": "pkg_resources/__init__.py:DefaultProvider",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-2xpw-w6gg-jr37",
+      "display_id": "GHSA-2xpw-w6gg-jr37",
+      "aliases": [
+        "CVE-2025-66471",
+        "PYSEC-2026-1994"
+      ],
+      "package": "urllib3",
+      "package_display": "urllib3",
+      "version": "2.1.0",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "urllib3's [streaming API](https://urllib3.readthedocs.io/en/2.5.0/advanced-usage.html#streaming-and-i-o) is designed for the efficient handling of large HTTP responses by reading the content in chunks, rather than loading the entire respons\u2026",
+      "fixed_versions": [
+        "2.6.0"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-2xpw-w6gg-jr37",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "high",
+      "explanation": "Reachable from app `app/main/routes.py (registers hooks)`: 3 hop(s) to `urllib3.contrib.pyopenssl.inject_into_urllib3`.",
+      "entry_point": "app/main/routes.py (registers hooks)",
+      "path": [
+        {
+          "node": "app.main.routes:<module>",
+          "display": "app/main/routes.py (module)",
+          "file": "app/main/routes.py",
+          "line": 12,
+          "def_line": 1,
+          "edge": "import"
+        },
+        {
+          "node": "app.translate:<module>",
+          "display": "app/translate.py (module)",
+          "file": "app/translate.py",
+          "line": 1,
+          "def_line": 1,
+          "edge": "import"
+        },
+        {
+          "node": "requests:<module>",
+          "display": "requests/__init__.py (module)",
+          "file": "requests/__init__.py",
+          "line": 129,
+          "def_line": 1,
+          "edge": "call"
+        },
+        {
+          "node": "urllib3.contrib.pyopenssl:inject_into_urllib3",
+          "display": "urllib3/contrib/pyopenssl.py:inject_into_urllib3()",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-34jh-p97f-mpxf",
+      "display_id": "GHSA-34jh-p97f-mpxf",
+      "aliases": [
+        "CVE-2024-37891",
+        "PYSEC-2026-1995"
+      ],
+      "package": "urllib3",
+      "package_display": "urllib3",
+      "version": "2.1.0",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "When using urllib3's proxy support with `ProxyManager`, the `Proxy-Authorization` header is only sent to the configured proxy, as expected.",
+      "fixed_versions": [
+        "1.26.19",
+        "2.2.2"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-34jh-p97f-mpxf",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "high",
+      "explanation": "Reachable from app `app/main/routes.py (registers hooks)`: 3 hop(s) to `urllib3.contrib.pyopenssl.inject_into_urllib3`.",
+      "entry_point": "app/main/routes.py (registers hooks)",
+      "path": [
+        {
+          "node": "app.main.routes:<module>",
+          "display": "app/main/routes.py (module)",
+          "file": "app/main/routes.py",
+          "line": 12,
+          "def_line": 1,
+          "edge": "import"
+        },
+        {
+          "node": "app.translate:<module>",
+          "display": "app/translate.py (module)",
+          "file": "app/translate.py",
+          "line": 1,
+          "def_line": 1,
+          "edge": "import"
+        },
+        {
+          "node": "requests:<module>",
+          "display": "requests/__init__.py (module)",
+          "file": "requests/__init__.py",
+          "line": 129,
+          "def_line": 1,
+          "edge": "call"
+        },
+        {
+          "node": "urllib3.contrib.pyopenssl:inject_into_urllib3",
+          "display": "urllib3/contrib/pyopenssl.py:inject_into_urllib3()",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-38jv-5279-wg99",
+      "display_id": "GHSA-38jv-5279-wg99",
+      "aliases": [
+        "CVE-2026-21441",
+        "PYSEC-2026-1996"
+      ],
+      "package": "urllib3",
+      "package_display": "urllib3",
+      "version": "2.1.0",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "urllib3's [streaming API](https://urllib3.readthedocs.io/en/2.6.2/advanced-usage.html#streaming-and-i-o) is designed for the efficient handling of large HTTP responses by reading the content in chunks, rather than loading the entire respons\u2026",
+      "fixed_versions": [
+        "2.6.3"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-38jv-5279-wg99",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "high",
+      "explanation": "Reachable from app `app/main/routes.py (registers hooks)`: 3 hop(s) to `urllib3.contrib.pyopenssl.inject_into_urllib3`.",
+      "entry_point": "app/main/routes.py (registers hooks)",
+      "path": [
+        {
+          "node": "app.main.routes:<module>",
+          "display": "app/main/routes.py (module)",
+          "file": "app/main/routes.py",
+          "line": 12,
+          "def_line": 1,
+          "edge": "import"
+        },
+        {
+          "node": "app.translate:<module>",
+          "display": "app/translate.py (module)",
+          "file": "app/translate.py",
+          "line": 1,
+          "def_line": 1,
+          "edge": "import"
+        },
+        {
+          "node": "requests:<module>",
+          "display": "requests/__init__.py (module)",
+          "file": "requests/__init__.py",
+          "line": 129,
+          "def_line": 1,
+          "edge": "call"
+        },
+        {
+          "node": "urllib3.contrib.pyopenssl:inject_into_urllib3",
+          "display": "urllib3/contrib/pyopenssl.py:inject_into_urllib3()",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-8988-9cw3-xx77",
+      "display_id": "GHSA-8988-9cw3-xx77",
+      "aliases": [
+        "CVE-2026-97687",
+        "PYSEC-2026-4175"
+      ],
+      "package": "urllib3",
+      "package_display": "urllib3",
+      "version": "2.1.0",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "urllib3 supports configuring TLS independently for an HTTPS proxy and the target server.",
+      "fixed_versions": [
+        "2.8.0"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-8988-9cw3-xx77",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "high",
+      "explanation": "Reachable from app `app/main/routes.py (registers hooks)`: 3 hop(s) to `urllib3.contrib.pyopenssl.inject_into_urllib3`.",
+      "entry_point": "app/main/routes.py (registers hooks)",
+      "path": [
+        {
+          "node": "app.main.routes:<module>",
+          "display": "app/main/routes.py (module)",
+          "file": "app/main/routes.py",
+          "line": 12,
+          "def_line": 1,
+          "edge": "import"
+        },
+        {
+          "node": "app.translate:<module>",
+          "display": "app/translate.py (module)",
+          "file": "app/translate.py",
+          "line": 1,
+          "def_line": 1,
+          "edge": "import"
+        },
+        {
+          "node": "requests:<module>",
+          "display": "requests/__init__.py (module)",
+          "file": "requests/__init__.py",
+          "line": 129,
+          "def_line": 1,
+          "edge": "call"
+        },
+        {
+          "node": "urllib3.contrib.pyopenssl:inject_into_urllib3",
+          "display": "urllib3/contrib/pyopenssl.py:inject_into_urllib3()",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-gm62-xv2j-4w53",
+      "display_id": "GHSA-gm62-xv2j-4w53",
+      "aliases": [
+        "CVE-2025-66418",
+        "PYSEC-2026-1998"
+      ],
+      "package": "urllib3",
+      "package_display": "urllib3",
+      "version": "2.1.0",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "urllib3 supports chained HTTP encoding algorithms for response content according to RFC 9110 (e.g., `Content-Encoding: gzip, zstd`).",
+      "fixed_versions": [
+        "2.6.0"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-gm62-xv2j-4w53",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "high",
+      "explanation": "Reachable from app `app/main/routes.py (registers hooks)`: 3 hop(s) to `urllib3.contrib.pyopenssl.inject_into_urllib3`.",
+      "entry_point": "app/main/routes.py (registers hooks)",
+      "path": [
+        {
+          "node": "app.main.routes:<module>",
+          "display": "app/main/routes.py (module)",
+          "file": "app/main/routes.py",
+          "line": 12,
+          "def_line": 1,
+          "edge": "import"
+        },
+        {
+          "node": "app.translate:<module>",
+          "display": "app/translate.py (module)",
+          "file": "app/translate.py",
+          "line": 1,
+          "def_line": 1,
+          "edge": "import"
+        },
+        {
+          "node": "requests:<module>",
+          "display": "requests/__init__.py (module)",
+          "file": "requests/__init__.py",
+          "line": 129,
+          "def_line": 1,
+          "edge": "call"
+        },
+        {
+          "node": "urllib3.contrib.pyopenssl:inject_into_urllib3",
+          "display": "urllib3/contrib/pyopenssl.py:inject_into_urllib3()",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-pq67-6m6q-mj2v",
+      "display_id": "GHSA-pq67-6m6q-mj2v",
+      "aliases": [
+        "CVE-2025-50181",
+        "PYSEC-2026-1999"
+      ],
+      "package": "urllib3",
+      "package_display": "urllib3",
+      "version": "2.1.0",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "urllib3 handles redirects and retries using the same mechanism, which is controlled by the `Retry` object. The most common way to disable redirects is at the request level, as follows:",
+      "fixed_versions": [
+        "2.5.0"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-pq67-6m6q-mj2v",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "high",
+      "explanation": "Reachable from app `app/main/routes.py (registers hooks)`: 3 hop(s) to `urllib3.contrib.pyopenssl.inject_into_urllib3`.",
+      "entry_point": "app/main/routes.py (registers hooks)",
+      "path": [
+        {
+          "node": "app.main.routes:<module>",
+          "display": "app/main/routes.py (module)",
+          "file": "app/main/routes.py",
+          "line": 12,
+          "def_line": 1,
+          "edge": "import"
+        },
+        {
+          "node": "app.translate:<module>",
+          "display": "app/translate.py (module)",
+          "file": "app/translate.py",
+          "line": 1,
+          "def_line": 1,
+          "edge": "import"
+        },
+        {
+          "node": "requests:<module>",
+          "display": "requests/__init__.py (module)",
+          "file": "requests/__init__.py",
+          "line": 129,
+          "def_line": 1,
+          "edge": "call"
+        },
+        {
+          "node": "urllib3.contrib.pyopenssl:inject_into_urllib3",
+          "display": "urllib3/contrib/pyopenssl.py:inject_into_urllib3()",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-qccp-gfcp-xxvc",
+      "display_id": "GHSA-qccp-gfcp-xxvc",
+      "aliases": [
+        "CVE-2026-44431",
+        "PYSEC-2026-141"
+      ],
+      "package": "urllib3",
+      "package_display": "urllib3",
+      "version": "2.1.0",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "When following cross-origin redirects for requests made using urllib3\u2019s high-level APIs, such as `urllib3.request()`, `PoolManager.request()`, and `ProxyManager.request()`, sensitive headers \u2014 `Authorization`, `Cookie`, and `Proxy-Authoriza\u2026",
+      "fixed_versions": [
+        "2.7.0"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-qccp-gfcp-xxvc",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "high",
+      "explanation": "Reachable from app `app/main/routes.py (registers hooks)`: 3 hop(s) to `urllib3.contrib.pyopenssl.inject_into_urllib3`.",
+      "entry_point": "app/main/routes.py (registers hooks)",
+      "path": [
+        {
+          "node": "app.main.routes:<module>",
+          "display": "app/main/routes.py (module)",
+          "file": "app/main/routes.py",
+          "line": 12,
+          "def_line": 1,
+          "edge": "import"
+        },
+        {
+          "node": "app.translate:<module>",
+          "display": "app/translate.py (module)",
+          "file": "app/translate.py",
+          "line": 1,
+          "def_line": 1,
+          "edge": "import"
+        },
+        {
+          "node": "requests:<module>",
+          "display": "requests/__init__.py (module)",
+          "file": "requests/__init__.py",
+          "line": 129,
+          "def_line": 1,
+          "edge": "call"
+        },
+        {
+          "node": "urllib3.contrib.pyopenssl:inject_into_urllib3",
+          "display": "urllib3/contrib/pyopenssl.py:inject_into_urllib3()",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-vxq7-64xx-v4gw",
+      "display_id": "GHSA-vxq7-64xx-v4gw",
+      "aliases": [
+        "CVE-2026-97689",
+        "PYSEC-2026-4177"
+      ],
+      "package": "urllib3",
+      "package_display": "urllib3",
+      "version": "2.1.0",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "urllib3's [streaming API](https://urllib3.readthedocs.io/en/2.7.0/advanced-usage.html#streaming-and-i-o) is designed for efficiently handling large HTTP responses by reading the content in chunks, rather than loading the entire response bod\u2026",
+      "fixed_versions": [
+        "2.8.0"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-vxq7-64xx-v4gw",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "high",
+      "explanation": "Reachable from app `app/main/routes.py (registers hooks)`: 3 hop(s) to `urllib3.contrib.pyopenssl.inject_into_urllib3`.",
+      "entry_point": "app/main/routes.py (registers hooks)",
+      "path": [
+        {
+          "node": "app.main.routes:<module>",
+          "display": "app/main/routes.py (module)",
+          "file": "app/main/routes.py",
+          "line": 12,
+          "def_line": 1,
+          "edge": "import"
+        },
+        {
+          "node": "app.translate:<module>",
+          "display": "app/translate.py (module)",
+          "file": "app/translate.py",
+          "line": 1,
+          "def_line": 1,
+          "edge": "import"
+        },
+        {
+          "node": "requests:<module>",
+          "display": "requests/__init__.py (module)",
+          "file": "requests/__init__.py",
+          "line": 129,
+          "def_line": 1,
+          "edge": "call"
+        },
+        {
+          "node": "urllib3.contrib.pyopenssl:inject_into_urllib3",
+          "display": "urllib3/contrib/pyopenssl.py:inject_into_urllib3()",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-29vq-49wr-vm6x",
+      "display_id": "GHSA-29vq-49wr-vm6x",
+      "aliases": [
+        "CVE-2026-27199",
+        "PYSEC-2026-2320"
+      ],
+      "package": "werkzeug",
+      "package_display": "Werkzeug",
+      "version": "3.0.1",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "Werkzeug's `safe_join` function allows Windows device names as filenames if when preceded by other path segments.",
+      "fixed_versions": [
+        "3.1.6"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-29vq-49wr-vm6x",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "high",
+      "explanation": "Reachable from app `app/api/errors.py (registers hooks)`: 1 hop(s) to `werkzeug.exceptions.HTTPException`.",
+      "entry_point": "app/api/errors.py (registers hooks)",
+      "path": [
+        {
+          "node": "app.api.errors:<module>",
+          "display": "app/api/errors.py (module)",
+          "file": "app/api/errors.py",
+          "line": 17,
+          "def_line": 1,
+          "edge": "ref"
+        },
+        {
+          "node": "werkzeug.exceptions:HTTPException",
+          "display": "werkzeug/exceptions.py:HTTPException",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [
+        {
+          "file": "app/models.py",
+          "line": 11,
+          "kind": "import",
+          "symbol": "werkzeug",
+          "scope": "app/models.py (module)",
+          "test": false
+        },
+        {
+          "file": "app/models.py",
+          "line": 11,
+          "kind": "import",
+          "symbol": "werkzeug.security",
+          "scope": "app/models.py (module)",
+          "test": false
+        },
+        {
+          "file": "app/models.py",
+          "line": 135,
+          "kind": "call",
+          "symbol": "werkzeug.security.generate_password_hash",
+          "scope": "app/models.py:User.set_password()",
+          "test": false
+        },
+        {
+          "file": "app/models.py",
+          "line": 138,
+          "kind": "call",
+          "symbol": "werkzeug.security.check_password_hash",
+          "scope": "app/models.py:User.check_password()",
+          "test": false
+        },
+        {
+          "file": "app/api/errors.py",
+          "line": 1,
+          "kind": "import",
+          "symbol": "werkzeug",
+          "scope": "app/api/errors.py (module)",
+          "test": false
+        },
+        {
+          "file": "app/api/errors.py",
+          "line": 1,
+          "kind": "import",
+          "symbol": "werkzeug.http",
+          "scope": "app/api/errors.py (module)",
+          "test": false
+        },
+        {
+          "file": "app/api/errors.py",
+          "line": 2,
+          "kind": "import",
+          "symbol": "werkzeug.exceptions",
+          "scope": "app/api/errors.py (module)",
+          "test": false
+        },
+        {
+          "file": "app/api/errors.py",
+          "line": 17,
+          "kind": "ref",
+          "symbol": "werkzeug.exceptions.HTTPException",
+          "scope": "app/api/errors.py (module)",
+          "test": false
+        }
+      ],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-2g68-c3qc-8985",
+      "display_id": "GHSA-2g68-c3qc-8985",
+      "aliases": [
+        "CVE-2024-34069",
+        "PYSEC-2026-2043"
+      ],
+      "package": "werkzeug",
+      "package_display": "Werkzeug",
+      "version": "3.0.1",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "The debugger in affected versions of Werkzeug can allow an attacker to execute code on a developer's machine under some circumstances. This requires the attacker to get the developer to interact with a domain and subdomain they control, and\u2026",
+      "fixed_versions": [
+        "3.0.3"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-2g68-c3qc-8985",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "high",
+      "explanation": "Reachable from app `app/api/errors.py (registers hooks)`: 1 hop(s) to `werkzeug.exceptions.HTTPException`.",
+      "entry_point": "app/api/errors.py (registers hooks)",
+      "path": [
+        {
+          "node": "app.api.errors:<module>",
+          "display": "app/api/errors.py (module)",
+          "file": "app/api/errors.py",
+          "line": 17,
+          "def_line": 1,
+          "edge": "ref"
+        },
+        {
+          "node": "werkzeug.exceptions:HTTPException",
+          "display": "werkzeug/exceptions.py:HTTPException",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [
+        {
+          "file": "app/models.py",
+          "line": 11,
+          "kind": "import",
+          "symbol": "werkzeug",
+          "scope": "app/models.py (module)",
+          "test": false
+        },
+        {
+          "file": "app/models.py",
+          "line": 11,
+          "kind": "import",
+          "symbol": "werkzeug.security",
+          "scope": "app/models.py (module)",
+          "test": false
+        },
+        {
+          "file": "app/models.py",
+          "line": 135,
+          "kind": "call",
+          "symbol": "werkzeug.security.generate_password_hash",
+          "scope": "app/models.py:User.set_password()",
+          "test": false
+        },
+        {
+          "file": "app/models.py",
+          "line": 138,
+          "kind": "call",
+          "symbol": "werkzeug.security.check_password_hash",
+          "scope": "app/models.py:User.check_password()",
+          "test": false
+        },
+        {
+          "file": "app/api/errors.py",
+          "line": 1,
+          "kind": "import",
+          "symbol": "werkzeug",
+          "scope": "app/api/errors.py (module)",
+          "test": false
+        },
+        {
+          "file": "app/api/errors.py",
+          "line": 1,
+          "kind": "import",
+          "symbol": "werkzeug.http",
+          "scope": "app/api/errors.py (module)",
+          "test": false
+        },
+        {
+          "file": "app/api/errors.py",
+          "line": 2,
+          "kind": "import",
+          "symbol": "werkzeug.exceptions",
+          "scope": "app/api/errors.py (module)",
+          "test": false
+        },
+        {
+          "file": "app/api/errors.py",
+          "line": 17,
+          "kind": "ref",
+          "symbol": "werkzeug.exceptions.HTTPException",
+          "scope": "app/api/errors.py (module)",
+          "test": false
+        }
+      ],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-87hc-h4r5-73f7",
+      "display_id": "GHSA-87hc-h4r5-73f7",
+      "aliases": [
+        "CVE-2026-21860",
+        "PYSEC-2026-2044"
+      ],
+      "package": "werkzeug",
+      "package_display": "Werkzeug",
+      "version": "3.0.1",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "Werkzeug's `safe_join` function allows path segments with Windows device names that have file extensions or trailing spaces. On Windows, there are special device names such as `CON`, `AUX`, etc that are implicitly present and readable in ev\u2026",
+      "fixed_versions": [
+        "3.1.5"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-87hc-h4r5-73f7",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "high",
+      "explanation": "Reachable from app `app/api/errors.py (registers hooks)`: 1 hop(s) to `werkzeug.exceptions.HTTPException`.",
+      "entry_point": "app/api/errors.py (registers hooks)",
+      "path": [
+        {
+          "node": "app.api.errors:<module>",
+          "display": "app/api/errors.py (module)",
+          "file": "app/api/errors.py",
+          "line": 17,
+          "def_line": 1,
+          "edge": "ref"
+        },
+        {
+          "node": "werkzeug.exceptions:HTTPException",
+          "display": "werkzeug/exceptions.py:HTTPException",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [
+        {
+          "file": "app/models.py",
+          "line": 11,
+          "kind": "import",
+          "symbol": "werkzeug",
+          "scope": "app/models.py (module)",
+          "test": false
+        },
+        {
+          "file": "app/models.py",
+          "line": 11,
+          "kind": "import",
+          "symbol": "werkzeug.security",
+          "scope": "app/models.py (module)",
+          "test": false
+        },
+        {
+          "file": "app/models.py",
+          "line": 135,
+          "kind": "call",
+          "symbol": "werkzeug.security.generate_password_hash",
+          "scope": "app/models.py:User.set_password()",
+          "test": false
+        },
+        {
+          "file": "app/models.py",
+          "line": 138,
+          "kind": "call",
+          "symbol": "werkzeug.security.check_password_hash",
+          "scope": "app/models.py:User.check_password()",
+          "test": false
+        },
+        {
+          "file": "app/api/errors.py",
+          "line": 1,
+          "kind": "import",
+          "symbol": "werkzeug",
+          "scope": "app/api/errors.py (module)",
+          "test": false
+        },
+        {
+          "file": "app/api/errors.py",
+          "line": 1,
+          "kind": "import",
+          "symbol": "werkzeug.http",
+          "scope": "app/api/errors.py (module)",
+          "test": false
+        },
+        {
+          "file": "app/api/errors.py",
+          "line": 2,
+          "kind": "import",
+          "symbol": "werkzeug.exceptions",
+          "scope": "app/api/errors.py (module)",
+          "test": false
+        },
+        {
+          "file": "app/api/errors.py",
+          "line": 17,
+          "kind": "ref",
+          "symbol": "werkzeug.exceptions.HTTPException",
+          "scope": "app/api/errors.py (module)",
+          "test": false
+        }
+      ],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-f9vj-2wh5-fj8j",
+      "display_id": "GHSA-f9vj-2wh5-fj8j",
+      "aliases": [
+        "CVE-2024-49766",
+        "PYSEC-2026-2045"
+      ],
+      "package": "werkzeug",
+      "package_display": "Werkzeug",
+      "version": "3.0.1",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "On Python < 3.11 on Windows, `os.path.isabs()` does not catch UNC paths like `//server/share`. Werkzeug's `safe_join()` relies on this check, and so can produce a path that is not safe, potentially allowing unintended access to data. Applic\u2026",
+      "fixed_versions": [
+        "3.0.6"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-f9vj-2wh5-fj8j",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "high",
+      "explanation": "Reachable from app `app/api/errors.py (registers hooks)`: 1 hop(s) to `werkzeug.exceptions.HTTPException`.",
+      "entry_point": "app/api/errors.py (registers hooks)",
+      "path": [
+        {
+          "node": "app.api.errors:<module>",
+          "display": "app/api/errors.py (module)",
+          "file": "app/api/errors.py",
+          "line": 17,
+          "def_line": 1,
+          "edge": "ref"
+        },
+        {
+          "node": "werkzeug.exceptions:HTTPException",
+          "display": "werkzeug/exceptions.py:HTTPException",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [
+        {
+          "file": "app/models.py",
+          "line": 11,
+          "kind": "import",
+          "symbol": "werkzeug",
+          "scope": "app/models.py (module)",
+          "test": false
+        },
+        {
+          "file": "app/models.py",
+          "line": 11,
+          "kind": "import",
+          "symbol": "werkzeug.security",
+          "scope": "app/models.py (module)",
+          "test": false
+        },
+        {
+          "file": "app/models.py",
+          "line": 135,
+          "kind": "call",
+          "symbol": "werkzeug.security.generate_password_hash",
+          "scope": "app/models.py:User.set_password()",
+          "test": false
+        },
+        {
+          "file": "app/models.py",
+          "line": 138,
+          "kind": "call",
+          "symbol": "werkzeug.security.check_password_hash",
+          "scope": "app/models.py:User.check_password()",
+          "test": false
+        },
+        {
+          "file": "app/api/errors.py",
+          "line": 1,
+          "kind": "import",
+          "symbol": "werkzeug",
+          "scope": "app/api/errors.py (module)",
+          "test": false
+        },
+        {
+          "file": "app/api/errors.py",
+          "line": 1,
+          "kind": "import",
+          "symbol": "werkzeug.http",
+          "scope": "app/api/errors.py (module)",
+          "test": false
+        },
+        {
+          "file": "app/api/errors.py",
+          "line": 2,
+          "kind": "import",
+          "symbol": "werkzeug.exceptions",
+          "scope": "app/api/errors.py (module)",
+          "test": false
+        },
+        {
+          "file": "app/api/errors.py",
+          "line": 17,
+          "kind": "ref",
+          "symbol": "werkzeug.exceptions.HTTPException",
+          "scope": "app/api/errors.py (module)",
+          "test": false
+        }
+      ],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-g6x2-hccm-hh4m",
+      "display_id": "GHSA-g6x2-hccm-hh4m",
+      "aliases": [
+        "CVE-2026-102598",
+        "PYSEC-2026-4312"
+      ],
+      "package": "werkzeug",
+      "package_display": "Werkzeug",
+      "version": "3.0.1",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "Werkzeug's `safe_join` function allows Windows device names as filenames when they have an empty ADS marker on NTFS.",
+      "fixed_versions": [
+        "3.1.9"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-g6x2-hccm-hh4m",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "high",
+      "explanation": "Reachable from app `app/api/errors.py (registers hooks)`: 1 hop(s) to `werkzeug.exceptions.HTTPException`.",
+      "entry_point": "app/api/errors.py (registers hooks)",
+      "path": [
+        {
+          "node": "app.api.errors:<module>",
+          "display": "app/api/errors.py (module)",
+          "file": "app/api/errors.py",
+          "line": 17,
+          "def_line": 1,
+          "edge": "ref"
+        },
+        {
+          "node": "werkzeug.exceptions:HTTPException",
+          "display": "werkzeug/exceptions.py:HTTPException",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [
+        {
+          "file": "app/models.py",
+          "line": 11,
+          "kind": "import",
+          "symbol": "werkzeug",
+          "scope": "app/models.py (module)",
+          "test": false
+        },
+        {
+          "file": "app/models.py",
+          "line": 11,
+          "kind": "import",
+          "symbol": "werkzeug.security",
+          "scope": "app/models.py (module)",
+          "test": false
+        },
+        {
+          "file": "app/models.py",
+          "line": 135,
+          "kind": "call",
+          "symbol": "werkzeug.security.generate_password_hash",
+          "scope": "app/models.py:User.set_password()",
+          "test": false
+        },
+        {
+          "file": "app/models.py",
+          "line": 138,
+          "kind": "call",
+          "symbol": "werkzeug.security.check_password_hash",
+          "scope": "app/models.py:User.check_password()",
+          "test": false
+        },
+        {
+          "file": "app/api/errors.py",
+          "line": 1,
+          "kind": "import",
+          "symbol": "werkzeug",
+          "scope": "app/api/errors.py (module)",
+          "test": false
+        },
+        {
+          "file": "app/api/errors.py",
+          "line": 1,
+          "kind": "import",
+          "symbol": "werkzeug.http",
+          "scope": "app/api/errors.py (module)",
+          "test": false
+        },
+        {
+          "file": "app/api/errors.py",
+          "line": 2,
+          "kind": "import",
+          "symbol": "werkzeug.exceptions",
+          "scope": "app/api/errors.py (module)",
+          "test": false
+        },
+        {
+          "file": "app/api/errors.py",
+          "line": 17,
+          "kind": "ref",
+          "symbol": "werkzeug.exceptions.HTTPException",
+          "scope": "app/api/errors.py (module)",
+          "test": false
+        }
+      ],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-hgf8-39gv-g3f2",
+      "display_id": "GHSA-hgf8-39gv-g3f2",
+      "aliases": [
+        "CVE-2025-66221",
+        "PYSEC-2026-2046"
+      ],
+      "package": "werkzeug",
+      "package_display": "Werkzeug",
+      "version": "3.0.1",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "Werkzeug's `safe_join` function allows path segments with Windows device names. On Windows, there are special device names such as `CON`, `AUX`, etc that are implicitly present and readable in every directory. `send_from_directory` uses `sa\u2026",
+      "fixed_versions": [
+        "3.1.4"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-hgf8-39gv-g3f2",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "high",
+      "explanation": "Reachable from app `app/api/errors.py (registers hooks)`: 1 hop(s) to `werkzeug.exceptions.HTTPException`.",
+      "entry_point": "app/api/errors.py (registers hooks)",
+      "path": [
+        {
+          "node": "app.api.errors:<module>",
+          "display": "app/api/errors.py (module)",
+          "file": "app/api/errors.py",
+          "line": 17,
+          "def_line": 1,
+          "edge": "ref"
+        },
+        {
+          "node": "werkzeug.exceptions:HTTPException",
+          "display": "werkzeug/exceptions.py:HTTPException",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [
+        {
+          "file": "app/models.py",
+          "line": 11,
+          "kind": "import",
+          "symbol": "werkzeug",
+          "scope": "app/models.py (module)",
+          "test": false
+        },
+        {
+          "file": "app/models.py",
+          "line": 11,
+          "kind": "import",
+          "symbol": "werkzeug.security",
+          "scope": "app/models.py (module)",
+          "test": false
+        },
+        {
+          "file": "app/models.py",
+          "line": 135,
+          "kind": "call",
+          "symbol": "werkzeug.security.generate_password_hash",
+          "scope": "app/models.py:User.set_password()",
+          "test": false
+        },
+        {
+          "file": "app/models.py",
+          "line": 138,
+          "kind": "call",
+          "symbol": "werkzeug.security.check_password_hash",
+          "scope": "app/models.py:User.check_password()",
+          "test": false
+        },
+        {
+          "file": "app/api/errors.py",
+          "line": 1,
+          "kind": "import",
+          "symbol": "werkzeug",
+          "scope": "app/api/errors.py (module)",
+          "test": false
+        },
+        {
+          "file": "app/api/errors.py",
+          "line": 1,
+          "kind": "import",
+          "symbol": "werkzeug.http",
+          "scope": "app/api/errors.py (module)",
+          "test": false
+        },
+        {
+          "file": "app/api/errors.py",
+          "line": 2,
+          "kind": "import",
+          "symbol": "werkzeug.exceptions",
+          "scope": "app/api/errors.py (module)",
+          "test": false
+        },
+        {
+          "file": "app/api/errors.py",
+          "line": 17,
+          "kind": "ref",
+          "symbol": "werkzeug.exceptions.HTTPException",
+          "scope": "app/api/errors.py (module)",
+          "test": false
+        }
+      ],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-q34m-jh98-gwm2",
+      "display_id": "GHSA-q34m-jh98-gwm2",
+      "aliases": [
+        "CVE-2024-49767",
+        "PYSEC-2026-1860",
+        "PYSEC-2026-3417"
+      ],
+      "package": "werkzeug",
+      "package_display": "Werkzeug",
+      "version": "3.0.1",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "Applications using Werkzeug to parse `multipart/form-data` requests are vulnerable to resource exhaustion. A specially crafted form body can bypass the `Request.max_form_memory_size` setting.",
+      "fixed_versions": [
+        "3.0.6"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-q34m-jh98-gwm2",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "high",
+      "explanation": "Reachable from app `app/api/errors.py (registers hooks)`: 1 hop(s) to `werkzeug.exceptions.HTTPException`.",
+      "entry_point": "app/api/errors.py (registers hooks)",
+      "path": [
+        {
+          "node": "app.api.errors:<module>",
+          "display": "app/api/errors.py (module)",
+          "file": "app/api/errors.py",
+          "line": 17,
+          "def_line": 1,
+          "edge": "ref"
+        },
+        {
+          "node": "werkzeug.exceptions:HTTPException",
+          "display": "werkzeug/exceptions.py:HTTPException",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [
+        {
+          "file": "app/models.py",
+          "line": 11,
+          "kind": "import",
+          "symbol": "werkzeug",
+          "scope": "app/models.py (module)",
+          "test": false
+        },
+        {
+          "file": "app/models.py",
+          "line": 11,
+          "kind": "import",
+          "symbol": "werkzeug.security",
+          "scope": "app/models.py (module)",
+          "test": false
+        },
+        {
+          "file": "app/models.py",
+          "line": 135,
+          "kind": "call",
+          "symbol": "werkzeug.security.generate_password_hash",
+          "scope": "app/models.py:User.set_password()",
+          "test": false
+        },
+        {
+          "file": "app/models.py",
+          "line": 138,
+          "kind": "call",
+          "symbol": "werkzeug.security.check_password_hash",
+          "scope": "app/models.py:User.check_password()",
+          "test": false
+        },
+        {
+          "file": "app/api/errors.py",
+          "line": 1,
+          "kind": "import",
+          "symbol": "werkzeug",
+          "scope": "app/api/errors.py (module)",
+          "test": false
+        },
+        {
+          "file": "app/api/errors.py",
+          "line": 1,
+          "kind": "import",
+          "symbol": "werkzeug.http",
+          "scope": "app/api/errors.py (module)",
+          "test": false
+        },
+        {
+          "file": "app/api/errors.py",
+          "line": 2,
+          "kind": "import",
+          "symbol": "werkzeug.exceptions",
+          "scope": "app/api/errors.py (module)",
+          "test": false
+        },
+        {
+          "file": "app/api/errors.py",
+          "line": 17,
+          "kind": "ref",
+          "symbol": "werkzeug.exceptions.HTTPException",
+          "scope": "app/api/errors.py (module)",
+          "test": false
+        }
+      ],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-pr2m-px7j-xg65",
+      "display_id": "GHSA-pr2m-px7j-xg65",
+      "aliases": [
+        "CVE-2024-27305",
+        "PYSEC-2024-221"
+      ],
+      "package": "aiosmtpd",
+      "package_display": "aiosmtpd",
+      "version": "1.4.4.post2",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "aiosmtpd is vulnerable to inbound SMTP smuggling. SMTP smuggling is a novel vulnerability based on not so novel interpretation differences of the SMTP protocol. By exploiting SMTP smuggling, an attacker may send smuggle/spoof e-mails with f\u2026",
+      "fixed_versions": [
+        "1.4.5"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-pr2m-px7j-xg65",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "unreachable",
+      "reason": "not_imported",
+      "confidence": "high",
+      "explanation": "Installed but never imported or referenced by the code (looked for aiosmtpd).",
+      "entry_point": null,
+      "path": [],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-wgjv-9j3q-jhg8",
+      "display_id": "GHSA-wgjv-9j3q-jhg8",
+      "aliases": [
+        "CVE-2024-34083",
+        "PYSEC-2026-1111"
+      ],
+      "package": "aiosmtpd",
+      "package_display": "aiosmtpd",
+      "version": "1.4.4.post2",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "Servers based on aiosmtpd accept extra unencrypted commands after STARTTLS, treating them as if they came from inside the encrypted connection. This could be exploited by a MitM attack.",
+      "fixed_versions": [
+        "1.4.6"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-wgjv-9j3q-jhg8",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "unreachable",
+      "reason": "not_imported",
+      "confidence": "high",
+      "explanation": "Installed but never imported or referenced by the code (looked for aiosmtpd).",
+      "entry_point": null,
+      "path": [],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-8r96-8889-qg2x",
+      "display_id": "GHSA-8r96-8889-qg2x",
+      "aliases": [
+        "CVE-2023-48052",
+        "PYSEC-2023-242"
+      ],
+      "package": "httpie",
+      "package_display": "httpie",
+      "version": "3.2.2",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "Missing SSL certificate validation in HTTPie v3.2.2 allows attackers to eavesdrop on communications between the host and server via a man-in-the-middle attack.",
+      "fixed_versions": [
+        "3.2.3"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-8r96-8889-qg2x",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "unreachable",
+      "reason": "not_imported",
+      "confidence": "high",
+      "explanation": "Installed but never imported or referenced by the code (looked for httpie).",
+      "entry_point": null,
+      "path": [],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-cpwx-vrp4-4pq7",
+      "display_id": "GHSA-cpwx-vrp4-4pq7",
+      "aliases": [
+        "CVE-2025-27516",
+        "PYSEC-2026-1471"
+      ],
+      "package": "jinja2",
+      "package_display": "Jinja2",
+      "version": "3.1.2",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "An oversight in how the Jinja sandboxed environment interacts with the `|attr` filter allows an attacker that controls the content of a template to execute arbitrary Python code.",
+      "fixed_versions": [
+        "3.1.6"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-cpwx-vrp4-4pq7",
+      "symbols": [
+        "jinja2.sandbox",
+        "jinja2.sandbox.SandboxedEnvironment",
+        "jinja2.sandbox.ImmutableSandboxedEnvironment"
+      ],
+      "symbols_source": "curated",
+      "status": "unreachable",
+      "reason": "symbol_not_reached",
+      "confidence": "medium",
+      "explanation": "`jinja2` is used (e.g. `jinja2.environment.Environment`) but none of the vulnerable symbols (jinja2.sandbox, jinja2.sandbox.ImmutableSandboxedEnvironment, jinja2.sandbox.SandboxedEnvironment) are reachable.",
+      "entry_point": null,
+      "path": [
+        {
+          "node": "app.api.users:<module>",
+          "display": "app/api/users.py (module)",
+          "file": "app/api/users.py",
+          "line": 2,
+          "def_line": 1,
+          "edge": "import"
+        },
+        {
+          "node": "flask:<module>",
+          "display": "flask/__init__.py (module)",
+          "file": "flask/__init__.py",
+          "line": 38,
+          "def_line": 1,
+          "edge": "import"
+        },
+        {
+          "node": "flask.templating:<module>",
+          "display": "flask/templating.py (module)",
+          "file": "flask/templating.py",
+          "line": 39,
+          "def_line": 1,
+          "edge": "ref"
+        },
+        {
+          "node": "jinja2.environment:Environment",
+          "display": "jinja2/environment.py:Environment",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [],
+      "baseline": null
+    },
+    {
+      "id": "GHSA-q2x7-8rv6-6q7h",
+      "display_id": "GHSA-q2x7-8rv6-6q7h",
+      "aliases": [
+        "CVE-2024-56326",
+        "PYSEC-2026-1475"
+      ],
+      "package": "jinja2",
+      "package_display": "Jinja2",
+      "version": "3.1.2",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "An oversight in how the Jinja sandboxed environment detects calls to `str.format` allows an attacker that controls the content of a template to execute arbitrary Python code.",
+      "fixed_versions": [
+        "3.1.5"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-q2x7-8rv6-6q7h",
+      "symbols": [
+        "jinja2.sandbox",
+        "jinja2.sandbox.SandboxedEnvironment",
+        "jinja2.sandbox.ImmutableSandboxedEnvironment"
+      ],
+      "symbols_source": "curated",
+      "status": "unreachable",
+      "reason": "symbol_not_reached",
+      "confidence": "medium",
+      "explanation": "`jinja2` is used (e.g. `jinja2.environment.Environment`) but none of the vulnerable symbols (jinja2.sandbox, jinja2.sandbox.ImmutableSandboxedEnvironment, jinja2.sandbox.SandboxedEnvironment) are reachable.",
+      "entry_point": null,
+      "path": [
+        {
+          "node": "app.api.users:<module>",
+          "display": "app/api/users.py (module)",
+          "file": "app/api/users.py",
+          "line": 2,
+          "def_line": 1,
+          "edge": "import"
+        },
+        {
+          "node": "flask:<module>",
+          "display": "flask/__init__.py (module)",
+          "file": "flask/__init__.py",
+          "line": 38,
+          "def_line": 1,
+          "edge": "import"
+        },
+        {
+          "node": "flask.templating:<module>",
+          "display": "flask/templating.py (module)",
+          "file": "flask/templating.py",
+          "line": 39,
+          "def_line": 1,
+          "edge": "ref"
+        },
+        {
+          "node": "jinja2.environment:Environment",
+          "display": "jinja2/environment.py:Environment",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [],
+      "baseline": null
+    }
+  ],
+  "entry_points": [
+    {
+      "node": "app.api.errors:<module>",
+      "kind": "app",
+      "label": "app/api/errors.py (registers hooks)",
+      "file": "app/api/errors.py",
+      "line": 1
+    },
+    {
+      "node": "app.api.errors:handle_exception",
+      "kind": "hook",
+      "label": "@bp.errorhandler",
+      "file": "app/api/errors.py",
+      "line": 18
+    },
+    {
+      "node": "app.api.tokens:<module>",
+      "kind": "app",
+      "label": "app/api/tokens.py (registers http routes)",
+      "file": "app/api/tokens.py",
+      "line": 1
+    },
+    {
+      "node": "app.api.tokens:get_token",
+      "kind": "http_route",
+      "label": "@bp.route",
+      "file": "app/api/tokens.py",
+      "line": 8
+    },
+    {
+      "node": "app.api.tokens:revoke_token",
+      "kind": "http_route",
+      "label": "@bp.route",
+      "file": "app/api/tokens.py",
+      "line": 16
+    },
+    {
+      "node": "app.api.users:<module>",
+      "kind": "app",
+      "label": "app/api/users.py (registers http routes)",
+      "file": "app/api/users.py",
+      "line": 1
+    },
+    {
+      "node": "app.api.users:get_user",
+      "kind": "http_route",
+      "label": "@bp.route",
+      "file": "app/api/users.py",
+      "line": 12
+    },
+    {
+      "node": "app.api.users:get_users",
+      "kind": "http_route",
+      "label": "@bp.route",
+      "file": "app/api/users.py",
+      "line": 18
+    },
+    {
+      "node": "app.api.users:get_followers",
+      "kind": "http_route",
+      "label": "@bp.route",
+      "file": "app/api/users.py",
+      "line": 27
+    },
+    {
+      "node": "app.api.users:get_following",
+      "kind": "http_route",
+      "label": "@bp.route",
+      "file": "app/api/users.py",
+      "line": 37
+    },
+    {
+      "node": "app.api.users:create_user",
+      "kind": "http_route",
+      "label": "@bp.route",
+      "file": "app/api/users.py",
+      "line": 46
+    },
+    {
+      "node": "app.api.users:update_user",
+      "kind": "http_route",
+      "label": "@bp.route",
+      "file": "app/api/users.py",
+      "line": 66
+    },
+    {
+      "node": "app.auth.routes:<module>",
+      "kind": "app",
+      "label": "app/auth/routes.py (registers http routes)",
+      "file": "app/auth/routes.py",
+      "line": 1
+    },
+    {
+      "node": "app.auth.routes:login",
+      "kind": "http_route",
+      "label": "@bp.route",
+      "file": "app/auth/routes.py",
+      "line": 15
+    },
+    {
+      "node": "app.auth.routes:logout",
+      "kind": "http_route",
+      "label": "@bp.route",
+      "file": "app/auth/routes.py",
+      "line": 34
+    },
+    {
+      "node": "app.auth.routes:register",
+      "kind": "http_route",
+      "label": "@bp.route",
+      "file": "app/auth/routes.py",
+      "line": 40
+    },
+    {
+      "node": "app.auth.routes:reset_password_request",
+      "kind": "http_route",
+      "label": "@bp.route",
+      "file": "app/auth/routes.py",
+      "line": 56
+    },
+    {
+      "node": "app.auth.routes:reset_password",
+      "kind": "http_route",
+      "label": "@bp.route",
+      "file": "app/auth/routes.py",
+      "line": 73
+    },
+    {
+      "node": "app.cli:<module>",
+      "kind": "app",
+      "label": "app/cli.py (registers clis)",
+      "file": "app/cli.py",
+      "line": 1
+    },
+    {
+      "node": "app.cli:translate",
+      "kind": "cli",
+      "label": "@bp.cli.group",
+      "file": "app/cli.py",
+      "line": 9
+    },
+    {
+      "node": "app.errors.handlers:<module>",
+      "kind": "app",
+      "label": "app/errors/handlers.py (registers hooks)",
+      "file": "app/errors/handlers.py",
+      "line": 1
+    },
+    {
+      "node": "app.errors.handlers:not_found_error",
+      "kind": "hook",
+      "label": "@bp.app_errorhandler",
+      "file": "app/errors/handlers.py",
+      "line": 13
+    },
+    {
+      "node": "app.errors.handlers:internal_error",
+      "kind": "hook",
+      "label": "@bp.app_errorhandler",
+      "file": "app/errors/handlers.py",
+      "line": 20
+    },
+    {
+      "node": "app.main.routes:<module>",
+      "kind": "app",
+      "label": "app/main/routes.py (registers hooks)",
+      "file": "app/main/routes.py",
+      "line": 1
+    },
+    {
+      "node": "app.main.routes:before_request",
+      "kind": "hook",
+      "label": "@bp.before_app_request",
+      "file": "app/main/routes.py",
+      "line": 17
+    },
+    {
+      "node": "app.main.routes:index",
+      "kind": "http_route",
+      "label": "@bp.route",
+      "file": "app/main/routes.py",
+      "line": 28
+    },
+    {
+      "node": "app.main.routes:explore",
+      "kind": "http_route",
+      "label": "@bp.route",
+      "file": "app/main/routes.py",
+      "line": 56
+    },
+    {
+      "node": "app.main.routes:user",
+      "kind": "http_route",
+      "label": "@bp.route",
+      "file": "app/main/routes.py",
+      "line": 73
+    },
+    {
+      "node": "app.main.routes:user_popup",
+      "kind": "http_route",
+      "label": "@bp.route",
+      "file": "app/main/routes.py",
+      "line": 91
+    },
+    {
+      "node": "app.main.routes:edit_profile",
+      "kind": "http_route",
+      "label": "@bp.route",
+      "file": "app/main/routes.py",
+      "line": 99
+    },
+    {
+      "node": "app.main.routes:follow",
+      "kind": "http_route",
+      "label": "@bp.route",
+      "file": "app/main/routes.py",
+      "line": 116
+    },
+    {
+      "node": "app.main.routes:unfollow",
+      "kind": "http_route",
+      "label": "@bp.route",
+      "file": "app/main/routes.py",
+      "line": 137
+    },
+    {
+      "node": "app.main.routes:translate_text",
+      "kind": "http_route",
+      "label": "@bp.route",
+      "file": "app/main/routes.py",
+      "line": 158
+    },
+    {
+      "node": "app.main.routes:search",
+      "kind": "http_route",
+      "label": "@bp.route",
+      "file": "app/main/routes.py",
+      "line": 167
+    },
+    {
+      "node": "app.main.routes:send_message",
+      "kind": "http_route",
+      "label": "@bp.route",
+      "file": "app/main/routes.py",
+      "line": 183
+    },
+    {
+      "node": "app.main.routes:messages",
+      "kind": "http_route",
+      "label": "@bp.route",
+      "file": "app/main/routes.py",
+      "line": 201
+    },
+    {
+      "node": "app.main.routes:export_posts",
+      "kind": "http_route",
+      "label": "@bp.route",
+      "file": "app/main/routes.py",
+      "line": 221
+    },
+    {
+      "node": "app.main.routes:notifications",
+      "kind": "http_route",
+      "label": "@bp.route",
+      "file": "app/main/routes.py",
+      "line": 232
+    },
+    {
+      "node": "microblog:<module>",
+      "kind": "deploy",
+      "label": "Procfile:1",
+      "file": "microblog.py",
+      "line": 1
+    }
+  ],
+  "test_entry_points": 5,
+  "dependencies": [
+    {
+      "name": "aiosmtpd",
+      "version": "1.4.4.post2",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "atpublic",
+        "attrs"
+      ]
+    },
+    {
+      "name": "alembic",
+      "version": "1.12.1",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "mako",
+        "sqlalchemy",
+        "typing-extensions"
+      ]
+    },
+    {
+      "name": "atpublic",
+      "version": "4.0",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "attrs",
+      "version": "23.1.0",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "babel",
+      "version": "2.13.1",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "setuptools"
+      ]
+    },
+    {
+      "name": "blinker",
+      "version": "1.7.0",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "certifi",
+      "version": "2023.11.17",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "charset-normalizer",
+      "version": "3.3.2",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "click",
+      "version": "8.1.7",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "defusedxml",
+      "version": "0.7.1",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "dnspython",
+      "version": "2.4.2",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "elastic-transport",
+      "version": "8.10.0",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "certifi",
+        "urllib3"
+      ]
+    },
+    {
+      "name": "elasticsearch",
+      "version": "8.11.0",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "elastic-transport"
+      ]
+    },
+    {
+      "name": "email-validator",
+      "version": "2.1.0.post1",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "dnspython",
+        "idna"
+      ]
+    },
+    {
+      "name": "flask",
+      "version": "3.0.0",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "blinker",
+        "click",
+        "itsdangerous",
+        "jinja2",
+        "werkzeug"
+      ]
+    },
+    {
+      "name": "flask-babel",
+      "version": "4.0.0",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "babel",
+        "flask",
+        "jinja2",
+        "pytz"
+      ]
+    },
+    {
+      "name": "flask-httpauth",
+      "version": "4.8.0",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "flask"
+      ]
+    },
+    {
+      "name": "flask-login",
+      "version": "0.6.3",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "flask",
+        "werkzeug"
+      ]
+    },
+    {
+      "name": "flask-mail",
+      "version": "0.9.1",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "blinker",
+        "flask"
+      ]
+    },
+    {
+      "name": "flask-migrate",
+      "version": "4.0.5",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "alembic",
+        "flask",
+        "flask-sqlalchemy"
+      ]
+    },
+    {
+      "name": "flask-moment",
+      "version": "1.0.5",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "flask",
+        "packaging"
+      ]
+    },
+    {
+      "name": "flask-sqlalchemy",
+      "version": "3.1.1",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "flask",
+        "sqlalchemy"
+      ]
+    },
+    {
+      "name": "flask-wtf",
+      "version": "1.2.1",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "flask",
+        "itsdangerous",
+        "wtforms"
+      ]
+    },
+    {
+      "name": "greenlet",
+      "version": "3.0.1",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "gunicorn",
+      "version": "21.2.0",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "packaging"
+      ]
+    },
+    {
+      "name": "httpie",
+      "version": "3.2.2",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "charset-normalizer",
+        "defusedxml",
+        "multidict",
+        "pip",
+        "pygments",
+        "requests",
+        "requests-toolbelt",
+        "rich",
+        "setuptools"
+      ]
+    },
+    {
+      "name": "idna",
+      "version": "3.4",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "itsdangerous",
+      "version": "2.1.2",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "jinja2",
+      "version": "3.1.2",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "markupsafe"
+      ]
+    },
+    {
+      "name": "langdetect",
+      "version": "1.0.9",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "six"
+      ]
+    },
+    {
+      "name": "mako",
+      "version": "1.3.0",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "markupsafe"
+      ]
+    },
+    {
+      "name": "markdown-it-py",
+      "version": "3.0.0",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "mdurl"
+      ]
+    },
+    {
+      "name": "markupsafe",
+      "version": "2.1.3",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "mdurl",
+      "version": "0.1.2",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "multidict",
+      "version": "6.0.4",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "packaging",
+      "version": "23.2",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "pip",
+      "version": "26.3.1",
+      "direct": false,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "psycopg2-binary",
+      "version": "2.9.9",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "pygments",
+      "version": "2.17.1",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "pyjwt",
+      "version": "2.8.0",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "pysocks",
+      "version": "1.7.1",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "python-dotenv",
+      "version": "1.0.0",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "pytz",
+      "version": "2023.3.post1",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "redis",
+      "version": "5.0.1",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "requests",
+      "version": "2.31.0",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "certifi",
+        "charset-normalizer",
+        "idna",
+        "pysocks",
+        "urllib3"
+      ]
+    },
+    {
+      "name": "requests-toolbelt",
+      "version": "1.0.0",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "requests"
+      ]
+    },
+    {
+      "name": "rich",
+      "version": "13.7.0",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "markdown-it-py",
+        "pygments"
+      ]
+    },
+    {
+      "name": "rq",
+      "version": "1.15.1",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "click",
+        "redis"
+      ]
+    },
+    {
+      "name": "setuptools",
+      "version": "68.2.2",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "six",
+      "version": "1.16.0",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "sqlalchemy",
+      "version": "2.0.23",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "greenlet",
+        "typing-extensions"
+      ]
+    },
+    {
+      "name": "typing-extensions",
+      "version": "4.8.0",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "urllib3",
+      "version": "2.1.0",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "werkzeug",
+      "version": "3.0.1",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "markupsafe"
+      ]
+    },
+    {
+      "name": "wtforms",
+      "version": "3.1.1",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "markupsafe"
+      ]
+    }
+  ],
+  "dependency_graph": true,
+  "warnings": [
+    "OSV API unavailable (URLError); used PyPI JSON advisories",
+    "--install-deps: could not install greenlet==3.0.1, psycopg2-binary==2.9.9"
+  ],
+  "stats": {
+    "modules": 34,
+    "library_modules": 1053,
+    "functions": 119,
+    "classes": 19,
+    "nodes_reached": 16091,
+    "edges_computed": 48633,
+    "dependencies": 55,
+    "vulnerable_dependencies": 17,
+    "parse_errors": 0,
+    "timings": {
+      "dependencies": 14.775,
+      "advisories": 1.316,
+      "parse": 0.043,
+      "reachability": 7.566,
+      "total": 92.038
+    },
+    "source": "pypi",
+    "deploy_files": [
+      "Procfile",
+      "Dockerfile",
+      "boot.sh"
+    ],
+    "dependency_graph": true
+  }
+}

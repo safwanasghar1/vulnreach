@@ -1,0 +1,39 @@
+# Drop this file into .github/workflows/ of any Python repository.
+name: vulnreach
+
+on:
+  pull_request:
+    paths:
+      - "**.py"
+      - "requirements*.txt"
+      - "requirements/**"
+      - "pyproject.toml"
+      - "poetry.lock"
+      - "uv.lock"
+      - "Pipfile.lock"
+
+permissions:
+  contents: read
+  pull-requests: write      # sticky PR comment
+  security-events: write    # SARIF upload (optional)
+
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0          # lets vulnreach diff against the PR base
+
+      - id: vulnreach
+        uses: YOUR_GITHUB_USER/vulnreach@v0
+        with:
+          fail-on: reachable      # block merges only on reachable alerts
+          fail-new-only: "true"   # ...and only those this PR introduces
+
+      - name: Upload SARIF to code scanning
+        if: always()
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: ${{ steps.vulnreach.outputs.sarif-file }}
+          category: vulnreach

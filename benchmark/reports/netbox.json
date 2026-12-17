@@ -1,0 +1,5491 @@
+{
+  "tool": {
+    "name": "vulnreach",
+    "version": "0.1.0"
+  },
+  "generated_at": "2026-12-17T19:22:02+00:00",
+  "root": "netbox",
+  "summary": {
+    "total_alerts": 1,
+    "reachable": 1,
+    "uncertain": 0,
+    "unreachable": 0,
+    "noise_reduction_pct": 0.0,
+    "vulnerable_packages": 1,
+    "packages_by_status": {
+      "reachable": 1,
+      "uncertain": 0,
+      "unreachable": 0
+    },
+    "new_in_pr": 0,
+    "entry_points": 591,
+    "mode": "app"
+  },
+  "findings": [
+    {
+      "id": "GHSA-h2r5-x5m7-3935",
+      "display_id": "GHSA-h2r5-x5m7-3935",
+      "aliases": [
+        "CVE-2026-115910"
+      ],
+      "package": "social-auth-core",
+      "package_display": "social-auth-core",
+      "version": "5.2.0",
+      "direct": true,
+      "dev": false,
+      "severity": "UNKNOWN",
+      "cvss_score": null,
+      "cvss_vector": null,
+      "summary": "The generic OpenID Connect backend (`OpenIdConnectAuth` and every backend built on it) stores the `nonce` in the shared Association table, not in the user's session. When the ID token comes back, `validate_claims` only checks that the nonce\u2026",
+      "fixed_versions": [
+        "6.2.0"
+      ],
+      "url": "https://osv.dev/vulnerability/GHSA-h2r5-x5m7-3935",
+      "symbols": [],
+      "symbols_source": null,
+      "status": "reachable",
+      "reason": "call_path",
+      "confidence": "medium",
+      "explanation": "Reachable from django `netbox/netbox/settings.py (loaded by Django)`: 2 hop(s) to `social_core.storage.NO_ASCII_REGEX.sub`.",
+      "entry_point": "netbox/netbox/settings.py (loaded by Django)",
+      "path": [
+        {
+          "node": "netbox.settings:<module>",
+          "display": "netbox/netbox/settings.py (module)",
+          "file": "netbox/netbox/settings.py",
+          "line": 776,
+          "def_line": 1,
+          "edge": "string"
+        },
+        {
+          "node": "users.utils:clean_username",
+          "display": "netbox/users/utils.py:clean_username()",
+          "file": "netbox/users/utils.py",
+          "line": 73,
+          "def_line": 71,
+          "edge": "call"
+        },
+        {
+          "node": "ext:social_core.storage.NO_ASCII_REGEX.sub",
+          "display": "social_core.storage.NO_ASCII_REGEX.sub()",
+          "file": null,
+          "line": null,
+          "def_line": null,
+          "edge": null
+        }
+      ],
+      "via": [],
+      "dynamic_sites": [],
+      "usage_sites": [
+        {
+          "file": "netbox/account/views.py",
+          "line": 19,
+          "kind": "import",
+          "symbol": "social_core.backends.utils",
+          "scope": "netbox/account/views.py (module)",
+          "test": false
+        },
+        {
+          "file": "netbox/account/views.py",
+          "line": 81,
+          "kind": "call",
+          "symbol": "social_core.backends.utils.load_backends",
+          "scope": "netbox/account/views.py:LoginView.get_auth_backends()",
+          "test": false
+        },
+        {
+          "file": "netbox/account/views.py",
+          "line": 81,
+          "kind": "call",
+          "symbol": "social_core.backends.utils.load_backends.keys",
+          "scope": "netbox/account/views.py:LoginView.get_auth_backends()",
+          "test": false
+        },
+        {
+          "file": "netbox/netbox/settings.py",
+          "line": 743,
+          "kind": "string",
+          "symbol": "social_core.pipeline.social_auth.social_details",
+          "scope": "netbox/netbox/settings.py (module)",
+          "test": false
+        },
+        {
+          "file": "netbox/netbox/settings.py",
+          "line": 744,
+          "kind": "string",
+          "symbol": "social_core.pipeline.social_auth.social_uid",
+          "scope": "netbox/netbox/settings.py (module)",
+          "test": false
+        },
+        {
+          "file": "netbox/netbox/settings.py",
+          "line": 745,
+          "kind": "string",
+          "symbol": "social_core.pipeline.social_auth.auth_allowed",
+          "scope": "netbox/netbox/settings.py (module)",
+          "test": false
+        },
+        {
+          "file": "netbox/netbox/settings.py",
+          "line": 746,
+          "kind": "string",
+          "symbol": "social_core.pipeline.social_auth.social_user",
+          "scope": "netbox/netbox/settings.py (module)",
+          "test": false
+        },
+        {
+          "file": "netbox/netbox/settings.py",
+          "line": 747,
+          "kind": "string",
+          "symbol": "social_core.pipeline.user.get_username",
+          "scope": "netbox/netbox/settings.py (module)",
+          "test": false
+        }
+      ],
+      "baseline": null
+    }
+  ],
+  "entry_points": [
+    {
+      "node": "account.migrations:<module>",
+      "kind": "django",
+      "label": "netbox/account/migrations/__init__.py (loaded by Django)",
+      "file": "netbox/account/migrations/__init__.py",
+      "line": 1
+    },
+    {
+      "node": "account.migrations.0001_initial:<module>",
+      "kind": "django",
+      "label": "netbox/account/migrations/0001_initial.py (loaded by Django)",
+      "file": "netbox/account/migrations/0001_initial.py",
+      "line": 1
+    },
+    {
+      "node": "account.models:<module>",
+      "kind": "django",
+      "label": "netbox/account/models.py (loaded by Django)",
+      "file": "netbox/account/models.py",
+      "line": 1
+    },
+    {
+      "node": "account.urls:<module>",
+      "kind": "django",
+      "label": "netbox/account/urls.py (loaded by Django)",
+      "file": "netbox/account/urls.py",
+      "line": 1
+    },
+    {
+      "node": "audit_milestone:<module>",
+      "kind": "script",
+      "label": ".claude/skills/draft-release-notes/audit_milestone.py (run as script)",
+      "file": ".claude/skills/draft-release-notes/audit_milestone.py",
+      "line": 1
+    },
+    {
+      "node": "audit_milestone:<main>",
+      "kind": "main",
+      "label": ".claude/skills/draft-release-notes/audit_milestone.py: if __name__ == '__main__'",
+      "file": ".claude/skills/draft-release-notes/audit_milestone.py",
+      "line": 167
+    },
+    {
+      "node": "circuits.api.urls:<module>",
+      "kind": "django",
+      "label": "netbox/circuits/api/urls.py (loaded by Django)",
+      "file": "netbox/circuits/api/urls.py",
+      "line": 1
+    },
+    {
+      "node": "circuits.apps:<module>",
+      "kind": "django",
+      "label": "netbox/circuits/apps.py (loaded by Django)",
+      "file": "netbox/circuits/apps.py",
+      "line": 1
+    },
+    {
+      "node": "circuits.migrations:<module>",
+      "kind": "django",
+      "label": "netbox/circuits/migrations/__init__.py (loaded by Django)",
+      "file": "netbox/circuits/migrations/__init__.py",
+      "line": 1
+    },
+    {
+      "node": "circuits.migrations.0001_squashed:<module>",
+      "kind": "django",
+      "label": "netbox/circuits/migrations/0001_squashed.py (loaded by Django)",
+      "file": "netbox/circuits/migrations/0001_squashed.py",
+      "line": 1
+    },
+    {
+      "node": "circuits.migrations.0002_squashed_0029:<module>",
+      "kind": "django",
+      "label": "netbox/circuits/migrations/0002_squashed_0029.py (loaded by Django)",
+      "file": "netbox/circuits/migrations/0002_squashed_0029.py",
+      "line": 1
+    },
+    {
+      "node": "circuits.migrations.0003_squashed_0037:<module>",
+      "kind": "django",
+      "label": "netbox/circuits/migrations/0003_squashed_0037.py (loaded by Django)",
+      "file": "netbox/circuits/migrations/0003_squashed_0037.py",
+      "line": 1
+    },
+    {
+      "node": "circuits.migrations.0038_squashed_0042:<module>",
+      "kind": "django",
+      "label": "netbox/circuits/migrations/0038_squashed_0042.py (loaded by Django)",
+      "file": "netbox/circuits/migrations/0038_squashed_0042.py",
+      "line": 1
+    },
+    {
+      "node": "circuits.migrations.0043_circuittype_color:<module>",
+      "kind": "django",
+      "label": "netbox/circuits/migrations/0043_circuittype_color.py (loaded by Django)",
+      "file": "netbox/circuits/migrations/0043_circuittype_color.py",
+      "line": 1
+    },
+    {
+      "node": "circuits.migrations.0044_circuit_groups:<module>",
+      "kind": "django",
+      "label": "netbox/circuits/migrations/0044_circuit_groups.py (loaded by Django)",
+      "file": "netbox/circuits/migrations/0044_circuit_groups.py",
+      "line": 1
+    },
+    {
+      "node": "circuits.migrations.0045_circuit_distance:<module>",
+      "kind": "django",
+      "label": "netbox/circuits/migrations/0045_circuit_distance.py (loaded by Django)",
+      "file": "netbox/circuits/migrations/0045_circuit_distance.py",
+      "line": 1
+    },
+    {
+      "node": "circuits.migrations.0046_charfield_null_choices:<module>",
+      "kind": "django",
+      "label": "netbox/circuits/migrations/0046_charfield_null_choices.py (loaded by Django)",
+      "file": "netbox/circuits/migrations/0046_charfield_null_choices.py",
+      "line": 1
+    },
+    {
+      "node": "circuits.migrations.0047_circuittermination__termination:<module>",
+      "kind": "django",
+      "label": "netbox/circuits/migrations/0047_circuittermination__termination.py (loaded by Django)",
+      "file": "netbox/circuits/migrations/0047_circuittermination__termination.py",
+      "line": 1
+    },
+    {
+      "node": "circuits.migrations.0048_circuitterminations_cached_relations:<module>",
+      "kind": "django",
+      "label": "netbox/circuits/migrations/0048_circuitterminations_cached_relations.py (loaded by Django)",
+      "file": "netbox/circuits/migrations/0048_circuitterminations_cached_relations.py",
+      "line": 1
+    },
+    {
+      "node": "circuits.migrations.0049_natural_ordering:<module>",
+      "kind": "django",
+      "label": "netbox/circuits/migrations/0049_natural_ordering.py (loaded by Django)",
+      "file": "netbox/circuits/migrations/0049_natural_ordering.py",
+      "line": 1
+    },
+    {
+      "node": "circuits.migrations.0050_virtual_circuits:<module>",
+      "kind": "django",
+      "label": "netbox/circuits/migrations/0050_virtual_circuits.py (loaded by Django)",
+      "file": "netbox/circuits/migrations/0050_virtual_circuits.py",
+      "line": 1
+    },
+    {
+      "node": "circuits.migrations.0051_virtualcircuit_group_assignment:<module>",
+      "kind": "django",
+      "label": "netbox/circuits/migrations/0051_virtualcircuit_group_assignment.py (loaded by Django)",
+      "file": "netbox/circuits/migrations/0051_virtualcircuit_group_assignment.py",
+      "line": 1
+    },
+    {
+      "node": "circuits.migrations.0052_extend_circuit_abs_distance_upper_limit:<module>",
+      "kind": "django",
+      "label": "netbox/circuits/migrations/0052_extend_circuit_abs_distance_upper_limit.py (loaded by Django)",
+      "file": "netbox/circuits/migrations/0052_extend_circuit_abs_distance_upper_limit.py",
+      "line": 1
+    },
+    {
+      "node": "circuits.migrations.0053_owner:<module>",
+      "kind": "django",
+      "label": "netbox/circuits/migrations/0053_owner.py (loaded by Django)",
+      "file": "netbox/circuits/migrations/0053_owner.py",
+      "line": 1
+    },
+    {
+      "node": "circuits.migrations.0054_cable_connector_positions:<module>",
+      "kind": "django",
+      "label": "netbox/circuits/migrations/0054_cable_connector_positions.py (loaded by Django)",
+      "file": "netbox/circuits/migrations/0054_cable_connector_positions.py",
+      "line": 1
+    },
+    {
+      "node": "circuits.migrations.0055_add_comments_to_organizationalmodel:<module>",
+      "kind": "django",
+      "label": "netbox/circuits/migrations/0055_add_comments_to_organizationalmodel.py (loaded by Django)",
+      "file": "netbox/circuits/migrations/0055_add_comments_to_organizationalmodel.py",
+      "line": 1
+    },
+    {
+      "node": "circuits.migrations.0056_gfk_indexes:<module>",
+      "kind": "django",
+      "label": "netbox/circuits/migrations/0056_gfk_indexes.py (loaded by Django)",
+      "file": "netbox/circuits/migrations/0056_gfk_indexes.py",
+      "line": 1
+    },
+    {
+      "node": "circuits.migrations.0057_default_ordering_indexes:<module>",
+      "kind": "django",
+      "label": "netbox/circuits/migrations/0057_default_ordering_indexes.py (loaded by Django)",
+      "file": "netbox/circuits/migrations/0057_default_ordering_indexes.py",
+      "line": 1
+    },
+    {
+      "node": "circuits.migrations.0058_clear_stale_cable_profile_data:<module>",
+      "kind": "django",
+      "label": "netbox/circuits/migrations/0058_clear_stale_cable_profile_data.py (loaded by Django)",
+      "file": "netbox/circuits/migrations/0058_clear_stale_cable_profile_data.py",
+      "line": 1
+    },
+    {
+      "node": "circuits.migrations.0059_nullify_empty_cable_end:<module>",
+      "kind": "django",
+      "label": "netbox/circuits/migrations/0059_nullify_empty_cable_end.py (loaded by Django)",
+      "file": "netbox/circuits/migrations/0059_nullify_empty_cable_end.py",
+      "line": 1
+    },
+    {
+      "node": "circuits.migrations.0060_denormalization_triggers:<module>",
+      "kind": "django",
+      "label": "netbox/circuits/migrations/0060_denormalization_triggers.py (loaded by Django)",
+      "file": "netbox/circuits/migrations/0060_denormalization_triggers.py",
+      "line": 1
+    },
+    {
+      "node": "circuits.migrations.0061_circuitterminations_cached_ancestors_on_delete:<module>",
+      "kind": "django",
+      "label": "netbox/circuits/migrations/0061_circuitterminations_cached_ancestors_on_delete.py (loaded by Django)",
+      "file": "netbox/circuits/migrations/0061_circuitterminations_cached_ancestors_on_delete.py",
+      "line": 1
+    },
+    {
+      "node": "circuits.models:<module>",
+      "kind": "django",
+      "label": "netbox/circuits/models/__init__.py (loaded by Django)",
+      "file": "netbox/circuits/models/__init__.py",
+      "line": 1
+    },
+    {
+      "node": "circuits.signals:<module>",
+      "kind": "app",
+      "label": "netbox/circuits/signals.py (registers hooks)",
+      "file": "netbox/circuits/signals.py",
+      "line": 1
+    },
+    {
+      "node": "circuits.signals:rebuild_cablepaths",
+      "kind": "hook",
+      "label": "@receiver",
+      "file": "netbox/circuits/signals.py",
+      "line": 10
+    },
+    {
+      "node": "circuits.urls:<module>",
+      "kind": "django",
+      "label": "netbox/circuits/urls.py (loaded by Django)",
+      "file": "netbox/circuits/urls.py",
+      "line": 1
+    },
+    {
+      "node": "core.api.serializers_.tasks:<module>",
+      "kind": "django",
+      "label": "netbox/core/api/serializers_/tasks.py (loaded by Django)",
+      "file": "netbox/core/api/serializers_/tasks.py",
+      "line": 1
+    },
+    {
+      "node": "core.api.urls:<module>",
+      "kind": "django",
+      "label": "netbox/core/api/urls.py (loaded by Django)",
+      "file": "netbox/core/api/urls.py",
+      "line": 1
+    },
+    {
+      "node": "core.api.views:<module>",
+      "kind": "app",
+      "label": "netbox/core/api/views.py (registers http routes)",
+      "file": "netbox/core/api/views.py",
+      "line": 1
+    },
+    {
+      "node": "core.api.views:DataSourceViewSet.sync",
+      "kind": "http_route",
+      "label": "@action",
+      "file": "netbox/core/api/views.py",
+      "line": 50
+    },
+    {
+      "node": "core.api.views:BackgroundTaskViewSet.delete",
+      "kind": "http_route",
+      "label": "@action",
+      "file": "netbox/core/api/views.py",
+      "line": 264
+    },
+    {
+      "node": "core.api.views:BackgroundTaskViewSet.requeue",
+      "kind": "http_route",
+      "label": "@action",
+      "file": "netbox/core/api/views.py",
+      "line": 273
+    },
+    {
+      "node": "core.api.views:BackgroundTaskViewSet.enqueue",
+      "kind": "http_route",
+      "label": "@action",
+      "file": "netbox/core/api/views.py",
+      "line": 282
+    },
+    {
+      "node": "core.api.views:BackgroundTaskViewSet.stop",
+      "kind": "http_route",
+      "label": "@action",
+      "file": "netbox/core/api/views.py",
+      "line": 291
+    },
+    {
+      "node": "core.apps:<module>",
+      "kind": "django",
+      "label": "netbox/core/apps.py (loaded by Django)",
+      "file": "netbox/core/apps.py",
+      "line": 1
+    },
+    {
+      "node": "core.checks:<module>",
+      "kind": "app",
+      "label": "netbox/core/checks.py (registers hooks)",
+      "file": "netbox/core/checks.py",
+      "line": 1
+    },
+    {
+      "node": "core.checks:check_duplicate_indexes",
+      "kind": "hook",
+      "label": "@register",
+      "file": "netbox/core/checks.py",
+      "line": 26
+    },
+    {
+      "node": "core.checks:check_postgresql_version",
+      "kind": "hook",
+      "label": "@register",
+      "file": "netbox/core/checks.py",
+      "line": 60
+    },
+    {
+      "node": "core.checks:check_redis_version",
+      "kind": "hook",
+      "label": "@register",
+      "file": "netbox/core/checks.py",
+      "line": 139
+    },
+    {
+      "node": "core.management.commands:<module>",
+      "kind": "django",
+      "label": "netbox/core/management/commands/__init__.py (loaded by Django)",
+      "file": "netbox/core/management/commands/__init__.py",
+      "line": 1
+    },
+    {
+      "node": "core.management.commands.makemessages:<module>",
+      "kind": "django",
+      "label": "netbox/core/management/commands/makemessages.py (loaded by Django)",
+      "file": "netbox/core/management/commands/makemessages.py",
+      "line": 1
+    },
+    {
+      "node": "core.management.commands.makemigrations:<module>",
+      "kind": "django",
+      "label": "netbox/core/management/commands/makemigrations.py (loaded by Django)",
+      "file": "netbox/core/management/commands/makemigrations.py",
+      "line": 1
+    },
+    {
+      "node": "core.management.commands.nbshell:<module>",
+      "kind": "django",
+      "label": "netbox/core/management/commands/nbshell.py (loaded by Django)",
+      "file": "netbox/core/management/commands/nbshell.py",
+      "line": 1
+    },
+    {
+      "node": "core.management.commands.rqworker:<module>",
+      "kind": "django",
+      "label": "netbox/core/management/commands/rqworker.py (loaded by Django)",
+      "file": "netbox/core/management/commands/rqworker.py",
+      "line": 1
+    },
+    {
+      "node": "core.management.commands.syncdatasource:<module>",
+      "kind": "django",
+      "label": "netbox/core/management/commands/syncdatasource.py (loaded by Django)",
+      "file": "netbox/core/management/commands/syncdatasource.py",
+      "line": 1
+    },
+    {
+      "node": "core.management.commands.upgrade:<module>",
+      "kind": "django",
+      "label": "netbox/core/management/commands/upgrade.py (loaded by Django)",
+      "file": "netbox/core/management/commands/upgrade.py",
+      "line": 1
+    },
+    {
+      "node": "core.migrations:<module>",
+      "kind": "django",
+      "label": "netbox/core/migrations/__init__.py (loaded by Django)",
+      "file": "netbox/core/migrations/__init__.py",
+      "line": 1
+    },
+    {
+      "node": "core.migrations.0001_squashed_0005:<module>",
+      "kind": "django",
+      "label": "netbox/core/migrations/0001_squashed_0005.py (loaded by Django)",
+      "file": "netbox/core/migrations/0001_squashed_0005.py",
+      "line": 1
+    },
+    {
+      "node": "core.migrations.0006_datasource_type_remove_choices:<module>",
+      "kind": "django",
+      "label": "netbox/core/migrations/0006_datasource_type_remove_choices.py (loaded by Django)",
+      "file": "netbox/core/migrations/0006_datasource_type_remove_choices.py",
+      "line": 1
+    },
+    {
+      "node": "core.migrations.0007_job_add_error_field:<module>",
+      "kind": "django",
+      "label": "netbox/core/migrations/0007_job_add_error_field.py (loaded by Django)",
+      "file": "netbox/core/migrations/0007_job_add_error_field.py",
+      "line": 1
+    },
+    {
+      "node": "core.migrations.0008_contenttype_proxy:<module>",
+      "kind": "django",
+      "label": "netbox/core/migrations/0008_contenttype_proxy.py (loaded by Django)",
+      "file": "netbox/core/migrations/0008_contenttype_proxy.py",
+      "line": 1
+    },
+    {
+      "node": "core.migrations.0009_configrevision:<module>",
+      "kind": "django",
+      "label": "netbox/core/migrations/0009_configrevision.py (loaded by Django)",
+      "file": "netbox/core/migrations/0009_configrevision.py",
+      "line": 1
+    },
+    {
+      "node": "core.migrations.0010_gfk_indexes:<module>",
+      "kind": "django",
+      "label": "netbox/core/migrations/0010_gfk_indexes.py (loaded by Django)",
+      "file": "netbox/core/migrations/0010_gfk_indexes.py",
+      "line": 1
+    },
+    {
+      "node": "core.migrations.0011_move_objectchange:<module>",
+      "kind": "django",
+      "label": "netbox/core/migrations/0011_move_objectchange.py (loaded by Django)",
+      "file": "netbox/core/migrations/0011_move_objectchange.py",
+      "line": 1
+    },
+    {
+      "node": "core.migrations.0012_job_object_type_optional:<module>",
+      "kind": "django",
+      "label": "netbox/core/migrations/0012_job_object_type_optional.py (loaded by Django)",
+      "file": "netbox/core/migrations/0012_job_object_type_optional.py",
+      "line": 1
+    },
+    {
+      "node": "core.migrations.0013_job_data_encoder:<module>",
+      "kind": "django",
+      "label": "netbox/core/migrations/0013_job_data_encoder.py (loaded by Django)",
+      "file": "netbox/core/migrations/0013_job_data_encoder.py",
+      "line": 1
+    },
+    {
+      "node": "core.migrations.0014_datasource_sync_interval:<module>",
+      "kind": "django",
+      "label": "netbox/core/migrations/0014_datasource_sync_interval.py (loaded by Django)",
+      "file": "netbox/core/migrations/0014_datasource_sync_interval.py",
+      "line": 1
+    },
+    {
+      "node": "core.migrations.0015_remove_redundant_indexes:<module>",
+      "kind": "django",
+      "label": "netbox/core/migrations/0015_remove_redundant_indexes.py (loaded by Django)",
+      "file": "netbox/core/migrations/0015_remove_redundant_indexes.py",
+      "line": 1
+    },
+    {
+      "node": "core.migrations.0016_job_log_entries:<module>",
+      "kind": "django",
+      "label": "netbox/core/migrations/0016_job_log_entries.py (loaded by Django)",
+      "file": "netbox/core/migrations/0016_job_log_entries.py",
+      "line": 1
+    },
+    {
+      "node": "core.migrations.0017_objectchange_message:<module>",
+      "kind": "django",
+      "label": "netbox/core/migrations/0017_objectchange_message.py (loaded by Django)",
+      "file": "netbox/core/migrations/0017_objectchange_message.py",
+      "line": 1
+    },
+    {
+      "node": "core.migrations.0018_concrete_objecttype:<module>",
+      "kind": "django",
+      "label": "netbox/core/migrations/0018_concrete_objecttype.py (loaded by Django)",
+      "file": "netbox/core/migrations/0018_concrete_objecttype.py",
+      "line": 1
+    },
+    {
+      "node": "core.migrations.0019_configrevision_active:<module>",
+      "kind": "django",
+      "label": "netbox/core/migrations/0019_configrevision_active.py (loaded by Django)",
+      "file": "netbox/core/migrations/0019_configrevision_active.py",
+      "line": 1
+    },
+    {
+      "node": "core.migrations.0020_owner:<module>",
+      "kind": "django",
+      "label": "netbox/core/migrations/0020_owner.py (loaded by Django)",
+      "file": "netbox/core/migrations/0020_owner.py",
+      "line": 1
+    },
+    {
+      "node": "core.migrations.0021_job_queue_name:<module>",
+      "kind": "django",
+      "label": "netbox/core/migrations/0021_job_queue_name.py (loaded by Django)",
+      "file": "netbox/core/migrations/0021_job_queue_name.py",
+      "line": 1
+    },
+    {
+      "node": "core.migrations.0022_default_ordering_indexes:<module>",
+      "kind": "django",
+      "label": "netbox/core/migrations/0022_default_ordering_indexes.py (loaded by Django)",
+      "file": "netbox/core/migrations/0022_default_ordering_indexes.py",
+      "line": 1
+    },
+    {
+      "node": "core.migrations.0023_datasource_sync_permission:<module>",
+      "kind": "django",
+      "label": "netbox/core/migrations/0023_datasource_sync_permission.py (loaded by Django)",
+      "file": "netbox/core/migrations/0023_datasource_sync_permission.py",
+      "line": 1
+    },
+    {
+      "node": "core.migrations.0024_job_notifications:<module>",
+      "kind": "django",
+      "label": "netbox/core/migrations/0024_job_notifications.py (loaded by Django)",
+      "file": "netbox/core/migrations/0024_job_notifications.py",
+      "line": 1
+    },
+    {
+      "node": "core.migrations.0025_add_job_execution_time:<module>",
+      "kind": "django",
+      "label": "netbox/core/migrations/0025_add_job_execution_time.py (loaded by Django)",
+      "file": "netbox/core/migrations/0025_add_job_execution_time.py",
+      "line": 1
+    },
+    {
+      "node": "core.migrations.0026_populate_job_execution_time:<module>",
+      "kind": "django",
+      "label": "netbox/core/migrations/0026_populate_job_execution_time.py (loaded by Django)",
+      "file": "netbox/core/migrations/0026_populate_job_execution_time.py",
+      "line": 1
+    },
+    {
+      "node": "core.models:<module>",
+      "kind": "django",
+      "label": "netbox/core/models/__init__.py (loaded by Django)",
+      "file": "netbox/core/models/__init__.py",
+      "line": 1
+    },
+    {
+      "node": "core.signals:<module>",
+      "kind": "app",
+      "label": "netbox/core/signals.py (registers hooks)",
+      "file": "netbox/core/signals.py",
+      "line": 1
+    },
+    {
+      "node": "core.signals:update_object_types",
+      "kind": "hook",
+      "label": "@receiver",
+      "file": "netbox/core/signals.py",
+      "line": 59
+    },
+    {
+      "node": "core.signals:snapshot_unsnapshotted_object",
+      "kind": "hook",
+      "label": "@receiver",
+      "file": "netbox/core/signals.py",
+      "line": 94
+    },
+    {
+      "node": "core.signals:handle_changed_object",
+      "kind": "hook",
+      "label": "@receiver",
+      "file": "netbox/core/signals.py",
+      "line": 107
+    },
+    {
+      "node": "core.signals:handle_deleted_object",
+      "kind": "hook",
+      "label": "@receiver",
+      "file": "netbox/core/signals.py",
+      "line": 191
+    },
+    {
+      "node": "core.signals:clear_signal_history",
+      "kind": "hook",
+      "label": "@receiver",
+      "file": "netbox/core/signals.py",
+      "line": 300
+    },
+    {
+      "node": "core.signals:clear_events_queue",
+      "kind": "hook",
+      "label": "@receiver",
+      "file": "netbox/core/signals.py",
+      "line": 308
+    },
+    {
+      "node": "core.signals:enqueue_sync_job",
+      "kind": "hook",
+      "label": "@receiver",
+      "file": "netbox/core/signals.py",
+      "line": 322
+    },
+    {
+      "node": "core.signals:auto_sync",
+      "kind": "hook",
+      "label": "@receiver",
+      "file": "netbox/core/signals.py",
+      "line": 345
+    },
+    {
+      "node": "core.signals:update_config",
+      "kind": "hook",
+      "label": "@receiver",
+      "file": "netbox/core/signals.py",
+      "line": 404
+    },
+    {
+      "node": "core.tables.tasks:<module>",
+      "kind": "django",
+      "label": "netbox/core/tables/tasks.py (loaded by Django)",
+      "file": "netbox/core/tables/tasks.py",
+      "line": 1
+    },
+    {
+      "node": "core.urls:<module>",
+      "kind": "django",
+      "label": "netbox/core/urls.py (loaded by Django)",
+      "file": "netbox/core/urls.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.api.urls:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/api/urls.py (loaded by Django)",
+      "file": "netbox/dcim/api/urls.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.api.views:<module>",
+      "kind": "app",
+      "label": "netbox/dcim/api/views.py (registers http routes)",
+      "file": "netbox/dcim/api/views.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.api.views:PathEndpointMixin.trace",
+      "kind": "http_route",
+      "label": "@action",
+      "file": "netbox/dcim/api/views.py",
+      "line": 67
+    },
+    {
+      "node": "dcim.api.views:PassThroughPortMixin.paths",
+      "kind": "http_route",
+      "label": "@action",
+      "file": "netbox/dcim/api/views.py",
+      "line": 109
+    },
+    {
+      "node": "dcim.api.views:RackViewSet.elevation",
+      "kind": "http_route",
+      "label": "@action",
+      "file": "netbox/dcim/api/views.py",
+      "line": 231
+    },
+    {
+      "node": "dcim.apps:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/apps.py (loaded by Django)",
+      "file": "netbox/dcim/apps.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.management.commands:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/management/commands/__init__.py (loaded by Django)",
+      "file": "netbox/dcim/management/commands/__init__.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.management.commands.buildschema:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/management/commands/buildschema.py (loaded by Django)",
+      "file": "netbox/dcim/management/commands/buildschema.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.management.commands.trace_paths:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/management/commands/trace_paths.py (loaded by Django)",
+      "file": "netbox/dcim/management/commands/trace_paths.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/__init__.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/__init__.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0001_squashed:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0001_squashed.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0001_squashed.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0002_squashed:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0002_squashed.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0002_squashed.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0003_squashed_0130:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0003_squashed_0130.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0003_squashed_0130.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0131_squashed_0159:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0131_squashed_0159.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0131_squashed_0159.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0160_squashed_0166:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0160_squashed_0166.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0160_squashed_0166.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0167_squashed_0182:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0167_squashed_0182.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0167_squashed_0182.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0183_devicetype_exclude_from_utilization:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0183_devicetype_exclude_from_utilization.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0183_devicetype_exclude_from_utilization.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0184_protect_child_interfaces:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0184_protect_child_interfaces.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0184_protect_child_interfaces.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0185_gfk_indexes:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0185_gfk_indexes.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0185_gfk_indexes.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0186_location_facility:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0186_location_facility.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0186_location_facility.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0187_alter_device_vc_position:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0187_alter_device_vc_position.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0187_alter_device_vc_position.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0188_racktype:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0188_racktype.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0188_racktype.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0189_moduletype_rack_airflow:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0189_moduletype_rack_airflow.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0189_moduletype_rack_airflow.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0190_nested_modules:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0190_nested_modules.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0190_nested_modules.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0191_module_bay_rebuild:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0191_module_bay_rebuild.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0191_module_bay_rebuild.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0192_inventoryitem_status:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0192_inventoryitem_status.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0192_inventoryitem_status.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0193_poweroutlet_color:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0193_poweroutlet_color.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0193_poweroutlet_color.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0194_charfield_null_choices:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0194_charfield_null_choices.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0194_charfield_null_choices.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0195_interface_vlan_translation_policy:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0195_interface_vlan_translation_policy.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0195_interface_vlan_translation_policy.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0196_qinq_svlan:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0196_qinq_svlan.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0196_qinq_svlan.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0197_natural_sort_collation:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0197_natural_sort_collation.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0197_natural_sort_collation.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0198_natural_ordering:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0198_natural_ordering.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0198_natural_ordering.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0199_macaddress:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0199_macaddress.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0199_macaddress.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0200_populate_mac_addresses:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0200_populate_mac_addresses.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0200_populate_mac_addresses.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0201_add_power_outlet_status:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0201_add_power_outlet_status.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0201_add_power_outlet_status.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0202_location_comments_region_comments_sitegroup_comments:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0202_location_comments_region_comments_sitegroup_comments.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0202_location_comments_region_comments_sitegroup_comments.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0203_add_rack_outer_height:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0203_add_rack_outer_height.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0203_add_rack_outer_height.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0203_device_role_nested:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0203_device_role_nested.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0203_device_role_nested.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0204_device_role_rebuild:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0204_device_role_rebuild.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0204_device_role_rebuild.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0205_moduletypeprofile:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0205_moduletypeprofile.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0205_moduletypeprofile.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0206_load_module_type_profiles:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0206_load_module_type_profiles.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0206_load_module_type_profiles.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0207_remove_redundant_indexes:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0207_remove_redundant_indexes.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0207_remove_redundant_indexes.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0208_devicerole_uniqueness:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0208_devicerole_uniqueness.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0208_devicerole_uniqueness.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0209_device_component_denorm_site_location:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0209_device_component_denorm_site_location.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0209_device_component_denorm_site_location.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0210_macaddress_ordering:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0210_macaddress_ordering.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0210_macaddress_ordering.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0211_platform_manufacturer_uniqueness:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0211_platform_manufacturer_uniqueness.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0211_platform_manufacturer_uniqueness.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0212_interface_tx_power_negative:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0212_interface_tx_power_negative.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0212_interface_tx_power_negative.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0213_platform_parent:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0213_platform_parent.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0213_platform_parent.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0214_platform_rebuild:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0214_platform_rebuild.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0214_platform_rebuild.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0215_rackreservation_status:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0215_rackreservation_status.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0215_rackreservation_status.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0216_latitude_longitude_validators:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0216_latitude_longitude_validators.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0216_latitude_longitude_validators.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0217_poweroutlettemplate_color:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0217_poweroutlettemplate_color.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0217_poweroutlettemplate_color.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0218_owner:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0218_owner.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0218_owner.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0219_devicetype_device_count:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0219_devicetype_device_count.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0219_devicetype_device_count.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0220_cable_profile:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0220_cable_profile.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0220_cable_profile.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0221_cable_connector_positions:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0221_cable_connector_positions.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0221_cable_connector_positions.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0222_port_mappings:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0222_port_mappings.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0222_port_mappings.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0223_frontport_positions:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0223_frontport_positions.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0223_frontport_positions.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0224_add_comments_to_organizationalmodel:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0224_add_comments_to_organizationalmodel.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0224_add_comments_to_organizationalmodel.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0225_gfk_indexes:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0225_gfk_indexes.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0225_gfk_indexes.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0226_add_mptt_tree_indexes:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0226_add_mptt_tree_indexes.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0226_add_mptt_tree_indexes.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0226_modulebay_rebuild_tree:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0226_modulebay_rebuild_tree.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0226_modulebay_rebuild_tree.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0227_alter_interface_speed_bigint:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0227_alter_interface_speed_bigint.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0227_alter_interface_speed_bigint.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0228_rack_group:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0228_rack_group.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0228_rack_group.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0229_cable_bundle:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0229_cable_bundle.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0229_cable_bundle.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0230_devicebay_modulebay_enabled:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0230_devicebay_modulebay_enabled.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0230_devicebay_modulebay_enabled.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0231_interface_rf_channel_frequency_precision:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0231_interface_rf_channel_frequency_precision.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0231_interface_rf_channel_frequency_precision.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0232_default_ordering_indexes:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0232_default_ordering_indexes.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0232_default_ordering_indexes.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0233_device_render_config_permission:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0233_device_render_config_permission.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0233_device_render_config_permission.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0234_cablepath_nodes_index:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0234_cablepath_nodes_index.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0234_cablepath_nodes_index.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0235_cabletermination_circuit_site_cache:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0235_cabletermination_circuit_site_cache.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0235_cabletermination_circuit_site_cache.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0236_moduletype_component_counts:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0236_moduletype_component_counts.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0236_moduletype_component_counts.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0237_module_remove_local_context_data:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0237_module_remove_local_context_data.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0237_module_remove_local_context_data.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0238_alter_cable__abs_length:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0238_alter_cable__abs_length.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0238_alter_cable__abs_length.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0239_add_portmapping_objectchange:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0239_add_portmapping_objectchange.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0239_add_portmapping_objectchange.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0240_clear_stale_cable_profile_data:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0240_clear_stale_cable_profile_data.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0240_clear_stale_cable_profile_data.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0241_nullify_empty_cable_end:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0241_nullify_empty_cable_end.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0241_nullify_empty_cable_end.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0242_ltree_paths:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0242_ltree_paths.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0242_ltree_paths.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0243_denormalization_triggers:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0243_denormalization_triggers.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0243_denormalization_triggers.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0244_device__config_context_data:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0244_device__config_context_data.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0244_device__config_context_data.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0245_consolidate_unique_constraints:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0245_consolidate_unique_constraints.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0245_consolidate_unique_constraints.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0246_add_devicetype_end_of_life:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0246_add_devicetype_end_of_life.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0246_add_devicetype_end_of_life.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0247_modulebaytype:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0247_modulebaytype.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0247_modulebaytype.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0248_interfacetemplate_channels:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0248_interfacetemplate_channels.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0248_interfacetemplate_channels.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0249_interface_channels:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0249_interface_channels.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0249_interface_channels.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0250_cooling_infrastructure:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0250_cooling_infrastructure.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0250_cooling_infrastructure.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0251_fix_ltree_cascade_triggers:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0251_fix_ltree_cascade_triggers.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0251_fix_ltree_cascade_triggers.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.migrations.0252_default_ordering_tiebreakers:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/migrations/0252_default_ordering_tiebreakers.py (loaded by Django)",
+      "file": "netbox/dcim/migrations/0252_default_ordering_tiebreakers.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.models:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/models/__init__.py (loaded by Django)",
+      "file": "netbox/dcim/models/__init__.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.signals:<module>",
+      "kind": "app",
+      "label": "netbox/dcim/signals.py (registers hooks)",
+      "file": "netbox/dcim/signals.py",
+      "line": 1
+    },
+    {
+      "node": "dcim.signals:handle_location_site_change",
+      "kind": "hook",
+      "label": "@receiver",
+      "file": "netbox/dcim/signals.py",
+      "line": 158
+    },
+    {
+      "node": "dcim.signals:handle_rack_site_change",
+      "kind": "hook",
+      "label": "@receiver",
+      "file": "netbox/dcim/signals.py",
+      "line": 200
+    },
+    {
+      "node": "dcim.signals:update_virtualchassis_member_search_cache",
+      "kind": "hook",
+      "label": "@receiver",
+      "file": "netbox/dcim/signals.py",
+      "line": 234
+    },
+    {
+      "node": "dcim.signals:update_connected_endpoints",
+      "kind": "hook",
+      "label": "@receiver",
+      "file": "netbox/dcim/signals.py",
+      "line": 256
+    },
+    {
+      "node": "dcim.signals:retrace_cable_paths",
+      "kind": "hook",
+      "label": "@receiver",
+      "file": "netbox/dcim/signals.py",
+      "line": 293
+    },
+    {
+      "node": "dcim.signals:update_passthrough_port_paths",
+      "kind": "hook",
+      "label": "@receiver",
+      "file": "netbox/dcim/signals.py",
+      "line": 302
+    },
+    {
+      "node": "dcim.signals:record_cable_disconnect",
+      "kind": "hook",
+      "label": "@receiver",
+      "file": "netbox/dcim/signals.py",
+      "line": 319
+    },
+    {
+      "node": "dcim.signals:nullify_connected_endpoints",
+      "kind": "hook",
+      "label": "@receiver",
+      "file": "netbox/dcim/signals.py",
+      "line": 357
+    },
+    {
+      "node": "dcim.signals:update_channelized_cable_paths",
+      "kind": "hook",
+      "label": "@receiver",
+      "file": "netbox/dcim/signals.py",
+      "line": 399
+    },
+    {
+      "node": "dcim.signals:cleanup_channel_subinterface_paths",
+      "kind": "hook",
+      "label": "@receiver",
+      "file": "netbox/dcim/signals.py",
+      "line": 476
+    },
+    {
+      "node": "dcim.signals:clear_primary_mac_address",
+      "kind": "hook",
+      "label": "@receiver",
+      "file": "netbox/dcim/signals.py",
+      "line": 493
+    },
+    {
+      "node": "dcim.urls:<module>",
+      "kind": "django",
+      "label": "netbox/dcim/urls.py (loaded by Django)",
+      "file": "netbox/dcim/urls.py",
+      "line": 1
+    },
+    {
+      "node": "extras.api.mixins:<module>",
+      "kind": "app",
+      "label": "netbox/extras/api/mixins.py (registers http routes)",
+      "file": "netbox/extras/api/mixins.py",
+      "line": 1
+    },
+    {
+      "node": "extras.api.mixins:RenderConfigMixin.render_config",
+      "kind": "http_route",
+      "label": "@action",
+      "file": "netbox/extras/api/mixins.py",
+      "line": 116
+    },
+    {
+      "node": "extras.api.urls:<module>",
+      "kind": "django",
+      "label": "netbox/extras/api/urls.py (loaded by Django)",
+      "file": "netbox/extras/api/urls.py",
+      "line": 1
+    },
+    {
+      "node": "extras.api.views:<module>",
+      "kind": "app",
+      "label": "netbox/extras/api/views.py (registers http routes)",
+      "file": "netbox/extras/api/views.py",
+      "line": 1
+    },
+    {
+      "node": "extras.api.views:CustomFieldChoiceSetViewSet.choices",
+      "kind": "http_route",
+      "label": "@action",
+      "file": "netbox/extras/api/views.py",
+      "line": 82
+    },
+    {
+      "node": "extras.api.views:ConfigTemplateViewSet.render",
+      "kind": "http_route",
+      "label": "@action",
+      "file": "netbox/extras/api/views.py",
+      "line": 269
+    },
+    {
+      "node": "extras.apps:<module>",
+      "kind": "django",
+      "label": "netbox/extras/apps.py (loaded by Django)",
+      "file": "netbox/extras/apps.py",
+      "line": 1
+    },
+    {
+      "node": "extras.management.commands:<module>",
+      "kind": "django",
+      "label": "netbox/extras/management/commands/__init__.py (loaded by Django)",
+      "file": "netbox/extras/management/commands/__init__.py",
+      "line": 1
+    },
+    {
+      "node": "extras.management.commands.populate_image_sizes:<module>",
+      "kind": "django",
+      "label": "netbox/extras/management/commands/populate_image_sizes.py (loaded by Django)",
+      "file": "netbox/extras/management/commands/populate_image_sizes.py",
+      "line": 1
+    },
+    {
+      "node": "extras.management.commands.rebuild_config_context_cache:<module>",
+      "kind": "django",
+      "label": "netbox/extras/management/commands/rebuild_config_context_cache.py (loaded by Django)",
+      "file": "netbox/extras/management/commands/rebuild_config_context_cache.py",
+      "line": 1
+    },
+    {
+      "node": "extras.management.commands.reindex:<module>",
+      "kind": "django",
+      "label": "netbox/extras/management/commands/reindex.py (loaded by Django)",
+      "file": "netbox/extras/management/commands/reindex.py",
+      "line": 1
+    },
+    {
+      "node": "extras.management.commands.renaturalize:<module>",
+      "kind": "django",
+      "label": "netbox/extras/management/commands/renaturalize.py (loaded by Django)",
+      "file": "netbox/extras/management/commands/renaturalize.py",
+      "line": 1
+    },
+    {
+      "node": "extras.management.commands.runscript:<module>",
+      "kind": "django",
+      "label": "netbox/extras/management/commands/runscript.py (loaded by Django)",
+      "file": "netbox/extras/management/commands/runscript.py",
+      "line": 1
+    },
+    {
+      "node": "extras.management.commands.webhook_receiver:<module>",
+      "kind": "django",
+      "label": "netbox/extras/management/commands/webhook_receiver.py (loaded by Django)",
+      "file": "netbox/extras/management/commands/webhook_receiver.py",
+      "line": 1
+    },
+    {
+      "node": "extras.migrations:<module>",
+      "kind": "django",
+      "label": "netbox/extras/migrations/__init__.py (loaded by Django)",
+      "file": "netbox/extras/migrations/__init__.py",
+      "line": 1
+    },
+    {
+      "node": "extras.migrations.0001_squashed:<module>",
+      "kind": "django",
+      "label": "netbox/extras/migrations/0001_squashed.py (loaded by Django)",
+      "file": "netbox/extras/migrations/0001_squashed.py",
+      "line": 1
+    },
+    {
+      "node": "extras.migrations.0002_squashed_0059:<module>",
+      "kind": "django",
+      "label": "netbox/extras/migrations/0002_squashed_0059.py (loaded by Django)",
+      "file": "netbox/extras/migrations/0002_squashed_0059.py",
+      "line": 1
+    },
+    {
+      "node": "extras.migrations.0060_squashed_0086:<module>",
+      "kind": "django",
+      "label": "netbox/extras/migrations/0060_squashed_0086.py (loaded by Django)",
+      "file": "netbox/extras/migrations/0060_squashed_0086.py",
+      "line": 1
+    },
+    {
+      "node": "extras.migrations.0087_squashed_0098:<module>",
+      "kind": "django",
+      "label": "netbox/extras/migrations/0087_squashed_0098.py (loaded by Django)",
+      "file": "netbox/extras/migrations/0087_squashed_0098.py",
+      "line": 1
+    },
+    {
+      "node": "extras.migrations.0099_cachedvalue_ordering:<module>",
+      "kind": "django",
+      "label": "netbox/extras/migrations/0099_cachedvalue_ordering.py (loaded by Django)",
+      "file": "netbox/extras/migrations/0099_cachedvalue_ordering.py",
+      "line": 1
+    },
+    {
+      "node": "extras.migrations.0100_customfield_ui_attrs:<module>",
+      "kind": "django",
+      "label": "netbox/extras/migrations/0100_customfield_ui_attrs.py (loaded by Django)",
+      "file": "netbox/extras/migrations/0100_customfield_ui_attrs.py",
+      "line": 1
+    },
+    {
+      "node": "extras.migrations.0101_eventrule:<module>",
+      "kind": "django",
+      "label": "netbox/extras/migrations/0101_eventrule.py (loaded by Django)",
+      "file": "netbox/extras/migrations/0101_eventrule.py",
+      "line": 1
+    },
+    {
+      "node": "extras.migrations.0102_move_configrevision:<module>",
+      "kind": "django",
+      "label": "netbox/extras/migrations/0102_move_configrevision.py (loaded by Django)",
+      "file": "netbox/extras/migrations/0102_move_configrevision.py",
+      "line": 1
+    },
+    {
+      "node": "extras.migrations.0103_gfk_indexes:<module>",
+      "kind": "django",
+      "label": "netbox/extras/migrations/0103_gfk_indexes.py (loaded by Django)",
+      "file": "netbox/extras/migrations/0103_gfk_indexes.py",
+      "line": 1
+    },
+    {
+      "node": "extras.migrations.0104_stagedchange_remove_change_logging:<module>",
+      "kind": "django",
+      "label": "netbox/extras/migrations/0104_stagedchange_remove_change_logging.py (loaded by Django)",
+      "file": "netbox/extras/migrations/0104_stagedchange_remove_change_logging.py",
+      "line": 1
+    },
+    {
+      "node": "extras.migrations.0105_customfield_min_max_values:<module>",
+      "kind": "django",
+      "label": "netbox/extras/migrations/0105_customfield_min_max_values.py (loaded by Django)",
+      "file": "netbox/extras/migrations/0105_customfield_min_max_values.py",
+      "line": 1
+    },
+    {
+      "node": "extras.migrations.0106_bookmark_user_cascade_deletion:<module>",
+      "kind": "django",
+      "label": "netbox/extras/migrations/0106_bookmark_user_cascade_deletion.py (loaded by Django)",
+      "file": "netbox/extras/migrations/0106_bookmark_user_cascade_deletion.py",
+      "line": 1
+    },
+    {
+      "node": "extras.migrations.0107_cachedvalue_extras_cachedvalue_object:<module>",
+      "kind": "django",
+      "label": "netbox/extras/migrations/0107_cachedvalue_extras_cachedvalue_object.py (loaded by Django)",
+      "file": "netbox/extras/migrations/0107_cachedvalue_extras_cachedvalue_object.py",
+      "line": 1
+    },
+    {
+      "node": "extras.migrations.0108_convert_reports_to_scripts:<module>",
+      "kind": "django",
+      "label": "netbox/extras/migrations/0108_convert_reports_to_scripts.py (loaded by Django)",
+      "file": "netbox/extras/migrations/0108_convert_reports_to_scripts.py",
+      "line": 1
+    },
+    {
+      "node": "extras.migrations.0109_script_model:<module>",
+      "kind": "django",
+      "label": "netbox/extras/migrations/0109_script_model.py (loaded by Django)",
+      "file": "netbox/extras/migrations/0109_script_model.py",
+      "line": 1
+    },
+    {
+      "node": "extras.migrations.0110_remove_eventrule_action_parameters:<module>",
+      "kind": "django",
+      "label": "netbox/extras/migrations/0110_remove_eventrule_action_parameters.py (loaded by Django)",
+      "file": "netbox/extras/migrations/0110_remove_eventrule_action_parameters.py",
+      "line": 1
+    },
+    {
+      "node": "extras.migrations.0111_rename_content_types:<module>",
+      "kind": "django",
+      "label": "netbox/extras/migrations/0111_rename_content_types.py (loaded by Django)",
+      "file": "netbox/extras/migrations/0111_rename_content_types.py",
+      "line": 1
+    },
+    {
+      "node": "extras.migrations.0112_tag_update_object_types:<module>",
+      "kind": "django",
+      "label": "netbox/extras/migrations/0112_tag_update_object_types.py (loaded by Django)",
+      "file": "netbox/extras/migrations/0112_tag_update_object_types.py",
+      "line": 1
+    },
+    {
+      "node": "extras.migrations.0113_customfield_rename_object_type:<module>",
+      "kind": "django",
+      "label": "netbox/extras/migrations/0113_customfield_rename_object_type.py (loaded by Django)",
+      "file": "netbox/extras/migrations/0113_customfield_rename_object_type.py",
+      "line": 1
+    },
+    {
+      "node": "extras.migrations.0114_customfield_add_comments:<module>",
+      "kind": "django",
+      "label": "netbox/extras/migrations/0114_customfield_add_comments.py (loaded by Django)",
+      "file": "netbox/extras/migrations/0114_customfield_add_comments.py",
+      "line": 1
+    },
+    {
+      "node": "extras.migrations.0115_convert_dashboard_widgets:<module>",
+      "kind": "django",
+      "label": "netbox/extras/migrations/0115_convert_dashboard_widgets.py (loaded by Django)",
+      "file": "netbox/extras/migrations/0115_convert_dashboard_widgets.py",
+      "line": 1
+    },
+    {
+      "node": "extras.migrations.0116_custom_link_button_color:<module>",
+      "kind": "django",
+      "label": "netbox/extras/migrations/0116_custom_link_button_color.py (loaded by Django)",
+      "file": "netbox/extras/migrations/0116_custom_link_button_color.py",
+      "line": 1
+    },
+    {
+      "node": "extras.migrations.0117_move_objectchange:<module>",
+      "kind": "django",
+      "label": "netbox/extras/migrations/0117_move_objectchange.py (loaded by Django)",
+      "file": "netbox/extras/migrations/0117_move_objectchange.py",
+      "line": 1
+    },
+    {
+      "node": "extras.migrations.0118_customfield_uniqueness:<module>",
+      "kind": "django",
+      "label": "netbox/extras/migrations/0118_customfield_uniqueness.py (loaded by Django)",
+      "file": "netbox/extras/migrations/0118_customfield_uniqueness.py",
+      "line": 1
+    },
+    {
+      "node": "extras.migrations.0119_notifications:<module>",
+      "kind": "django",
+      "label": "netbox/extras/migrations/0119_notifications.py (loaded by Django)",
+      "file": "netbox/extras/migrations/0119_notifications.py",
+      "line": 1
+    },
+    {
+      "node": "extras.migrations.0120_eventrule_event_types:<module>",
+      "kind": "django",
+      "label": "netbox/extras/migrations/0120_eventrule_event_types.py (loaded by Django)",
+      "file": "netbox/extras/migrations/0120_eventrule_event_types.py",
+      "line": 1
+    },
+    {
+      "node": "extras.migrations.0121_customfield_related_object_filter:<module>",
+      "kind": "django",
+      "label": "netbox/extras/migrations/0121_customfield_related_object_filter.py (loaded by Django)",
+      "file": "netbox/extras/migrations/0121_customfield_related_object_filter.py",
+      "line": 1
+    },
+    {
+      "node": "extras.migrations.0122_charfield_null_choices:<module>",
+      "kind": "django",
+      "label": "netbox/extras/migrations/0122_charfield_null_choices.py (loaded by Django)",
+      "file": "netbox/extras/migrations/0122_charfield_null_choices.py",
+      "line": 1
+    },
+    {
+      "node": "extras.migrations.0123_journalentry_kind_default:<module>",
+      "kind": "django",
+      "label": "netbox/extras/migrations/0123_journalentry_kind_default.py (loaded by Django)",
+      "file": "netbox/extras/migrations/0123_journalentry_kind_default.py",
+      "line": 1
+    },
+    {
+      "node": "extras.migrations.0124_remove_staging:<module>",
+      "kind": "django",
+      "label": "netbox/extras/migrations/0124_remove_staging.py (loaded by Django)",
+      "file": "netbox/extras/migrations/0124_remove_staging.py",
+      "line": 1
+    },
+    {
+      "node": "extras.migrations.0125_alter_tag_options_tag_weight:<module>",
+      "kind": "django",
+      "label": "netbox/extras/migrations/0125_alter_tag_options_tag_weight.py (loaded by Django)",
+      "file": "netbox/extras/migrations/0125_alter_tag_options_tag_weight.py",
+      "line": 1
+    },
+    {
+      "node": "extras.migrations.0126_exporttemplate_file_name:<module>",
+      "kind": "django",
+      "label": "netbox/extras/migrations/0126_exporttemplate_file_name.py (loaded by Django)",
+      "file": "netbox/extras/migrations/0126_exporttemplate_file_name.py",
+      "line": 1
+    },
+    {
+      "node": "extras.migrations.0127_configtemplate_as_attachment_and_more:<module>",
+      "kind": "django",
+      "label": "netbox/extras/migrations/0127_configtemplate_as_attachment_and_more.py (loaded by Django)",
+      "file": "netbox/extras/migrations/0127_configtemplate_as_attachment_and_more.py",
+      "line": 1
+    },
+    {
+      "node": "extras.migrations.0128_tableconfig:<module>",
+      "kind": "django",
+      "label": "netbox/extras/migrations/0128_tableconfig.py (loaded by Django)",
+      "file": "netbox/extras/migrations/0128_tableconfig.py",
+      "line": 1
+    },
+    {
+      "node": "extras.migrations.0129_fix_script_paths:<module>",
+      "kind": "django",
+      "label": "netbox/extras/migrations/0129_fix_script_paths.py (loaded by Django)",
+      "file": "netbox/extras/migrations/0129_fix_script_paths.py",
+      "line": 1
+    },
+    {
+      "node": "extras.migrations.0130_imageattachment_description:<module>",
+      "kind": "django",
+      "label": "netbox/extras/migrations/0130_imageattachment_description.py (loaded by Django)",
+      "file": "netbox/extras/migrations/0130_imageattachment_description.py",
+      "line": 1
+    },
+    {
+      "node": "extras.migrations.0131_concrete_objecttype:<module>",
+      "kind": "django",
+      "label": "netbox/extras/migrations/0131_concrete_objecttype.py (loaded by Django)",
+      "file": "netbox/extras/migrations/0131_concrete_objecttype.py",
+      "line": 1
+    },
+    {
+      "node": "extras.migrations.0132_configcontextprofile:<module>",
+      "kind": "django",
+      "label": "netbox/extras/migrations/0132_configcontextprofile.py (loaded by Django)",
+      "file": "netbox/extras/migrations/0132_configcontextprofile.py",
+      "line": 1
+    },
+    {
+      "node": "extras.migrations.0133_make_cf_minmax_decimal:<module>",
+      "kind": "django",
+      "label": "netbox/extras/migrations/0133_make_cf_minmax_decimal.py (loaded by Django)",
+      "file": "netbox/extras/migrations/0133_make_cf_minmax_decimal.py",
+      "line": 1
+    },
+    {
+      "node": "extras.migrations.0134_owner:<module>",
+      "kind": "django",
+      "label": "netbox/extras/migrations/0134_owner.py (loaded by Django)",
+      "file": "netbox/extras/migrations/0134_owner.py",
+      "line": 1
+    },
+    {
+      "node": "extras.migrations.0135_configtemplate_debug:<module>",
+      "kind": "django",
+      "label": "netbox/extras/migrations/0135_configtemplate_debug.py (loaded by Django)",
+      "file": "netbox/extras/migrations/0135_configtemplate_debug.py",
+      "line": 1
+    },
+    {
+      "node": "extras.migrations.0136_customfield_validation_schema:<module>",
+      "kind": "django",
+      "label": "netbox/extras/migrations/0136_customfield_validation_schema.py (loaded by Django)",
+      "file": "netbox/extras/migrations/0136_customfield_validation_schema.py",
+      "line": 1
+    },
+    {
+      "node": "extras.migrations.0137_default_ordering_indexes:<module>",
+      "kind": "django",
+      "label": "netbox/extras/migrations/0137_default_ordering_indexes.py (loaded by Django)",
+      "file": "netbox/extras/migrations/0137_default_ordering_indexes.py",
+      "line": 1
+    },
+    {
+      "node": "extras.migrations.0138_customfieldchoiceset_choice_colors:<module>",
+      "kind": "django",
+      "label": "netbox/extras/migrations/0138_customfieldchoiceset_choice_colors.py (loaded by Django)",
+      "file": "netbox/extras/migrations/0138_customfieldchoiceset_choice_colors.py",
+      "line": 1
+    },
+    {
+      "node": "extras.migrations.0139_alter_customfieldchoiceset_extra_choices:<module>",
+      "kind": "django",
+      "label": "netbox/extras/migrations/0139_alter_customfieldchoiceset_extra_choices.py (loaded by Django)",
+      "file": "netbox/extras/migrations/0139_alter_customfieldchoiceset_extra_choices.py",
+      "line": 1
+    },
+    {
+      "node": "extras.migrations.0140_imageattachment_image_size:<module>",
+      "kind": "django",
+      "label": "netbox/extras/migrations/0140_imageattachment_image_size.py (loaded by Django)",
+      "file": "netbox/extras/migrations/0140_imageattachment_image_size.py",
+      "line": 1
+    },
+    {
+      "node": "extras.migrations.0141_custom_field_nulls_first:<module>",
+      "kind": "django",
+      "label": "netbox/extras/migrations/0141_custom_field_nulls_first.py (loaded by Django)",
+      "file": "netbox/extras/migrations/0141_custom_field_nulls_first.py",
+      "line": 1
+    },
+    {
+      "node": "extras.migrations.0142_webhook_timeout:<module>",
+      "kind": "django",
+      "label": "netbox/extras/migrations/0142_webhook_timeout.py (loaded by Django)",
+      "file": "netbox/extras/migrations/0142_webhook_timeout.py",
+      "line": 1
+    },
+    {
+      "node": "extras.migrations.0143_event_rule_action_registry:<module>",
+      "kind": "django",
+      "label": "netbox/extras/migrations/0143_event_rule_action_registry.py (loaded by Django)",
+      "file": "netbox/extras/migrations/0143_event_rule_action_registry.py",
+      "line": 1
+    },
+    {
+      "node": "extras.migrations.0144_customfield_status:<module>",
+      "kind": "django",
+      "label": "netbox/extras/migrations/0144_customfield_status.py (loaded by Django)",
+      "file": "netbox/extras/migrations/0144_customfield_status.py",
+      "line": 1
+    },
+    {
+      "node": "extras.migrations.0145_taggeditem_object_id_bigint:<module>",
+      "kind": "django",
+      "label": "netbox/extras/migrations/0145_taggeditem_object_id_bigint.py (loaded by Django)",
+      "file": "netbox/extras/migrations/0145_taggeditem_object_id_bigint.py",
+      "line": 1
+    },
+    {
+      "node": "extras.migrations.0146_default_ordering_tiebreakers:<module>",
+      "kind": "django",
+      "label": "netbox/extras/migrations/0146_default_ordering_tiebreakers.py (loaded by Django)",
+      "file": "netbox/extras/migrations/0146_default_ordering_tiebreakers.py",
+      "line": 1
+    },
+    {
+      "node": "extras.models:<module>",
+      "kind": "django",
+      "label": "netbox/extras/models/__init__.py (loaded by Django)",
+      "file": "netbox/extras/models/__init__.py",
+      "line": 1
+    },
+    {
+      "node": "extras.models.models:<module>",
+      "kind": "django",
+      "label": "netbox/extras/models/models.py (loaded by Django)",
+      "file": "netbox/extras/models/models.py",
+      "line": 1
+    },
+    {
+      "node": "extras.signals:<module>",
+      "kind": "app",
+      "label": "netbox/extras/signals.py (registers hooks)",
+      "file": "netbox/extras/signals.py",
+      "line": 1
+    },
+    {
+      "node": "extras.signals:run_save_validators",
+      "kind": "hook",
+      "label": "@receiver",
+      "file": "netbox/extras/signals.py",
+      "line": 116
+    },
+    {
+      "node": "extras.signals:validate_assigned_tags",
+      "kind": "hook",
+      "label": "@receiver",
+      "file": "netbox/extras/signals.py",
+      "line": 131
+    },
+    {
+      "node": "extras.signals:invalidate_on_configcontext_save",
+      "kind": "hook",
+      "label": "@receiver",
+      "file": "netbox/extras/signals.py",
+      "line": 149
+    },
+    {
+      "node": "extras.signals:invalidate_on_configcontext_delete",
+      "kind": "hook",
+      "label": "@receiver",
+      "file": "netbox/extras/signals.py",
+      "line": 159
+    },
+    {
+      "node": "extras.signals:invalidate_on_device_vm_tag_change",
+      "kind": "hook",
+      "label": "@receiver",
+      "file": "netbox/extras/signals.py",
+      "line": 262
+    },
+    {
+      "node": "extras.signals:process_job_start_event_rules",
+      "kind": "hook",
+      "label": "@receiver",
+      "file": "netbox/extras/signals.py",
+      "line": 439
+    },
+    {
+      "node": "extras.signals:process_job_end_event_rules",
+      "kind": "hook",
+      "label": "@receiver",
+      "file": "netbox/extras/signals.py",
+      "line": 459
+    },
+    {
+      "node": "extras.signals:notify_object_changed",
+      "kind": "hook",
+      "label": "@receiver",
+      "file": "netbox/extras/signals.py",
+      "line": 483
+    },
+    {
+      "node": "extras.templatetags:<module>",
+      "kind": "django",
+      "label": "netbox/extras/templatetags/__init__.py (loaded by Django)",
+      "file": "netbox/extras/templatetags/__init__.py",
+      "line": 1
+    },
+    {
+      "node": "extras.templatetags.custom_links:<module>",
+      "kind": "app",
+      "label": "netbox/extras/templatetags/custom_links.py (registers hooks)",
+      "file": "netbox/extras/templatetags/custom_links.py",
+      "line": 1
+    },
+    {
+      "node": "extras.templatetags.custom_links:custom_links",
+      "kind": "hook",
+      "label": "@register.simple_tag",
+      "file": "netbox/extras/templatetags/custom_links.py",
+      "line": 33
+    },
+    {
+      "node": "extras.templatetags.dashboard:<module>",
+      "kind": "app",
+      "label": "netbox/extras/templatetags/dashboard.py (registers hooks)",
+      "file": "netbox/extras/templatetags/dashboard.py",
+      "line": 1
+    },
+    {
+      "node": "extras.templatetags.dashboard:render_widget",
+      "kind": "hook",
+      "label": "@register.simple_tag",
+      "file": "netbox/extras/templatetags/dashboard.py",
+      "line": 10
+    },
+    {
+      "node": "extras.templatetags.log_levels:<module>",
+      "kind": "app",
+      "label": "netbox/extras/templatetags/log_levels.py (registers hooks)",
+      "file": "netbox/extras/templatetags/log_levels.py",
+      "line": 1
+    },
+    {
+      "node": "extras.templatetags.log_levels:log_level",
+      "kind": "hook",
+      "label": "@register.inclusion_tag",
+      "file": "netbox/extras/templatetags/log_levels.py",
+      "line": 9
+    },
+    {
+      "node": "extras.urls:<module>",
+      "kind": "django",
+      "label": "netbox/extras/urls.py (loaded by Django)",
+      "file": "netbox/extras/urls.py",
+      "line": 1
+    },
+    {
+      "node": "ipam.api.urls:<module>",
+      "kind": "django",
+      "label": "netbox/ipam/api/urls.py (loaded by Django)",
+      "file": "netbox/ipam/api/urls.py",
+      "line": 1
+    },
+    {
+      "node": "ipam.apps:<module>",
+      "kind": "django",
+      "label": "netbox/ipam/apps.py (loaded by Django)",
+      "file": "netbox/ipam/apps.py",
+      "line": 1
+    },
+    {
+      "node": "ipam.management.commands:<module>",
+      "kind": "django",
+      "label": "netbox/ipam/management/commands/__init__.py (loaded by Django)",
+      "file": "netbox/ipam/management/commands/__init__.py",
+      "line": 1
+    },
+    {
+      "node": "ipam.management.commands.rebuild_prefixes:<module>",
+      "kind": "django",
+      "label": "netbox/ipam/management/commands/rebuild_prefixes.py (loaded by Django)",
+      "file": "netbox/ipam/management/commands/rebuild_prefixes.py",
+      "line": 1
+    },
+    {
+      "node": "ipam.migrations:<module>",
+      "kind": "django",
+      "label": "netbox/ipam/migrations/__init__.py (loaded by Django)",
+      "file": "netbox/ipam/migrations/__init__.py",
+      "line": 1
+    },
+    {
+      "node": "ipam.migrations.0001_squashed:<module>",
+      "kind": "django",
+      "label": "netbox/ipam/migrations/0001_squashed.py (loaded by Django)",
+      "file": "netbox/ipam/migrations/0001_squashed.py",
+      "line": 1
+    },
+    {
+      "node": "ipam.migrations.0002_squashed_0046:<module>",
+      "kind": "django",
+      "label": "netbox/ipam/migrations/0002_squashed_0046.py (loaded by Django)",
+      "file": "netbox/ipam/migrations/0002_squashed_0046.py",
+      "line": 1
+    },
+    {
+      "node": "ipam.migrations.0047_squashed_0053:<module>",
+      "kind": "django",
+      "label": "netbox/ipam/migrations/0047_squashed_0053.py (loaded by Django)",
+      "file": "netbox/ipam/migrations/0047_squashed_0053.py",
+      "line": 1
+    },
+    {
+      "node": "ipam.migrations.0054_squashed_0067:<module>",
+      "kind": "django",
+      "label": "netbox/ipam/migrations/0054_squashed_0067.py (loaded by Django)",
+      "file": "netbox/ipam/migrations/0054_squashed_0067.py",
+      "line": 1
+    },
+    {
+      "node": "ipam.migrations.0068_move_l2vpn:<module>",
+      "kind": "django",
+      "label": "netbox/ipam/migrations/0068_move_l2vpn.py (loaded by Django)",
+      "file": "netbox/ipam/migrations/0068_move_l2vpn.py",
+      "line": 1
+    },
+    {
+      "node": "ipam.migrations.0069_gfk_indexes:<module>",
+      "kind": "django",
+      "label": "netbox/ipam/migrations/0069_gfk_indexes.py (loaded by Django)",
+      "file": "netbox/ipam/migrations/0069_gfk_indexes.py",
+      "line": 1
+    },
+    {
+      "node": "ipam.migrations.0070_vlangroup_vlan_id_ranges:<module>",
+      "kind": "django",
+      "label": "netbox/ipam/migrations/0070_vlangroup_vlan_id_ranges.py (loaded by Django)",
+      "file": "netbox/ipam/migrations/0070_vlangroup_vlan_id_ranges.py",
+      "line": 1
+    },
+    {
+      "node": "ipam.migrations.0071_prefix_scope:<module>",
+      "kind": "django",
+      "label": "netbox/ipam/migrations/0071_prefix_scope.py (loaded by Django)",
+      "file": "netbox/ipam/migrations/0071_prefix_scope.py",
+      "line": 1
+    },
+    {
+      "node": "ipam.migrations.0072_prefix_cached_relations:<module>",
+      "kind": "django",
+      "label": "netbox/ipam/migrations/0072_prefix_cached_relations.py (loaded by Django)",
+      "file": "netbox/ipam/migrations/0072_prefix_cached_relations.py",
+      "line": 1
+    },
+    {
+      "node": "ipam.migrations.0073_charfield_null_choices:<module>",
+      "kind": "django",
+      "label": "netbox/ipam/migrations/0073_charfield_null_choices.py (loaded by Django)",
+      "file": "netbox/ipam/migrations/0073_charfield_null_choices.py",
+      "line": 1
+    },
+    {
+      "node": "ipam.migrations.0074_vlantranslationpolicy_vlantranslationrule:<module>",
+      "kind": "django",
+      "label": "netbox/ipam/migrations/0074_vlantranslationpolicy_vlantranslationrule.py (loaded by Django)",
+      "file": "netbox/ipam/migrations/0074_vlantranslationpolicy_vlantranslationrule.py",
+      "line": 1
+    },
+    {
+      "node": "ipam.migrations.0075_vlan_qinq:<module>",
+      "kind": "django",
+      "label": "netbox/ipam/migrations/0075_vlan_qinq.py (loaded by Django)",
+      "file": "netbox/ipam/migrations/0075_vlan_qinq.py",
+      "line": 1
+    },
+    {
+      "node": "ipam.migrations.0076_natural_ordering:<module>",
+      "kind": "django",
+      "label": "netbox/ipam/migrations/0076_natural_ordering.py (loaded by Django)",
+      "file": "netbox/ipam/migrations/0076_natural_ordering.py",
+      "line": 1
+    },
+    {
+      "node": "ipam.migrations.0077_vlangroup_tenant:<module>",
+      "kind": "django",
+      "label": "netbox/ipam/migrations/0077_vlangroup_tenant.py (loaded by Django)",
+      "file": "netbox/ipam/migrations/0077_vlangroup_tenant.py",
+      "line": 1
+    },
+    {
+      "node": "ipam.migrations.0078_iprange_mark_utilized:<module>",
+      "kind": "django",
+      "label": "netbox/ipam/migrations/0078_iprange_mark_utilized.py (loaded by Django)",
+      "file": "netbox/ipam/migrations/0078_iprange_mark_utilized.py",
+      "line": 1
+    },
+    {
+      "node": "ipam.migrations.0079_add_service_fhrp_group_parent_gfk:<module>",
+      "kind": "django",
+      "label": "netbox/ipam/migrations/0079_add_service_fhrp_group_parent_gfk.py (loaded by Django)",
+      "file": "netbox/ipam/migrations/0079_add_service_fhrp_group_parent_gfk.py",
+      "line": 1
+    },
+    {
+      "node": "ipam.migrations.0080_populate_service_parent:<module>",
+      "kind": "django",
+      "label": "netbox/ipam/migrations/0080_populate_service_parent.py (loaded by Django)",
+      "file": "netbox/ipam/migrations/0080_populate_service_parent.py",
+      "line": 1
+    },
+    {
+      "node": "ipam.migrations.0081_remove_service_device_virtual_machine_add_parent_gfk_index:<module>",
+      "kind": "django",
+      "label": "netbox/ipam/migrations/0081_remove_service_device_virtual_machine_add_parent_gfk_index.py (loaded by Django)",
+      "file": "netbox/ipam/migrations/0081_remove_service_device_virtual_machine_add_parent_gfk_index.py",
+      "line": 1
+    },
+    {
+      "node": "ipam.migrations.0082_add_prefix_network_containment_indexes:<module>",
+      "kind": "django",
+      "label": "netbox/ipam/migrations/0082_add_prefix_network_containment_indexes.py (loaded by Django)",
+      "file": "netbox/ipam/migrations/0082_add_prefix_network_containment_indexes.py",
+      "line": 1
+    },
+    {
+      "node": "ipam.migrations.0083_vlangroup_populate_total_vlan_ids:<module>",
+      "kind": "django",
+      "label": "netbox/ipam/migrations/0083_vlangroup_populate_total_vlan_ids.py (loaded by Django)",
+      "file": "netbox/ipam/migrations/0083_vlangroup_populate_total_vlan_ids.py",
+      "line": 1
+    },
+    {
+      "node": "ipam.migrations.0084_owner:<module>",
+      "kind": "django",
+      "label": "netbox/ipam/migrations/0084_owner.py (loaded by Django)",
+      "file": "netbox/ipam/migrations/0084_owner.py",
+      "line": 1
+    },
+    {
+      "node": "ipam.migrations.0085_add_comments_to_organizationalmodel:<module>",
+      "kind": "django",
+      "label": "netbox/ipam/migrations/0085_add_comments_to_organizationalmodel.py (loaded by Django)",
+      "file": "netbox/ipam/migrations/0085_add_comments_to_organizationalmodel.py",
+      "line": 1
+    },
+    {
+      "node": "ipam.migrations.0086_gfk_indexes:<module>",
+      "kind": "django",
+      "label": "netbox/ipam/migrations/0086_gfk_indexes.py (loaded by Django)",
+      "file": "netbox/ipam/migrations/0086_gfk_indexes.py",
+      "line": 1
+    },
+    {
+      "node": "ipam.migrations.0087_add_asn_role:<module>",
+      "kind": "django",
+      "label": "netbox/ipam/migrations/0087_add_asn_role.py (loaded by Django)",
+      "file": "netbox/ipam/migrations/0087_add_asn_role.py",
+      "line": 1
+    },
+    {
+      "node": "ipam.migrations.0088_rename_vlangroup_total_vlan_ids:<module>",
+      "kind": "django",
+      "label": "netbox/ipam/migrations/0088_rename_vlangroup_total_vlan_ids.py (loaded by Django)",
+      "file": "netbox/ipam/migrations/0088_rename_vlangroup_total_vlan_ids.py",
+      "line": 1
+    },
+    {
+      "node": "ipam.migrations.0089_default_ordering_indexes:<module>",
+      "kind": "django",
+      "label": "netbox/ipam/migrations/0089_default_ordering_indexes.py (loaded by Django)",
+      "file": "netbox/ipam/migrations/0089_default_ordering_indexes.py",
+      "line": 1
+    },
+    {
+      "node": "ipam.migrations.0090_vlangroup_recompute_total_vlan_ids:<module>",
+      "kind": "django",
+      "label": "netbox/ipam/migrations/0090_vlangroup_recompute_total_vlan_ids.py (loaded by Django)",
+      "file": "netbox/ipam/migrations/0090_vlangroup_recompute_total_vlan_ids.py",
+      "line": 1
+    },
+    {
+      "node": "ipam.migrations.0091_alter_service_index_and_ordering:<module>",
+      "kind": "django",
+      "label": "netbox/ipam/migrations/0091_alter_service_index_and_ordering.py (loaded by Django)",
+      "file": "netbox/ipam/migrations/0091_alter_service_index_and_ordering.py",
+      "line": 1
+    },
+    {
+      "node": "ipam.migrations.0092_iprange_host_indexes:<module>",
+      "kind": "django",
+      "label": "netbox/ipam/migrations/0092_iprange_host_indexes.py (loaded by Django)",
+      "file": "netbox/ipam/migrations/0092_iprange_host_indexes.py",
+      "line": 1
+    },
+    {
+      "node": "ipam.migrations.0093_alter_prefix__region_alter_prefix__site_group:<module>",
+      "kind": "django",
+      "label": "netbox/ipam/migrations/0093_alter_prefix__region_alter_prefix__site_group.py (loaded by Django)",
+      "file": "netbox/ipam/migrations/0093_alter_prefix__region_alter_prefix__site_group.py",
+      "line": 1
+    },
+    {
+      "node": "ipam.migrations.0094_ipaddress_host_index:<module>",
+      "kind": "django",
+      "label": "netbox/ipam/migrations/0094_ipaddress_host_index.py (loaded by Django)",
+      "file": "netbox/ipam/migrations/0094_ipaddress_host_index.py",
+      "line": 1
+    },
+    {
+      "node": "ipam.migrations.0095_denormalization_triggers:<module>",
+      "kind": "django",
+      "label": "netbox/ipam/migrations/0095_denormalization_triggers.py (loaded by Django)",
+      "file": "netbox/ipam/migrations/0095_denormalization_triggers.py",
+      "line": 1
+    },
+    {
+      "node": "ipam.migrations.0096_multi_protocol_services:<module>",
+      "kind": "django",
+      "label": "netbox/ipam/migrations/0096_multi_protocol_services.py (loaded by Django)",
+      "file": "netbox/ipam/migrations/0096_multi_protocol_services.py",
+      "line": 1
+    },
+    {
+      "node": "ipam.migrations.0097_merge_ipaddress_host_index_and_multi_protocol_services:<module>",
+      "kind": "django",
+      "label": "netbox/ipam/migrations/0097_merge_ipaddress_host_index_and_multi_protocol_services.py (loaded by Django)",
+      "file": "netbox/ipam/migrations/0097_merge_ipaddress_host_index_and_multi_protocol_services.py",
+      "line": 1
+    },
+    {
+      "node": "ipam.models:<module>",
+      "kind": "django",
+      "label": "netbox/ipam/models/__init__.py (loaded by Django)",
+      "file": "netbox/ipam/models/__init__.py",
+      "line": 1
+    },
+    {
+      "node": "ipam.signals:<module>",
+      "kind": "app",
+      "label": "netbox/ipam/signals.py (registers hooks)",
+      "file": "netbox/ipam/signals.py",
+      "line": 1
+    },
+    {
+      "node": "ipam.signals:handle_prefix_saved",
+      "kind": "hook",
+      "label": "@receiver",
+      "file": "netbox/ipam/signals.py",
+      "line": 32
+    },
+    {
+      "node": "ipam.signals:handle_prefix_deleted",
+      "kind": "hook",
+      "label": "@receiver",
+      "file": "netbox/ipam/signals.py",
+      "line": 50
+    },
+    {
+      "node": "ipam.signals:clear_primary_ip",
+      "kind": "hook",
+      "label": "@receiver",
+      "file": "netbox/ipam/signals.py",
+      "line": 57
+    },
+    {
+      "node": "ipam.signals:clear_oob_ip",
+      "kind": "hook",
+      "label": "@receiver",
+      "file": "netbox/ipam/signals.py",
+      "line": 76
+    },
+    {
+      "node": "ipam.urls:<module>",
+      "kind": "django",
+      "label": "netbox/ipam/urls.py (loaded by Django)",
+      "file": "netbox/ipam/urls.py",
+      "line": 1
+    },
+    {
+      "node": "manage:<module>",
+      "kind": "script",
+      "label": "netbox/manage.py (run as script)",
+      "file": "netbox/manage.py",
+      "line": 1
+    },
+    {
+      "node": "manage:<main>",
+      "kind": "main",
+      "label": "netbox/manage.py: if __name__ == '__main__'",
+      "file": "netbox/manage.py",
+      "line": 5
+    },
+    {
+      "node": "netbox.__main__:<module>",
+      "kind": "script",
+      "label": "netbox/netbox/__main__.py (run as script)",
+      "file": "netbox/netbox/__main__.py",
+      "line": 1
+    },
+    {
+      "node": "netbox.__main__:<main>",
+      "kind": "main",
+      "label": "netbox/netbox/__main__.py: if __name__ == '__main__'",
+      "file": "netbox/netbox/__main__.py",
+      "line": 7
+    },
+    {
+      "node": "netbox.api.features:<module>",
+      "kind": "app",
+      "label": "netbox/netbox/api/features.py (registers http routes)",
+      "file": "netbox/netbox/api/features.py",
+      "line": 1
+    },
+    {
+      "node": "netbox.api.features:SyncedDataMixin.sync",
+      "kind": "http_route",
+      "label": "@action",
+      "file": "netbox/netbox/api/features.py",
+      "line": 20
+    },
+    {
+      "node": "netbox.api.serializers.models:<module>",
+      "kind": "django",
+      "label": "netbox/netbox/api/serializers/models.py (loaded by Django)",
+      "file": "netbox/netbox/api/serializers/models.py",
+      "line": 1
+    },
+    {
+      "node": "netbox.context_processors:<module>",
+      "kind": "django",
+      "label": "netbox/netbox/context_processors.py (loaded by Django)",
+      "file": "netbox/netbox/context_processors.py",
+      "line": 1
+    },
+    {
+      "node": "netbox.middleware:<module>",
+      "kind": "django",
+      "label": "netbox/netbox/middleware.py (loaded by Django)",
+      "file": "netbox/netbox/middleware.py",
+      "line": 1
+    },
+    {
+      "node": "netbox.models:<module>",
+      "kind": "django",
+      "label": "netbox/netbox/models/__init__.py (loaded by Django)",
+      "file": "netbox/netbox/models/__init__.py",
+      "line": 1
+    },
+    {
+      "node": "netbox.plugins.urls:<module>",
+      "kind": "django",
+      "label": "netbox/netbox/plugins/urls.py (loaded by Django)",
+      "file": "netbox/netbox/plugins/urls.py",
+      "line": 1
+    },
+    {
+      "node": "netbox.search.signals:<module>",
+      "kind": "app",
+      "label": "netbox/netbox/search/signals.py (registers hooks)",
+      "file": "netbox/netbox/search/signals.py",
+      "line": 1
+    },
+    {
+      "node": "netbox.search.signals:caching_handler",
+      "kind": "hook",
+      "label": "@receiver",
+      "file": "netbox/netbox/search/signals.py",
+      "line": 17
+    },
+    {
+      "node": "netbox.search.signals:removal_handler",
+      "kind": "hook",
+      "label": "@receiver",
+      "file": "netbox/netbox/search/signals.py",
+      "line": 26
+    },
+    {
+      "node": "netbox.settings:<module>",
+      "kind": "django",
+      "label": "netbox/netbox/settings.py (loaded by Django)",
+      "file": "netbox/netbox/settings.py",
+      "line": 1
+    },
+    {
+      "node": "netbox.signals:<module>",
+      "kind": "django",
+      "label": "netbox/netbox/signals.py (loaded by Django)",
+      "file": "netbox/netbox/signals.py",
+      "line": 1
+    },
+    {
+      "node": "netbox.urls:<module>",
+      "kind": "django",
+      "label": "netbox/netbox/urls.py (loaded by Django)",
+      "file": "netbox/netbox/urls.py",
+      "line": 1
+    },
+    {
+      "node": "netbox.wsgi:<module>",
+      "kind": "app",
+      "label": "netbox/netbox/wsgi.py: application = django.core.wsgi.get_wsgi_application()",
+      "file": "netbox/netbox/wsgi.py",
+      "line": 1
+    },
+    {
+      "node": "render_release_notes:<module>",
+      "kind": "script",
+      "label": ".claude/skills/draft-release-notes/render_release_notes.py (run as script)",
+      "file": ".claude/skills/draft-release-notes/render_release_notes.py",
+      "line": 1
+    },
+    {
+      "node": "render_release_notes:<main>",
+      "kind": "main",
+      "label": ".claude/skills/draft-release-notes/render_release_notes.py: if __name__ == '__main__'",
+      "file": ".claude/skills/draft-release-notes/render_release_notes.py",
+      "line": 82
+    },
+    {
+      "node": "tenancy.api.urls:<module>",
+      "kind": "django",
+      "label": "netbox/tenancy/api/urls.py (loaded by Django)",
+      "file": "netbox/tenancy/api/urls.py",
+      "line": 1
+    },
+    {
+      "node": "tenancy.apps:<module>",
+      "kind": "django",
+      "label": "netbox/tenancy/apps.py (loaded by Django)",
+      "file": "netbox/tenancy/apps.py",
+      "line": 1
+    },
+    {
+      "node": "tenancy.migrations:<module>",
+      "kind": "django",
+      "label": "netbox/tenancy/migrations/__init__.py (loaded by Django)",
+      "file": "netbox/tenancy/migrations/__init__.py",
+      "line": 1
+    },
+    {
+      "node": "tenancy.migrations.0001_squashed_0012:<module>",
+      "kind": "django",
+      "label": "netbox/tenancy/migrations/0001_squashed_0012.py (loaded by Django)",
+      "file": "netbox/tenancy/migrations/0001_squashed_0012.py",
+      "line": 1
+    },
+    {
+      "node": "tenancy.migrations.0002_squashed_0011:<module>",
+      "kind": "django",
+      "label": "netbox/tenancy/migrations/0002_squashed_0011.py (loaded by Django)",
+      "file": "netbox/tenancy/migrations/0002_squashed_0011.py",
+      "line": 1
+    },
+    {
+      "node": "tenancy.migrations.0012_contactassignment_custom_fields:<module>",
+      "kind": "django",
+      "label": "netbox/tenancy/migrations/0012_contactassignment_custom_fields.py (loaded by Django)",
+      "file": "netbox/tenancy/migrations/0012_contactassignment_custom_fields.py",
+      "line": 1
+    },
+    {
+      "node": "tenancy.migrations.0013_gfk_indexes:<module>",
+      "kind": "django",
+      "label": "netbox/tenancy/migrations/0013_gfk_indexes.py (loaded by Django)",
+      "file": "netbox/tenancy/migrations/0013_gfk_indexes.py",
+      "line": 1
+    },
+    {
+      "node": "tenancy.migrations.0014_contactassignment_ordering:<module>",
+      "kind": "django",
+      "label": "netbox/tenancy/migrations/0014_contactassignment_ordering.py (loaded by Django)",
+      "file": "netbox/tenancy/migrations/0014_contactassignment_ordering.py",
+      "line": 1
+    },
+    {
+      "node": "tenancy.migrations.0015_contactassignment_rename_content_type:<module>",
+      "kind": "django",
+      "label": "netbox/tenancy/migrations/0015_contactassignment_rename_content_type.py (loaded by Django)",
+      "file": "netbox/tenancy/migrations/0015_contactassignment_rename_content_type.py",
+      "line": 1
+    },
+    {
+      "node": "tenancy.migrations.0016_charfield_null_choices:<module>",
+      "kind": "django",
+      "label": "netbox/tenancy/migrations/0016_charfield_null_choices.py (loaded by Django)",
+      "file": "netbox/tenancy/migrations/0016_charfield_null_choices.py",
+      "line": 1
+    },
+    {
+      "node": "tenancy.migrations.0017_natural_ordering:<module>",
+      "kind": "django",
+      "label": "netbox/tenancy/migrations/0017_natural_ordering.py (loaded by Django)",
+      "file": "netbox/tenancy/migrations/0017_natural_ordering.py",
+      "line": 1
+    },
+    {
+      "node": "tenancy.migrations.0018_contact_groups:<module>",
+      "kind": "django",
+      "label": "netbox/tenancy/migrations/0018_contact_groups.py (loaded by Django)",
+      "file": "netbox/tenancy/migrations/0018_contact_groups.py",
+      "line": 1
+    },
+    {
+      "node": "tenancy.migrations.0019_contactgroup_comments_tenantgroup_comments:<module>",
+      "kind": "django",
+      "label": "netbox/tenancy/migrations/0019_contactgroup_comments_tenantgroup_comments.py (loaded by Django)",
+      "file": "netbox/tenancy/migrations/0019_contactgroup_comments_tenantgroup_comments.py",
+      "line": 1
+    },
+    {
+      "node": "tenancy.migrations.0020_remove_contactgroupmembership:<module>",
+      "kind": "django",
+      "label": "netbox/tenancy/migrations/0020_remove_contactgroupmembership.py (loaded by Django)",
+      "file": "netbox/tenancy/migrations/0020_remove_contactgroupmembership.py",
+      "line": 1
+    },
+    {
+      "node": "tenancy.migrations.0021_owner:<module>",
+      "kind": "django",
+      "label": "netbox/tenancy/migrations/0021_owner.py (loaded by Django)",
+      "file": "netbox/tenancy/migrations/0021_owner.py",
+      "line": 1
+    },
+    {
+      "node": "tenancy.migrations.0022_add_comments_to_organizationalmodel:<module>",
+      "kind": "django",
+      "label": "netbox/tenancy/migrations/0022_add_comments_to_organizationalmodel.py (loaded by Django)",
+      "file": "netbox/tenancy/migrations/0022_add_comments_to_organizationalmodel.py",
+      "line": 1
+    },
+    {
+      "node": "tenancy.migrations.0023_add_mptt_tree_indexes:<module>",
+      "kind": "django",
+      "label": "netbox/tenancy/migrations/0023_add_mptt_tree_indexes.py (loaded by Django)",
+      "file": "netbox/tenancy/migrations/0023_add_mptt_tree_indexes.py",
+      "line": 1
+    },
+    {
+      "node": "tenancy.migrations.0024_default_ordering_indexes:<module>",
+      "kind": "django",
+      "label": "netbox/tenancy/migrations/0024_default_ordering_indexes.py (loaded by Django)",
+      "file": "netbox/tenancy/migrations/0024_default_ordering_indexes.py",
+      "line": 1
+    },
+    {
+      "node": "tenancy.migrations.0025_ltree_paths:<module>",
+      "kind": "django",
+      "label": "netbox/tenancy/migrations/0025_ltree_paths.py (loaded by Django)",
+      "file": "netbox/tenancy/migrations/0025_ltree_paths.py",
+      "line": 1
+    },
+    {
+      "node": "tenancy.migrations.0026_consolidate_unique_constraints:<module>",
+      "kind": "django",
+      "label": "netbox/tenancy/migrations/0026_consolidate_unique_constraints.py (loaded by Django)",
+      "file": "netbox/tenancy/migrations/0026_consolidate_unique_constraints.py",
+      "line": 1
+    },
+    {
+      "node": "tenancy.migrations.0027_fix_ltree_cascade_triggers:<module>",
+      "kind": "django",
+      "label": "netbox/tenancy/migrations/0027_fix_ltree_cascade_triggers.py (loaded by Django)",
+      "file": "netbox/tenancy/migrations/0027_fix_ltree_cascade_triggers.py",
+      "line": 1
+    },
+    {
+      "node": "tenancy.migrations.0028_default_ordering_tiebreakers:<module>",
+      "kind": "django",
+      "label": "netbox/tenancy/migrations/0028_default_ordering_tiebreakers.py (loaded by Django)",
+      "file": "netbox/tenancy/migrations/0028_default_ordering_tiebreakers.py",
+      "line": 1
+    },
+    {
+      "node": "tenancy.models:<module>",
+      "kind": "django",
+      "label": "netbox/tenancy/models/__init__.py (loaded by Django)",
+      "file": "netbox/tenancy/models/__init__.py",
+      "line": 1
+    },
+    {
+      "node": "tenancy.urls:<module>",
+      "kind": "django",
+      "label": "netbox/tenancy/urls.py (loaded by Django)",
+      "file": "netbox/tenancy/urls.py",
+      "line": 1
+    },
+    {
+      "node": "triage_issue:<module>",
+      "kind": "script",
+      "label": ".github/scripts/triage_issue.py (run as script)",
+      "file": ".github/scripts/triage_issue.py",
+      "line": 1
+    },
+    {
+      "node": "triage_issue:<main>",
+      "kind": "main",
+      "label": ".github/scripts/triage_issue.py: if __name__ == '__main__'",
+      "file": ".github/scripts/triage_issue.py",
+      "line": 259
+    },
+    {
+      "node": "users.api.urls:<module>",
+      "kind": "django",
+      "label": "netbox/users/api/urls.py (loaded by Django)",
+      "file": "netbox/users/api/urls.py",
+      "line": 1
+    },
+    {
+      "node": "users.apps:<module>",
+      "kind": "django",
+      "label": "netbox/users/apps.py (loaded by Django)",
+      "file": "netbox/users/apps.py",
+      "line": 1
+    },
+    {
+      "node": "users.migrations:<module>",
+      "kind": "django",
+      "label": "netbox/users/migrations/__init__.py (loaded by Django)",
+      "file": "netbox/users/migrations/__init__.py",
+      "line": 1
+    },
+    {
+      "node": "users.migrations.0001_squashed_0011:<module>",
+      "kind": "django",
+      "label": "netbox/users/migrations/0001_squashed_0011.py (loaded by Django)",
+      "file": "netbox/users/migrations/0001_squashed_0011.py",
+      "line": 1
+    },
+    {
+      "node": "users.migrations.0002_squashed_0004:<module>",
+      "kind": "django",
+      "label": "netbox/users/migrations/0002_squashed_0004.py (loaded by Django)",
+      "file": "netbox/users/migrations/0002_squashed_0004.py",
+      "line": 1
+    },
+    {
+      "node": "users.migrations.0005_alter_user_table:<module>",
+      "kind": "django",
+      "label": "netbox/users/migrations/0005_alter_user_table.py (loaded by Django)",
+      "file": "netbox/users/migrations/0005_alter_user_table.py",
+      "line": 1
+    },
+    {
+      "node": "users.migrations.0006_custom_group_model:<module>",
+      "kind": "django",
+      "label": "netbox/users/migrations/0006_custom_group_model.py (loaded by Django)",
+      "file": "netbox/users/migrations/0006_custom_group_model.py",
+      "line": 1
+    },
+    {
+      "node": "users.migrations.0007_objectpermission_update_object_types:<module>",
+      "kind": "django",
+      "label": "netbox/users/migrations/0007_objectpermission_update_object_types.py (loaded by Django)",
+      "file": "netbox/users/migrations/0007_objectpermission_update_object_types.py",
+      "line": 1
+    },
+    {
+      "node": "users.migrations.0008_flip_objectpermission_assignments:<module>",
+      "kind": "django",
+      "label": "netbox/users/migrations/0008_flip_objectpermission_assignments.py (loaded by Django)",
+      "file": "netbox/users/migrations/0008_flip_objectpermission_assignments.py",
+      "line": 1
+    },
+    {
+      "node": "users.migrations.0009_update_group_perms:<module>",
+      "kind": "django",
+      "label": "netbox/users/migrations/0009_update_group_perms.py (loaded by Django)",
+      "file": "netbox/users/migrations/0009_update_group_perms.py",
+      "line": 1
+    },
+    {
+      "node": "users.migrations.0010_add_token_meta_ordering:<module>",
+      "kind": "django",
+      "label": "netbox/users/migrations/0010_add_token_meta_ordering.py (loaded by Django)",
+      "file": "netbox/users/migrations/0010_add_token_meta_ordering.py",
+      "line": 1
+    },
+    {
+      "node": "users.migrations.0011_concrete_objecttype:<module>",
+      "kind": "django",
+      "label": "netbox/users/migrations/0011_concrete_objecttype.py (loaded by Django)",
+      "file": "netbox/users/migrations/0011_concrete_objecttype.py",
+      "line": 1
+    },
+    {
+      "node": "users.migrations.0012_drop_django_admin_log_table:<module>",
+      "kind": "django",
+      "label": "netbox/users/migrations/0012_drop_django_admin_log_table.py (loaded by Django)",
+      "file": "netbox/users/migrations/0012_drop_django_admin_log_table.py",
+      "line": 1
+    },
+    {
+      "node": "users.migrations.0013_user_remove_is_staff:<module>",
+      "kind": "django",
+      "label": "netbox/users/migrations/0013_user_remove_is_staff.py (loaded by Django)",
+      "file": "netbox/users/migrations/0013_user_remove_is_staff.py",
+      "line": 1
+    },
+    {
+      "node": "users.migrations.0014_users_token_v2:<module>",
+      "kind": "django",
+      "label": "netbox/users/migrations/0014_users_token_v2.py (loaded by Django)",
+      "file": "netbox/users/migrations/0014_users_token_v2.py",
+      "line": 1
+    },
+    {
+      "node": "users.migrations.0015_owner:<module>",
+      "kind": "django",
+      "label": "netbox/users/migrations/0015_owner.py (loaded by Django)",
+      "file": "netbox/users/migrations/0015_owner.py",
+      "line": 1
+    },
+    {
+      "node": "users.migrations.0016_default_ordering_indexes:<module>",
+      "kind": "django",
+      "label": "netbox/users/migrations/0016_default_ordering_indexes.py (loaded by Django)",
+      "file": "netbox/users/migrations/0016_default_ordering_indexes.py",
+      "line": 1
+    },
+    {
+      "node": "users.migrations.0017_default_ordering_tiebreakers:<module>",
+      "kind": "django",
+      "label": "netbox/users/migrations/0017_default_ordering_tiebreakers.py (loaded by Django)",
+      "file": "netbox/users/migrations/0017_default_ordering_tiebreakers.py",
+      "line": 1
+    },
+    {
+      "node": "users.models:<module>",
+      "kind": "django",
+      "label": "netbox/users/models/__init__.py (loaded by Django)",
+      "file": "netbox/users/models/__init__.py",
+      "line": 1
+    },
+    {
+      "node": "users.signals:<module>",
+      "kind": "app",
+      "label": "netbox/users/signals.py (registers hooks)",
+      "file": "netbox/users/signals.py",
+      "line": 1
+    },
+    {
+      "node": "users.signals:log_user_login_failed",
+      "kind": "hook",
+      "label": "@receiver",
+      "file": "netbox/users/signals.py",
+      "line": 15
+    },
+    {
+      "node": "users.signals:update_last_login",
+      "kind": "hook",
+      "label": "@receiver",
+      "file": "netbox/users/signals.py",
+      "line": 33
+    },
+    {
+      "node": "users.signals:set_language_on_login",
+      "kind": "hook",
+      "label": "@receiver",
+      "file": "netbox/users/signals.py",
+      "line": 46
+    },
+    {
+      "node": "users.signals:create_userconfig",
+      "kind": "hook",
+      "label": "@receiver",
+      "file": "netbox/users/signals.py",
+      "line": 58
+    },
+    {
+      "node": "users.urls:<module>",
+      "kind": "django",
+      "label": "netbox/users/urls.py (loaded by Django)",
+      "file": "netbox/users/urls.py",
+      "line": 1
+    },
+    {
+      "node": "utilities.apps:<module>",
+      "kind": "django",
+      "label": "netbox/utilities/apps.py (loaded by Django)",
+      "file": "netbox/utilities/apps.py",
+      "line": 1
+    },
+    {
+      "node": "utilities.management.commands:<module>",
+      "kind": "django",
+      "label": "netbox/utilities/management/commands/__init__.py (loaded by Django)",
+      "file": "netbox/utilities/management/commands/__init__.py",
+      "line": 1
+    },
+    {
+      "node": "utilities.management.commands.calculate_cached_counts:<module>",
+      "kind": "django",
+      "label": "netbox/utilities/management/commands/calculate_cached_counts.py (loaded by Django)",
+      "file": "netbox/utilities/management/commands/calculate_cached_counts.py",
+      "line": 1
+    },
+    {
+      "node": "utilities.management.commands.rebuild_ltree_paths:<module>",
+      "kind": "django",
+      "label": "netbox/utilities/management/commands/rebuild_ltree_paths.py (loaded by Django)",
+      "file": "netbox/utilities/management/commands/rebuild_ltree_paths.py",
+      "line": 1
+    },
+    {
+      "node": "utilities.templatetags:<module>",
+      "kind": "django",
+      "label": "netbox/utilities/templatetags/__init__.py (loaded by Django)",
+      "file": "netbox/utilities/templatetags/__init__.py",
+      "line": 1
+    },
+    {
+      "node": "utilities.templatetags.builtins:<module>",
+      "kind": "django",
+      "label": "netbox/utilities/templatetags/builtins/__init__.py (loaded by Django)",
+      "file": "netbox/utilities/templatetags/builtins/__init__.py",
+      "line": 1
+    },
+    {
+      "node": "utilities.templatetags.builtins.filters:<module>",
+      "kind": "app",
+      "label": "netbox/utilities/templatetags/builtins/filters.py (registers hooks)",
+      "file": "netbox/utilities/templatetags/builtins/filters.py",
+      "line": 1
+    },
+    {
+      "node": "utilities.templatetags.builtins.filters:linkify",
+      "kind": "hook",
+      "label": "@register.filter",
+      "file": "netbox/utilities/templatetags/builtins/filters.py",
+      "line": 47
+    },
+    {
+      "node": "utilities.templatetags.builtins.filters:bettertitle",
+      "kind": "hook",
+      "label": "@register.filter",
+      "file": "netbox/utilities/templatetags/builtins/filters.py",
+      "line": 67
+    },
+    {
+      "node": "utilities.templatetags.builtins.filters:fgcolor",
+      "kind": "hook",
+      "label": "@register.filter",
+      "file": "netbox/utilities/templatetags/builtins/filters.py",
+      "line": 76
+    },
+    {
+      "node": "utilities.templatetags.builtins.filters:getattr_",
+      "kind": "hook",
+      "label": "@register.filter",
+      "file": "netbox/utilities/templatetags/builtins/filters.py",
+      "line": 93
+    },
+    {
+      "node": "utilities.templatetags.builtins.filters:meta",
+      "kind": "hook",
+      "label": "@register.filter",
+      "file": "netbox/utilities/templatetags/builtins/filters.py",
+      "line": 101
+    },
+    {
+      "node": "utilities.templatetags.builtins.filters:placeholder",
+      "kind": "hook",
+      "label": "@register.filter",
+      "file": "netbox/utilities/templatetags/builtins/filters.py",
+      "line": 114
+    },
+    {
+      "node": "utilities.templatetags.builtins.filters:split",
+      "kind": "hook",
+      "label": "@register.filter",
+      "file": "netbox/utilities/templatetags/builtins/filters.py",
+      "line": 125
+    },
+    {
+      "node": "utilities.templatetags.builtins.filters:tzoffset",
+      "kind": "hook",
+      "label": "@register.filter",
+      "file": "netbox/utilities/templatetags/builtins/filters.py",
+      "line": 137
+    },
+    {
+      "node": "utilities.templatetags.builtins.filters:content_type",
+      "kind": "hook",
+      "label": "@register.filter",
+      "file": "netbox/utilities/templatetags/builtins/filters.py",
+      "line": 149
+    },
+    {
+      "node": "utilities.templatetags.builtins.filters:content_type_id",
+      "kind": "hook",
+      "label": "@register.filter",
+      "file": "netbox/utilities/templatetags/builtins/filters.py",
+      "line": 157
+    },
+    {
+      "node": "utilities.templatetags.builtins.filters:render_markdown",
+      "kind": "hook",
+      "label": "@register.filter",
+      "file": "netbox/utilities/templatetags/builtins/filters.py",
+      "line": 172
+    },
+    {
+      "node": "utilities.templatetags.builtins.filters:render_json",
+      "kind": "hook",
+      "label": "@register.filter",
+      "file": "netbox/utilities/templatetags/builtins/filters.py",
+      "line": 202
+    },
+    {
+      "node": "utilities.templatetags.builtins.filters:render_yaml",
+      "kind": "hook",
+      "label": "@register.filter",
+      "file": "netbox/utilities/templatetags/builtins/filters.py",
+      "line": 212
+    },
+    {
+      "node": "utilities.templatetags.builtins.filters:isodate",
+      "kind": "hook",
+      "label": "@register.filter",
+      "file": "netbox/utilities/templatetags/builtins/filters.py",
+      "line": 226
+    },
+    {
+      "node": "utilities.templatetags.builtins.filters:isotime",
+      "kind": "hook",
+      "label": "@register.filter",
+      "file": "netbox/utilities/templatetags/builtins/filters.py",
+      "line": 238
+    },
+    {
+      "node": "utilities.templatetags.builtins.filters:isodatetime",
+      "kind": "hook",
+      "label": "@register.filter",
+      "file": "netbox/utilities/templatetags/builtins/filters.py",
+      "line": 248
+    },
+    {
+      "node": "utilities.templatetags.builtins.filters:truncate_middle",
+      "kind": "hook",
+      "label": "@register.filter",
+      "file": "netbox/utilities/templatetags/builtins/filters.py",
+      "line": 257
+    },
+    {
+      "node": "utilities.templatetags.builtins.tags:<module>",
+      "kind": "app",
+      "label": "netbox/utilities/templatetags/builtins/tags.py (registers hooks)",
+      "file": "netbox/utilities/templatetags/builtins/tags.py",
+      "line": 1
+    },
+    {
+      "node": "utilities.templatetags.builtins.tags:tag",
+      "kind": "hook",
+      "label": "@register.inclusion_tag",
+      "file": "netbox/utilities/templatetags/builtins/tags.py",
+      "line": 35
+    },
+    {
+      "node": "utilities.templatetags.builtins.tags:customfield_value",
+      "kind": "hook",
+      "label": "@register.inclusion_tag",
+      "file": "netbox/utilities/templatetags/builtins/tags.py",
+      "line": 50
+    },
+    {
+      "node": "utilities.templatetags.builtins.tags:badge",
+      "kind": "hook",
+      "label": "@register.inclusion_tag",
+      "file": "netbox/utilities/templatetags/builtins/tags.py",
+      "line": 87
+    },
+    {
+      "node": "utilities.templatetags.builtins.tags:checkmark",
+      "kind": "hook",
+      "label": "@register.inclusion_tag",
+      "file": "netbox/utilities/templatetags/builtins/tags.py",
+      "line": 108
+    },
+    {
+      "node": "utilities.templatetags.builtins.tags:copy_content",
+      "kind": "hook",
+      "label": "@register.inclusion_tag",
+      "file": "netbox/utilities/templatetags/builtins/tags.py",
+      "line": 127
+    },
+    {
+      "node": "utilities.templatetags.builtins.tags:htmx_table",
+      "kind": "hook",
+      "label": "@register.inclusion_tag",
+      "file": "netbox/utilities/templatetags/builtins/tags.py",
+      "line": 139
+    },
+    {
+      "node": "utilities.templatetags.builtins.tags:formaction",
+      "kind": "hook",
+      "label": "@register.simple_tag",
+      "file": "netbox/utilities/templatetags/builtins/tags.py",
+      "line": 157
+    },
+    {
+      "node": "utilities.templatetags.builtins.tags:static_with_params",
+      "kind": "hook",
+      "label": "@register.simple_tag",
+      "file": "netbox/utilities/templatetags/builtins/tags.py",
+      "line": 166
+    },
+    {
+      "node": "utilities.templatetags.builtins.tags:render",
+      "kind": "hook",
+      "label": "@register.simple_tag",
+      "file": "netbox/utilities/templatetags/builtins/tags.py",
+      "line": 232
+    },
+    {
+      "node": "utilities.templatetags.builtins.tags:render_breadcrumbs",
+      "kind": "hook",
+      "label": "@register.simple_tag",
+      "file": "netbox/utilities/templatetags/builtins/tags.py",
+      "line": 240
+    },
+    {
+      "node": "utilities.templatetags.buttons:<module>",
+      "kind": "app",
+      "label": "netbox/utilities/templatetags/buttons.py (registers hooks)",
+      "file": "netbox/utilities/templatetags/buttons.py",
+      "line": 1
+    },
+    {
+      "node": "utilities.templatetags.buttons:action_buttons",
+      "kind": "hook",
+      "label": "@register.simple_tag",
+      "file": "netbox/utilities/templatetags/buttons.py",
+      "line": 32
+    },
+    {
+      "node": "utilities.templatetags.buttons:bookmark_button",
+      "kind": "hook",
+      "label": "@register.inclusion_tag",
+      "file": "netbox/utilities/templatetags/buttons.py",
+      "line": 41
+    },
+    {
+      "node": "utilities.templatetags.buttons:subscribe_button",
+      "kind": "hook",
+      "label": "@register.inclusion_tag",
+      "file": "netbox/utilities/templatetags/buttons.py",
+      "line": 72
+    },
+    {
+      "node": "utilities.templatetags.buttons:clone_button",
+      "kind": "hook",
+      "label": "@register.inclusion_tag",
+      "file": "netbox/utilities/templatetags/buttons.py",
+      "line": 112
+    },
+    {
+      "node": "utilities.templatetags.buttons:edit_button",
+      "kind": "hook",
+      "label": "@register.inclusion_tag",
+      "file": "netbox/utilities/templatetags/buttons.py",
+      "line": 130
+    },
+    {
+      "node": "utilities.templatetags.buttons:delete_button",
+      "kind": "hook",
+      "label": "@register.inclusion_tag",
+      "file": "netbox/utilities/templatetags/buttons.py",
+      "line": 141
+    },
+    {
+      "node": "utilities.templatetags.buttons:sync_button",
+      "kind": "hook",
+      "label": "@register.inclusion_tag",
+      "file": "netbox/utilities/templatetags/buttons.py",
+      "line": 152
+    },
+    {
+      "node": "utilities.templatetags.buttons:add_button",
+      "kind": "hook",
+      "label": "@register.inclusion_tag",
+      "file": "netbox/utilities/templatetags/buttons.py",
+      "line": 167
+    },
+    {
+      "node": "utilities.templatetags.buttons:import_button",
+      "kind": "hook",
+      "label": "@register.inclusion_tag",
+      "file": "netbox/utilities/templatetags/buttons.py",
+      "line": 182
+    },
+    {
+      "node": "utilities.templatetags.buttons:export_button",
+      "kind": "hook",
+      "label": "@register.inclusion_tag",
+      "file": "netbox/utilities/templatetags/buttons.py",
+      "line": 196
+    },
+    {
+      "node": "utilities.templatetags.buttons:bulk_edit_button",
+      "kind": "hook",
+      "label": "@register.inclusion_tag",
+      "file": "netbox/utilities/templatetags/buttons.py",
+      "line": 218
+    },
+    {
+      "node": "utilities.templatetags.buttons:bulk_delete_button",
+      "kind": "hook",
+      "label": "@register.inclusion_tag",
+      "file": "netbox/utilities/templatetags/buttons.py",
+      "line": 234
+    },
+    {
+      "node": "utilities.templatetags.form_helpers:<module>",
+      "kind": "app",
+      "label": "netbox/utilities/templatetags/form_helpers.py (registers hooks)",
+      "file": "netbox/utilities/templatetags/form_helpers.py",
+      "line": 1
+    },
+    {
+      "node": "utilities.templatetags.form_helpers:getfield",
+      "kind": "hook",
+      "label": "@register.filter",
+      "file": "netbox/utilities/templatetags/form_helpers.py",
+      "line": 41
+    },
+    {
+      "node": "utilities.templatetags.form_helpers:any_required",
+      "kind": "hook",
+      "label": "@register.filter",
+      "file": "netbox/utilities/templatetags/form_helpers.py",
+      "line": 52
+    },
+    {
+      "node": "utilities.templatetags.form_helpers:widget_type",
+      "kind": "hook",
+      "label": "@register.filter",
+      "file": "netbox/utilities/templatetags/form_helpers.py",
+      "line": 60
+    },
+    {
+      "node": "utilities.templatetags.form_helpers:render_field_with_aria",
+      "kind": "hook",
+      "label": "@register.simple_tag",
+      "file": "netbox/utilities/templatetags/form_helpers.py",
+      "line": 72
+    },
+    {
+      "node": "utilities.templatetags.form_helpers:render_fieldset",
+      "kind": "hook",
+      "label": "@register.inclusion_tag",
+      "file": "netbox/utilities/templatetags/form_helpers.py",
+      "line": 134
+    },
+    {
+      "node": "utilities.templatetags.form_helpers:render_field",
+      "kind": "hook",
+      "label": "@register.inclusion_tag",
+      "file": "netbox/utilities/templatetags/form_helpers.py",
+      "line": 214
+    },
+    {
+      "node": "utilities.templatetags.form_helpers:render_custom_fields",
+      "kind": "hook",
+      "label": "@register.inclusion_tag",
+      "file": "netbox/utilities/templatetags/form_helpers.py",
+      "line": 226
+    },
+    {
+      "node": "utilities.templatetags.form_helpers:render_form",
+      "kind": "hook",
+      "label": "@register.inclusion_tag",
+      "file": "netbox/utilities/templatetags/form_helpers.py",
+      "line": 236
+    },
+    {
+      "node": "utilities.templatetags.form_helpers:render_errors",
+      "kind": "hook",
+      "label": "@register.inclusion_tag",
+      "file": "netbox/utilities/templatetags/form_helpers.py",
+      "line": 246
+    },
+    {
+      "node": "utilities.templatetags.helpers:<module>",
+      "kind": "app",
+      "label": "netbox/utilities/templatetags/helpers.py (registers hooks)",
+      "file": "netbox/utilities/templatetags/helpers.py",
+      "line": 1
+    },
+    {
+      "node": "utilities.templatetags.helpers:viewname",
+      "kind": "hook",
+      "label": "@register.filter",
+      "file": "netbox/utilities/templatetags/helpers.py",
+      "line": 57
+    },
+    {
+      "node": "utilities.templatetags.helpers:validated_viewname",
+      "kind": "hook",
+      "label": "@register.filter",
+      "file": "netbox/utilities/templatetags/helpers.py",
+      "line": 65
+    },
+    {
+      "node": "utilities.templatetags.helpers:action_url",
+      "kind": "hook",
+      "label": "@register.tag",
+      "file": "netbox/utilities/templatetags/helpers.py",
+      "line": 133
+    },
+    {
+      "node": "utilities.templatetags.helpers:humanize_speed",
+      "kind": "hook",
+      "label": "@register.filter",
+      "file": "netbox/utilities/templatetags/helpers.py",
+      "line": 215
+    },
+    {
+      "node": "utilities.templatetags.helpers:humanize_disk_capacity",
+      "kind": "hook",
+      "label": "@register.filter",
+      "file": "netbox/utilities/templatetags/helpers.py",
+      "line": 277
+    },
+    {
+      "node": "utilities.templatetags.helpers:humanize_ram_capacity",
+      "kind": "hook",
+      "label": "@register.filter",
+      "file": "netbox/utilities/templatetags/helpers.py",
+      "line": 286
+    },
+    {
+      "node": "utilities.templatetags.helpers:divide",
+      "kind": "hook",
+      "label": "@register.filter",
+      "file": "netbox/utilities/templatetags/helpers.py",
+      "line": 295
+    },
+    {
+      "node": "utilities.templatetags.helpers:percentage",
+      "kind": "hook",
+      "label": "@register.filter",
+      "file": "netbox/utilities/templatetags/helpers.py",
+      "line": 305
+    },
+    {
+      "node": "utilities.templatetags.helpers:as_range",
+      "kind": "hook",
+      "label": "@register.filter",
+      "file": "netbox/utilities/templatetags/helpers.py",
+      "line": 316
+    },
+    {
+      "node": "utilities.templatetags.helpers:meters_to_feet",
+      "kind": "hook",
+      "label": "@register.filter",
+      "file": "netbox/utilities/templatetags/helpers.py",
+      "line": 328
+    },
+    {
+      "node": "utilities.templatetags.helpers:kg_to_pounds",
+      "kind": "hook",
+      "label": "@register.filter",
+      "file": "netbox/utilities/templatetags/helpers.py",
+      "line": 336
+    },
+    {
+      "node": "utilities.templatetags.helpers:display_weight",
+      "kind": "hook",
+      "label": "@register.simple_tag",
+      "file": "netbox/utilities/templatetags/helpers.py",
+      "line": 344
+    },
+    {
+      "node": "utilities.templatetags.helpers:display_distance",
+      "kind": "hook",
+      "label": "@register.simple_tag",
+      "file": "netbox/utilities/templatetags/helpers.py",
+      "line": 356
+    },
+    {
+      "node": "utilities.templatetags.helpers:display_diameter",
+      "kind": "hook",
+      "label": "@register.simple_tag",
+      "file": "netbox/utilities/templatetags/helpers.py",
+      "line": 368
+    },
+    {
+      "node": "utilities.templatetags.helpers:display_flow_rate",
+      "kind": "hook",
+      "label": "@register.simple_tag",
+      "file": "netbox/utilities/templatetags/helpers.py",
+      "line": 380
+    },
+    {
+      "node": "utilities.templatetags.helpers:startswith",
+      "kind": "hook",
+      "label": "@register.filter",
+      "file": "netbox/utilities/templatetags/helpers.py",
+      "line": 392
+    },
+    {
+      "node": "utilities.templatetags.helpers:get_key",
+      "kind": "hook",
+      "label": "@register.filter",
+      "file": "netbox/utilities/templatetags/helpers.py",
+      "line": 402
+    },
+    {
+      "node": "utilities.templatetags.helpers:get_item",
+      "kind": "hook",
+      "label": "@register.filter",
+      "file": "netbox/utilities/templatetags/helpers.py",
+      "line": 412
+    },
+    {
+      "node": "utilities.templatetags.helpers:status_from_tag",
+      "kind": "hook",
+      "label": "@register.filter",
+      "file": "netbox/utilities/templatetags/helpers.py",
+      "line": 421
+    },
+    {
+      "node": "utilities.templatetags.helpers:icon_from_status",
+      "kind": "hook",
+      "label": "@register.filter",
+      "file": "netbox/utilities/templatetags/helpers.py",
+      "line": 437
+    },
+    {
+      "node": "utilities.templatetags.helpers:utilization_graph",
+      "kind": "hook",
+      "label": "@register.inclusion_tag",
+      "file": "netbox/utilities/templatetags/helpers.py",
+      "line": 455
+    },
+    {
+      "node": "utilities.templatetags.helpers:table_config_form",
+      "kind": "hook",
+      "label": "@register.inclusion_tag",
+      "file": "netbox/utilities/templatetags/helpers.py",
+      "line": 476
+    },
+    {
+      "node": "utilities.templatetags.helpers:applied_filters",
+      "kind": "hook",
+      "label": "@register.inclusion_tag",
+      "file": "netbox/utilities/templatetags/helpers.py",
+      "line": 484
+    },
+    {
+      "node": "utilities.templatetags.navigation:<module>",
+      "kind": "app",
+      "label": "netbox/utilities/templatetags/navigation.py (registers hooks)",
+      "file": "netbox/utilities/templatetags/navigation.py",
+      "line": 1
+    },
+    {
+      "node": "utilities.templatetags.navigation:nav",
+      "kind": "hook",
+      "label": "@register.inclusion_tag",
+      "file": "netbox/utilities/templatetags/navigation.py",
+      "line": 14
+    },
+    {
+      "node": "utilities.templatetags.perms:<module>",
+      "kind": "app",
+      "label": "netbox/utilities/templatetags/perms.py (registers hooks)",
+      "file": "netbox/utilities/templatetags/perms.py",
+      "line": 1
+    },
+    {
+      "node": "utilities.templatetags.perms:can_view",
+      "kind": "hook",
+      "label": "@register.filter",
+      "file": "netbox/utilities/templatetags/perms.py",
+      "line": 23
+    },
+    {
+      "node": "utilities.templatetags.perms:can_add",
+      "kind": "hook",
+      "label": "@register.filter",
+      "file": "netbox/utilities/templatetags/perms.py",
+      "line": 28
+    },
+    {
+      "node": "utilities.templatetags.perms:can_change",
+      "kind": "hook",
+      "label": "@register.filter",
+      "file": "netbox/utilities/templatetags/perms.py",
+      "line": 34
+    },
+    {
+      "node": "utilities.templatetags.perms:can_delete",
+      "kind": "hook",
+      "label": "@register.filter",
+      "file": "netbox/utilities/templatetags/perms.py",
+      "line": 39
+    },
+    {
+      "node": "utilities.templatetags.perms:can_sync",
+      "kind": "hook",
+      "label": "@register.filter",
+      "file": "netbox/utilities/templatetags/perms.py",
+      "line": 44
+    },
+    {
+      "node": "utilities.templatetags.perms:can_run",
+      "kind": "hook",
+      "label": "@register.filter",
+      "file": "netbox/utilities/templatetags/perms.py",
+      "line": 49
+    },
+    {
+      "node": "utilities.templatetags.plugins:<module>",
+      "kind": "app",
+      "label": "netbox/utilities/templatetags/plugins.py (registers hooks)",
+      "file": "netbox/utilities/templatetags/plugins.py",
+      "line": 1
+    },
+    {
+      "node": "utilities.templatetags.plugins:plugin_head",
+      "kind": "hook",
+      "label": "@register.simple_tag",
+      "file": "netbox/utilities/templatetags/plugins.py",
+      "line": 53
+    },
+    {
+      "node": "utilities.templatetags.plugins:plugin_navbar",
+      "kind": "hook",
+      "label": "@register.simple_tag",
+      "file": "netbox/utilities/templatetags/plugins.py",
+      "line": 61
+    },
+    {
+      "node": "utilities.templatetags.plugins:plugin_list_buttons",
+      "kind": "hook",
+      "label": "@register.simple_tag",
+      "file": "netbox/utilities/templatetags/plugins.py",
+      "line": 69
+    },
+    {
+      "node": "utilities.templatetags.plugins:plugin_buttons",
+      "kind": "hook",
+      "label": "@register.simple_tag",
+      "file": "netbox/utilities/templatetags/plugins.py",
+      "line": 77
+    },
+    {
+      "node": "utilities.templatetags.plugins:plugin_alerts",
+      "kind": "hook",
+      "label": "@register.simple_tag",
+      "file": "netbox/utilities/templatetags/plugins.py",
+      "line": 85
+    },
+    {
+      "node": "utilities.templatetags.plugins:plugin_left_page",
+      "kind": "hook",
+      "label": "@register.simple_tag",
+      "file": "netbox/utilities/templatetags/plugins.py",
+      "line": 93
+    },
+    {
+      "node": "utilities.templatetags.plugins:plugin_right_page",
+      "kind": "hook",
+      "label": "@register.simple_tag",
+      "file": "netbox/utilities/templatetags/plugins.py",
+      "line": 101
+    },
+    {
+      "node": "utilities.templatetags.plugins:plugin_full_width_page",
+      "kind": "hook",
+      "label": "@register.simple_tag",
+      "file": "netbox/utilities/templatetags/plugins.py",
+      "line": 109
+    },
+    {
+      "node": "utilities.templatetags.tabs:<module>",
+      "kind": "app",
+      "label": "netbox/utilities/templatetags/tabs.py (registers hooks)",
+      "file": "netbox/utilities/templatetags/tabs.py",
+      "line": 1
+    },
+    {
+      "node": "utilities.templatetags.tabs:model_view_tabs",
+      "kind": "hook",
+      "label": "@register.inclusion_tag",
+      "file": "netbox/utilities/templatetags/tabs.py",
+      "line": 20
+    },
+    {
+      "node": "utilities.urls:<module>",
+      "kind": "django",
+      "label": "netbox/utilities/urls.py (loaded by Django)",
+      "file": "netbox/utilities/urls.py",
+      "line": 1
+    },
+    {
+      "node": "verify_dependencies:<module>",
+      "kind": "script",
+      "label": "scripts/verify_dependencies.py (run as script)",
+      "file": "scripts/verify_dependencies.py",
+      "line": 1
+    },
+    {
+      "node": "verify_dependencies:<main>",
+      "kind": "main",
+      "label": "scripts/verify_dependencies.py: if __name__ == '__main__'",
+      "file": "scripts/verify_dependencies.py",
+      "line": 78
+    },
+    {
+      "node": "verify_release_tag:<module>",
+      "kind": "script",
+      "label": "scripts/verify_release_tag.py (run as script)",
+      "file": "scripts/verify_release_tag.py",
+      "line": 1
+    },
+    {
+      "node": "verify_release_tag:<main>",
+      "kind": "main",
+      "label": "scripts/verify_release_tag.py: if __name__ == '__main__'",
+      "file": "scripts/verify_release_tag.py",
+      "line": 44
+    },
+    {
+      "node": "verify_sdist_contents:<module>",
+      "kind": "script",
+      "label": "scripts/verify_sdist_contents.py (run as script)",
+      "file": "scripts/verify_sdist_contents.py",
+      "line": 1
+    },
+    {
+      "node": "verify_sdist_contents:<main>",
+      "kind": "main",
+      "label": "scripts/verify_sdist_contents.py: if __name__ == '__main__'",
+      "file": "scripts/verify_sdist_contents.py",
+      "line": 85
+    },
+    {
+      "node": "verify_wheel_contents:<module>",
+      "kind": "script",
+      "label": "scripts/verify_wheel_contents.py (run as script)",
+      "file": "scripts/verify_wheel_contents.py",
+      "line": 1
+    },
+    {
+      "node": "verify_wheel_contents:<main>",
+      "kind": "main",
+      "label": "scripts/verify_wheel_contents.py: if __name__ == '__main__'",
+      "file": "scripts/verify_wheel_contents.py",
+      "line": 124
+    },
+    {
+      "node": "verify_wheel_metadata:<module>",
+      "kind": "script",
+      "label": "scripts/verify_wheel_metadata.py (run as script)",
+      "file": "scripts/verify_wheel_metadata.py",
+      "line": 1
+    },
+    {
+      "node": "verify_wheel_metadata:<main>",
+      "kind": "main",
+      "label": "scripts/verify_wheel_metadata.py: if __name__ == '__main__'",
+      "file": "scripts/verify_wheel_metadata.py",
+      "line": 190
+    },
+    {
+      "node": "virtualization.api.urls:<module>",
+      "kind": "django",
+      "label": "netbox/virtualization/api/urls.py (loaded by Django)",
+      "file": "netbox/virtualization/api/urls.py",
+      "line": 1
+    },
+    {
+      "node": "virtualization.apps:<module>",
+      "kind": "django",
+      "label": "netbox/virtualization/apps.py (loaded by Django)",
+      "file": "netbox/virtualization/apps.py",
+      "line": 1
+    },
+    {
+      "node": "virtualization.migrations:<module>",
+      "kind": "django",
+      "label": "netbox/virtualization/migrations/__init__.py (loaded by Django)",
+      "file": "netbox/virtualization/migrations/__init__.py",
+      "line": 1
+    },
+    {
+      "node": "virtualization.migrations.0001_squashed_0022:<module>",
+      "kind": "django",
+      "label": "netbox/virtualization/migrations/0001_squashed_0022.py (loaded by Django)",
+      "file": "netbox/virtualization/migrations/0001_squashed_0022.py",
+      "line": 1
+    },
+    {
+      "node": "virtualization.migrations.0023_squashed_0036:<module>",
+      "kind": "django",
+      "label": "netbox/virtualization/migrations/0023_squashed_0036.py (loaded by Django)",
+      "file": "netbox/virtualization/migrations/0023_squashed_0036.py",
+      "line": 1
+    },
+    {
+      "node": "virtualization.migrations.0037_protect_child_interfaces:<module>",
+      "kind": "django",
+      "label": "netbox/virtualization/migrations/0037_protect_child_interfaces.py (loaded by Django)",
+      "file": "netbox/virtualization/migrations/0037_protect_child_interfaces.py",
+      "line": 1
+    },
+    {
+      "node": "virtualization.migrations.0038_virtualdisk:<module>",
+      "kind": "django",
+      "label": "netbox/virtualization/migrations/0038_virtualdisk.py (loaded by Django)",
+      "file": "netbox/virtualization/migrations/0038_virtualdisk.py",
+      "line": 1
+    },
+    {
+      "node": "virtualization.migrations.0039_virtualmachine_serial_number:<module>",
+      "kind": "django",
+      "label": "netbox/virtualization/migrations/0039_virtualmachine_serial_number.py (loaded by Django)",
+      "file": "netbox/virtualization/migrations/0039_virtualmachine_serial_number.py",
+      "line": 1
+    },
+    {
+      "node": "virtualization.migrations.0040_convert_disk_size:<module>",
+      "kind": "django",
+      "label": "netbox/virtualization/migrations/0040_convert_disk_size.py (loaded by Django)",
+      "file": "netbox/virtualization/migrations/0040_convert_disk_size.py",
+      "line": 1
+    },
+    {
+      "node": "virtualization.migrations.0041_charfield_null_choices:<module>",
+      "kind": "django",
+      "label": "netbox/virtualization/migrations/0041_charfield_null_choices.py (loaded by Django)",
+      "file": "netbox/virtualization/migrations/0041_charfield_null_choices.py",
+      "line": 1
+    },
+    {
+      "node": "virtualization.migrations.0042_vminterface_vlan_translation_policy:<module>",
+      "kind": "django",
+      "label": "netbox/virtualization/migrations/0042_vminterface_vlan_translation_policy.py (loaded by Django)",
+      "file": "netbox/virtualization/migrations/0042_vminterface_vlan_translation_policy.py",
+      "line": 1
+    },
+    {
+      "node": "virtualization.migrations.0043_qinq_svlan:<module>",
+      "kind": "django",
+      "label": "netbox/virtualization/migrations/0043_qinq_svlan.py (loaded by Django)",
+      "file": "netbox/virtualization/migrations/0043_qinq_svlan.py",
+      "line": 1
+    },
+    {
+      "node": "virtualization.migrations.0044_cluster_scope:<module>",
+      "kind": "django",
+      "label": "netbox/virtualization/migrations/0044_cluster_scope.py (loaded by Django)",
+      "file": "netbox/virtualization/migrations/0044_cluster_scope.py",
+      "line": 1
+    },
+    {
+      "node": "virtualization.migrations.0045_clusters_cached_relations:<module>",
+      "kind": "django",
+      "label": "netbox/virtualization/migrations/0045_clusters_cached_relations.py (loaded by Django)",
+      "file": "netbox/virtualization/migrations/0045_clusters_cached_relations.py",
+      "line": 1
+    },
+    {
+      "node": "virtualization.migrations.0046_alter_cluster__location_alter_cluster__region_and_more:<module>",
+      "kind": "django",
+      "label": "netbox/virtualization/migrations/0046_alter_cluster__location_alter_cluster__region_and_more.py (loaded by Django)",
+      "file": "netbox/virtualization/migrations/0046_alter_cluster__location_alter_cluster__region_and_more.py",
+      "line": 1
+    },
+    {
+      "node": "virtualization.migrations.0047_natural_ordering:<module>",
+      "kind": "django",
+      "label": "netbox/virtualization/migrations/0047_natural_ordering.py (loaded by Django)",
+      "file": "netbox/virtualization/migrations/0047_natural_ordering.py",
+      "line": 1
+    },
+    {
+      "node": "virtualization.migrations.0048_populate_mac_addresses:<module>",
+      "kind": "django",
+      "label": "netbox/virtualization/migrations/0048_populate_mac_addresses.py (loaded by Django)",
+      "file": "netbox/virtualization/migrations/0048_populate_mac_addresses.py",
+      "line": 1
+    },
+    {
+      "node": "virtualization.migrations.0049_owner:<module>",
+      "kind": "django",
+      "label": "netbox/virtualization/migrations/0049_owner.py (loaded by Django)",
+      "file": "netbox/virtualization/migrations/0049_owner.py",
+      "line": 1
+    },
+    {
+      "node": "virtualization.migrations.0050_virtualmachine_start_on_boot:<module>",
+      "kind": "django",
+      "label": "netbox/virtualization/migrations/0050_virtualmachine_start_on_boot.py (loaded by Django)",
+      "file": "netbox/virtualization/migrations/0050_virtualmachine_start_on_boot.py",
+      "line": 1
+    },
+    {
+      "node": "virtualization.migrations.0051_add_comments_to_organizationalmodel:<module>",
+      "kind": "django",
+      "label": "netbox/virtualization/migrations/0051_add_comments_to_organizationalmodel.py (loaded by Django)",
+      "file": "netbox/virtualization/migrations/0051_add_comments_to_organizationalmodel.py",
+      "line": 1
+    },
+    {
+      "node": "virtualization.migrations.0052_gfk_indexes:<module>",
+      "kind": "django",
+      "label": "netbox/virtualization/migrations/0052_gfk_indexes.py (loaded by Django)",
+      "file": "netbox/virtualization/migrations/0052_gfk_indexes.py",
+      "line": 1
+    },
+    {
+      "node": "virtualization.migrations.0053_virtualmachine_standalone_device_assignment:<module>",
+      "kind": "django",
+      "label": "netbox/virtualization/migrations/0053_virtualmachine_standalone_device_assignment.py (loaded by Django)",
+      "file": "netbox/virtualization/migrations/0053_virtualmachine_standalone_device_assignment.py",
+      "line": 1
+    },
+    {
+      "node": "virtualization.migrations.0054_virtualmachinetype:<module>",
+      "kind": "django",
+      "label": "netbox/virtualization/migrations/0054_virtualmachinetype.py (loaded by Django)",
+      "file": "netbox/virtualization/migrations/0054_virtualmachinetype.py",
+      "line": 1
+    },
+    {
+      "node": "virtualization.migrations.0055_default_ordering_indexes:<module>",
+      "kind": "django",
+      "label": "netbox/virtualization/migrations/0055_default_ordering_indexes.py (loaded by Django)",
+      "file": "netbox/virtualization/migrations/0055_default_ordering_indexes.py",
+      "line": 1
+    },
+    {
+      "node": "virtualization.migrations.0056_virtualmachine_render_config_permission:<module>",
+      "kind": "django",
+      "label": "netbox/virtualization/migrations/0056_virtualmachine_render_config_permission.py (loaded by Django)",
+      "file": "netbox/virtualization/migrations/0056_virtualmachine_render_config_permission.py",
+      "line": 1
+    },
+    {
+      "node": "virtualization.migrations.0057_alter_cluster__region_alter_cluster__site_group:<module>",
+      "kind": "django",
+      "label": "netbox/virtualization/migrations/0057_alter_cluster__region_alter_cluster__site_group.py (loaded by Django)",
+      "file": "netbox/virtualization/migrations/0057_alter_cluster__region_alter_cluster__site_group.py",
+      "line": 1
+    },
+    {
+      "node": "virtualization.migrations.0058_denormalization_triggers:<module>",
+      "kind": "django",
+      "label": "netbox/virtualization/migrations/0058_denormalization_triggers.py (loaded by Django)",
+      "file": "netbox/virtualization/migrations/0058_denormalization_triggers.py",
+      "line": 1
+    },
+    {
+      "node": "virtualization.migrations.0059_virtualmachine__config_context_data:<module>",
+      "kind": "django",
+      "label": "netbox/virtualization/migrations/0059_virtualmachine__config_context_data.py (loaded by Django)",
+      "file": "netbox/virtualization/migrations/0059_virtualmachine__config_context_data.py",
+      "line": 1
+    },
+    {
+      "node": "virtualization.migrations.0060_consolidate_unique_constraints:<module>",
+      "kind": "django",
+      "label": "netbox/virtualization/migrations/0060_consolidate_unique_constraints.py (loaded by Django)",
+      "file": "netbox/virtualization/migrations/0060_consolidate_unique_constraints.py",
+      "line": 1
+    },
+    {
+      "node": "virtualization.migrations.0061_default_ordering_tiebreakers:<module>",
+      "kind": "django",
+      "label": "netbox/virtualization/migrations/0061_default_ordering_tiebreakers.py (loaded by Django)",
+      "file": "netbox/virtualization/migrations/0061_default_ordering_tiebreakers.py",
+      "line": 1
+    },
+    {
+      "node": "virtualization.models:<module>",
+      "kind": "django",
+      "label": "netbox/virtualization/models/__init__.py (loaded by Django)",
+      "file": "netbox/virtualization/models/__init__.py",
+      "line": 1
+    },
+    {
+      "node": "virtualization.signals:<module>",
+      "kind": "app",
+      "label": "netbox/virtualization/signals.py (registers hooks)",
+      "file": "netbox/virtualization/signals.py",
+      "line": 1
+    },
+    {
+      "node": "virtualization.signals:update_virtualmachine_disk",
+      "kind": "hook",
+      "label": "@receiver",
+      "file": "netbox/virtualization/signals.py",
+      "line": 11
+    },
+    {
+      "node": "virtualization.signals:update_virtualmachine_site",
+      "kind": "hook",
+      "label": "@receiver",
+      "file": "netbox/virtualization/signals.py",
+      "line": 22
+    },
+    {
+      "node": "virtualization.urls:<module>",
+      "kind": "django",
+      "label": "netbox/virtualization/urls.py (loaded by Django)",
+      "file": "netbox/virtualization/urls.py",
+      "line": 1
+    },
+    {
+      "node": "vpn.api.urls:<module>",
+      "kind": "django",
+      "label": "netbox/vpn/api/urls.py (loaded by Django)",
+      "file": "netbox/vpn/api/urls.py",
+      "line": 1
+    },
+    {
+      "node": "vpn.apps:<module>",
+      "kind": "django",
+      "label": "netbox/vpn/apps.py (loaded by Django)",
+      "file": "netbox/vpn/apps.py",
+      "line": 1
+    },
+    {
+      "node": "vpn.migrations:<module>",
+      "kind": "django",
+      "label": "netbox/vpn/migrations/__init__.py (loaded by Django)",
+      "file": "netbox/vpn/migrations/__init__.py",
+      "line": 1
+    },
+    {
+      "node": "vpn.migrations.0001_initial:<module>",
+      "kind": "django",
+      "label": "netbox/vpn/migrations/0001_initial.py (loaded by Django)",
+      "file": "netbox/vpn/migrations/0001_initial.py",
+      "line": 1
+    },
+    {
+      "node": "vpn.migrations.0002_move_l2vpn:<module>",
+      "kind": "django",
+      "label": "netbox/vpn/migrations/0002_move_l2vpn.py (loaded by Django)",
+      "file": "netbox/vpn/migrations/0002_move_l2vpn.py",
+      "line": 1
+    },
+    {
+      "node": "vpn.migrations.0003_ipaddress_multiple_tunnel_terminations:<module>",
+      "kind": "django",
+      "label": "netbox/vpn/migrations/0003_ipaddress_multiple_tunnel_terminations.py (loaded by Django)",
+      "file": "netbox/vpn/migrations/0003_ipaddress_multiple_tunnel_terminations.py",
+      "line": 1
+    },
+    {
+      "node": "vpn.migrations.0004_alter_ikepolicy_mode:<module>",
+      "kind": "django",
+      "label": "netbox/vpn/migrations/0004_alter_ikepolicy_mode.py (loaded by Django)",
+      "file": "netbox/vpn/migrations/0004_alter_ikepolicy_mode.py",
+      "line": 1
+    },
+    {
+      "node": "vpn.migrations.0005_rename_indexes:<module>",
+      "kind": "django",
+      "label": "netbox/vpn/migrations/0005_rename_indexes.py (loaded by Django)",
+      "file": "netbox/vpn/migrations/0005_rename_indexes.py",
+      "line": 1
+    },
+    {
+      "node": "vpn.migrations.0006_charfield_null_choices:<module>",
+      "kind": "django",
+      "label": "netbox/vpn/migrations/0006_charfield_null_choices.py (loaded by Django)",
+      "file": "netbox/vpn/migrations/0006_charfield_null_choices.py",
+      "line": 1
+    },
+    {
+      "node": "vpn.migrations.0007_natural_ordering:<module>",
+      "kind": "django",
+      "label": "netbox/vpn/migrations/0007_natural_ordering.py (loaded by Django)",
+      "file": "netbox/vpn/migrations/0007_natural_ordering.py",
+      "line": 1
+    },
+    {
+      "node": "vpn.migrations.0008_add_l2vpn_status:<module>",
+      "kind": "django",
+      "label": "netbox/vpn/migrations/0008_add_l2vpn_status.py (loaded by Django)",
+      "file": "netbox/vpn/migrations/0008_add_l2vpn_status.py",
+      "line": 1
+    },
+    {
+      "node": "vpn.migrations.0009_remove_redundant_indexes:<module>",
+      "kind": "django",
+      "label": "netbox/vpn/migrations/0009_remove_redundant_indexes.py (loaded by Django)",
+      "file": "netbox/vpn/migrations/0009_remove_redundant_indexes.py",
+      "line": 1
+    },
+    {
+      "node": "vpn.migrations.0010_owner:<module>",
+      "kind": "django",
+      "label": "netbox/vpn/migrations/0010_owner.py (loaded by Django)",
+      "file": "netbox/vpn/migrations/0010_owner.py",
+      "line": 1
+    },
+    {
+      "node": "vpn.migrations.0011_add_comments_to_organizationalmodel:<module>",
+      "kind": "django",
+      "label": "netbox/vpn/migrations/0011_add_comments_to_organizationalmodel.py (loaded by Django)",
+      "file": "netbox/vpn/migrations/0011_add_comments_to_organizationalmodel.py",
+      "line": 1
+    },
+    {
+      "node": "vpn.migrations.0012_default_ordering_indexes:<module>",
+      "kind": "django",
+      "label": "netbox/vpn/migrations/0012_default_ordering_indexes.py (loaded by Django)",
+      "file": "netbox/vpn/migrations/0012_default_ordering_indexes.py",
+      "line": 1
+    },
+    {
+      "node": "vpn.migrations.0013_consolidate_unique_constraints:<module>",
+      "kind": "django",
+      "label": "netbox/vpn/migrations/0013_consolidate_unique_constraints.py (loaded by Django)",
+      "file": "netbox/vpn/migrations/0013_consolidate_unique_constraints.py",
+      "line": 1
+    },
+    {
+      "node": "vpn.migrations.0014_default_ordering_tiebreakers:<module>",
+      "kind": "django",
+      "label": "netbox/vpn/migrations/0014_default_ordering_tiebreakers.py (loaded by Django)",
+      "file": "netbox/vpn/migrations/0014_default_ordering_tiebreakers.py",
+      "line": 1
+    },
+    {
+      "node": "vpn.models:<module>",
+      "kind": "django",
+      "label": "netbox/vpn/models/__init__.py (loaded by Django)",
+      "file": "netbox/vpn/models/__init__.py",
+      "line": 1
+    },
+    {
+      "node": "vpn.urls:<module>",
+      "kind": "django",
+      "label": "netbox/vpn/urls.py (loaded by Django)",
+      "file": "netbox/vpn/urls.py",
+      "line": 1
+    },
+    {
+      "node": "wireless.api.urls:<module>",
+      "kind": "django",
+      "label": "netbox/wireless/api/urls.py (loaded by Django)",
+      "file": "netbox/wireless/api/urls.py",
+      "line": 1
+    },
+    {
+      "node": "wireless.apps:<module>",
+      "kind": "django",
+      "label": "netbox/wireless/apps.py (loaded by Django)",
+      "file": "netbox/wireless/apps.py",
+      "line": 1
+    },
+    {
+      "node": "wireless.migrations:<module>",
+      "kind": "django",
+      "label": "netbox/wireless/migrations/__init__.py (loaded by Django)",
+      "file": "netbox/wireless/migrations/__init__.py",
+      "line": 1
+    },
+    {
+      "node": "wireless.migrations.0001_squashed_0008:<module>",
+      "kind": "django",
+      "label": "netbox/wireless/migrations/0001_squashed_0008.py (loaded by Django)",
+      "file": "netbox/wireless/migrations/0001_squashed_0008.py",
+      "line": 1
+    },
+    {
+      "node": "wireless.migrations.0009_wirelesslink_distance:<module>",
+      "kind": "django",
+      "label": "netbox/wireless/migrations/0009_wirelesslink_distance.py (loaded by Django)",
+      "file": "netbox/wireless/migrations/0009_wirelesslink_distance.py",
+      "line": 1
+    },
+    {
+      "node": "wireless.migrations.0010_charfield_null_choices:<module>",
+      "kind": "django",
+      "label": "netbox/wireless/migrations/0010_charfield_null_choices.py (loaded by Django)",
+      "file": "netbox/wireless/migrations/0010_charfield_null_choices.py",
+      "line": 1
+    },
+    {
+      "node": "wireless.migrations.0011_wirelesslan__location_wirelesslan__region_and_more:<module>",
+      "kind": "django",
+      "label": "netbox/wireless/migrations/0011_wirelesslan__location_wirelesslan__region_and_more.py (loaded by Django)",
+      "file": "netbox/wireless/migrations/0011_wirelesslan__location_wirelesslan__region_and_more.py",
+      "line": 1
+    },
+    {
+      "node": "wireless.migrations.0012_alter_wirelesslan__location_and_more:<module>",
+      "kind": "django",
+      "label": "netbox/wireless/migrations/0012_alter_wirelesslan__location_and_more.py (loaded by Django)",
+      "file": "netbox/wireless/migrations/0012_alter_wirelesslan__location_and_more.py",
+      "line": 1
+    },
+    {
+      "node": "wireless.migrations.0013_natural_ordering:<module>",
+      "kind": "django",
+      "label": "netbox/wireless/migrations/0013_natural_ordering.py (loaded by Django)",
+      "file": "netbox/wireless/migrations/0013_natural_ordering.py",
+      "line": 1
+    },
+    {
+      "node": "wireless.migrations.0014_wirelesslangroup_comments:<module>",
+      "kind": "django",
+      "label": "netbox/wireless/migrations/0014_wirelesslangroup_comments.py (loaded by Django)",
+      "file": "netbox/wireless/migrations/0014_wirelesslangroup_comments.py",
+      "line": 1
+    },
+    {
+      "node": "wireless.migrations.0015_extend_wireless_link_abs_distance_upper_limit:<module>",
+      "kind": "django",
+      "label": "netbox/wireless/migrations/0015_extend_wireless_link_abs_distance_upper_limit.py (loaded by Django)",
+      "file": "netbox/wireless/migrations/0015_extend_wireless_link_abs_distance_upper_limit.py",
+      "line": 1
+    },
+    {
+      "node": "wireless.migrations.0016_owner:<module>",
+      "kind": "django",
+      "label": "netbox/wireless/migrations/0016_owner.py (loaded by Django)",
+      "file": "netbox/wireless/migrations/0016_owner.py",
+      "line": 1
+    },
+    {
+      "node": "wireless.migrations.0017_gfk_indexes:<module>",
+      "kind": "django",
+      "label": "netbox/wireless/migrations/0017_gfk_indexes.py (loaded by Django)",
+      "file": "netbox/wireless/migrations/0017_gfk_indexes.py",
+      "line": 1
+    },
+    {
+      "node": "wireless.migrations.0018_add_mptt_tree_indexes:<module>",
+      "kind": "django",
+      "label": "netbox/wireless/migrations/0018_add_mptt_tree_indexes.py (loaded by Django)",
+      "file": "netbox/wireless/migrations/0018_add_mptt_tree_indexes.py",
+      "line": 1
+    },
+    {
+      "node": "wireless.migrations.0019_default_ordering_indexes:<module>",
+      "kind": "django",
+      "label": "netbox/wireless/migrations/0019_default_ordering_indexes.py (loaded by Django)",
+      "file": "netbox/wireless/migrations/0019_default_ordering_indexes.py",
+      "line": 1
+    },
+    {
+      "node": "wireless.migrations.0020_alter_wirelesslan__region_and_more:<module>",
+      "kind": "django",
+      "label": "netbox/wireless/migrations/0020_alter_wirelesslan__region_and_more.py (loaded by Django)",
+      "file": "netbox/wireless/migrations/0020_alter_wirelesslan__region_and_more.py",
+      "line": 1
+    },
+    {
+      "node": "wireless.migrations.0021_ltree_paths:<module>",
+      "kind": "django",
+      "label": "netbox/wireless/migrations/0021_ltree_paths.py (loaded by Django)",
+      "file": "netbox/wireless/migrations/0021_ltree_paths.py",
+      "line": 1
+    },
+    {
+      "node": "wireless.migrations.0022_denormalization_triggers:<module>",
+      "kind": "django",
+      "label": "netbox/wireless/migrations/0022_denormalization_triggers.py (loaded by Django)",
+      "file": "netbox/wireless/migrations/0022_denormalization_triggers.py",
+      "line": 1
+    },
+    {
+      "node": "wireless.migrations.0023_wirelesslangroup_drop_unique_constraint:<module>",
+      "kind": "django",
+      "label": "netbox/wireless/migrations/0023_wirelesslangroup_drop_unique_constraint.py (loaded by Django)",
+      "file": "netbox/wireless/migrations/0023_wirelesslangroup_drop_unique_constraint.py",
+      "line": 1
+    },
+    {
+      "node": "wireless.migrations.0024_fix_ltree_cascade_triggers:<module>",
+      "kind": "django",
+      "label": "netbox/wireless/migrations/0024_fix_ltree_cascade_triggers.py (loaded by Django)",
+      "file": "netbox/wireless/migrations/0024_fix_ltree_cascade_triggers.py",
+      "line": 1
+    },
+    {
+      "node": "wireless.models:<module>",
+      "kind": "django",
+      "label": "netbox/wireless/models.py (loaded by Django)",
+      "file": "netbox/wireless/models.py",
+      "line": 1
+    },
+    {
+      "node": "wireless.signals:<module>",
+      "kind": "app",
+      "label": "netbox/wireless/signals.py (registers hooks)",
+      "file": "netbox/wireless/signals.py",
+      "line": 1
+    },
+    {
+      "node": "wireless.signals:update_connected_interfaces",
+      "kind": "hook",
+      "label": "@receiver",
+      "file": "netbox/wireless/signals.py",
+      "line": 19
+    },
+    {
+      "node": "wireless.signals:nullify_connected_interfaces",
+      "kind": "hook",
+      "label": "@receiver",
+      "file": "netbox/wireless/signals.py",
+      "line": 55
+    },
+    {
+      "node": "wireless.urls:<module>",
+      "kind": "django",
+      "label": "netbox/wireless/urls.py (loaded by Django)",
+      "file": "netbox/wireless/urls.py",
+      "line": 1
+    },
+    {
+      "node": "netbox.cli:<module>",
+      "kind": "console_script",
+      "label": "netbox = netbox.cli:main",
+      "file": "netbox/netbox/cli.py",
+      "line": 1
+    },
+    {
+      "node": "netbox.cli:main",
+      "kind": "console_script",
+      "label": "netbox = netbox.cli:main",
+      "file": "netbox/netbox/cli.py",
+      "line": 62
+    }
+  ],
+  "test_entry_points": 6389,
+  "dependencies": [
+    {
+      "name": "asgiref",
+      "version": "3.14.0",
+      "direct": false,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "attrs",
+      "version": "26.1.0",
+      "direct": false,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "boto3",
+      "version": "1.45.2",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "botocore",
+        "jmespath",
+        "s3transfer"
+      ]
+    },
+    {
+      "name": "botocore",
+      "version": "1.45.2",
+      "direct": false,
+      "dev": false,
+      "requires": [
+        "jmespath",
+        "python-dateutil",
+        "urllib3"
+      ]
+    },
+    {
+      "name": "certifi",
+      "version": "2026.11.20",
+      "direct": false,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "cffi",
+      "version": "2.1.1",
+      "direct": false,
+      "dev": false,
+      "requires": [
+        "pycparser"
+      ]
+    },
+    {
+      "name": "charset-normalizer",
+      "version": "3.5.3",
+      "direct": false,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "click",
+      "version": "8.5.1",
+      "direct": false,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "colorama",
+      "version": "0.4.6",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "coverage",
+      "version": "7.16.0",
+      "direct": true,
+      "dev": true,
+      "requires": []
+    },
+    {
+      "name": "croniter",
+      "version": "8.0.0",
+      "direct": false,
+      "dev": false,
+      "requires": [
+        "python-dateutil"
+      ]
+    },
+    {
+      "name": "cross-web",
+      "version": "0.9.0",
+      "direct": false,
+      "dev": false,
+      "requires": [
+        "typing-extensions"
+      ]
+    },
+    {
+      "name": "cryptography",
+      "version": "51.0.1",
+      "direct": false,
+      "dev": false,
+      "requires": [
+        "cffi"
+      ]
+    },
+    {
+      "name": "debtcollector",
+      "version": "3.2.0",
+      "direct": false,
+      "dev": false,
+      "requires": [
+        "wrapt"
+      ]
+    },
+    {
+      "name": "defusedxml",
+      "version": "0.7.1",
+      "direct": false,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "django",
+      "version": "6.1.4",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "asgiref",
+        "sqlparse"
+      ]
+    },
+    {
+      "name": "django-auth-ldap",
+      "version": "5.4.0",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "django",
+        "python-ldap"
+      ]
+    },
+    {
+      "name": "django-cors-headers",
+      "version": "4.9.0",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "asgiref",
+        "django"
+      ]
+    },
+    {
+      "name": "django-debug-toolbar",
+      "version": "9.0.0",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "django",
+        "sqlparse"
+      ]
+    },
+    {
+      "name": "django-filter",
+      "version": "26.2",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "django"
+      ]
+    },
+    {
+      "name": "django-htmx",
+      "version": "1.29.0",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "asgiref",
+        "django"
+      ]
+    },
+    {
+      "name": "django-js-asset",
+      "version": "5.0.0",
+      "direct": false,
+      "dev": false,
+      "requires": [
+        "django"
+      ]
+    },
+    {
+      "name": "django-mptt",
+      "version": "0.18.0",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "django-js-asset"
+      ]
+    },
+    {
+      "name": "django-pgware",
+      "version": "1.0.0",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "django"
+      ]
+    },
+    {
+      "name": "django-prometheus",
+      "version": "2.4.0",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "prometheus-client"
+      ]
+    },
+    {
+      "name": "django-redis",
+      "version": "7.0.0",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "django",
+        "redis"
+      ]
+    },
+    {
+      "name": "django-rich",
+      "version": "2.2.0",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "django",
+        "rich"
+      ]
+    },
+    {
+      "name": "django-rq",
+      "version": "4.2.0",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "django",
+        "redis",
+        "rq"
+      ]
+    },
+    {
+      "name": "django-storage-swift",
+      "version": "1.4.0",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "python-keystoneclient",
+        "python-magic",
+        "python-swiftclient",
+        "six"
+      ]
+    },
+    {
+      "name": "django-storages",
+      "version": "1.14.6",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "django"
+      ]
+    },
+    {
+      "name": "django-tables2",
+      "version": "3.0.1",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "django"
+      ]
+    },
+    {
+      "name": "django-taggit",
+      "version": "7.0.0",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "django"
+      ]
+    },
+    {
+      "name": "django-timezone-field",
+      "version": "7.2.2",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "django"
+      ]
+    },
+    {
+      "name": "djangorestframework",
+      "version": "3.18.3",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "django"
+      ]
+    },
+    {
+      "name": "drf-spectacular",
+      "version": "0.30.0",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "django",
+        "djangorestframework",
+        "inflection",
+        "jsonschema",
+        "pyyaml",
+        "uritemplate"
+      ]
+    },
+    {
+      "name": "drf-spectacular-sidecar",
+      "version": "2026.10.1",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "django"
+      ]
+    },
+    {
+      "name": "dulwich",
+      "version": "1.2.14",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "urllib3"
+      ]
+    },
+    {
+      "name": "feedparser",
+      "version": "6.0.14",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "feedparser-sgmllib"
+      ]
+    },
+    {
+      "name": "feedparser-sgmllib",
+      "version": "2.1.0",
+      "direct": false,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "ghp-import",
+      "version": "2.1.0",
+      "direct": false,
+      "dev": false,
+      "requires": [
+        "python-dateutil"
+      ]
+    },
+    {
+      "name": "graphql-core",
+      "version": "3.3.2",
+      "direct": false,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "griffelib",
+      "version": "2.4.1",
+      "direct": false,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "gunicorn",
+      "version": "27.0.1",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "idna",
+      "version": "3.22",
+      "direct": false,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "inflection",
+      "version": "0.6.1",
+      "direct": false,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "iso8601",
+      "version": "2.1.0",
+      "direct": false,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "isodate",
+      "version": "0.7.2",
+      "direct": false,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "jinja2",
+      "version": "3.1.6",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "markupsafe"
+      ]
+    },
+    {
+      "name": "jmespath",
+      "version": "1.1.0",
+      "direct": false,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "jsonschema",
+      "version": "4.26.0",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "attrs",
+        "jsonschema-specifications",
+        "referencing",
+        "rpds-py"
+      ]
+    },
+    {
+      "name": "jsonschema-specifications",
+      "version": "2025.9.1",
+      "direct": false,
+      "dev": false,
+      "requires": [
+        "referencing"
+      ]
+    },
+    {
+      "name": "keystoneauth1",
+      "version": "5.20.0",
+      "direct": false,
+      "dev": false,
+      "requires": [
+        "iso8601",
+        "os-service-types",
+        "requests",
+        "stevedore",
+        "typing-extensions"
+      ]
+    },
+    {
+      "name": "lxml",
+      "version": "6.2.1",
+      "direct": false,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "markdown",
+      "version": "3.11.4",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "markdown-it-py",
+      "version": "4.4.0",
+      "direct": false,
+      "dev": false,
+      "requires": [
+        "mdurl"
+      ]
+    },
+    {
+      "name": "markupsafe",
+      "version": "3.0.4",
+      "direct": false,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "mdurl",
+      "version": "0.1.2",
+      "direct": false,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "mergedeep",
+      "version": "1.3.4",
+      "direct": false,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "mkdocs",
+      "version": "1.6.1",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "click",
+        "ghp-import",
+        "jinja2",
+        "markdown",
+        "markupsafe",
+        "mergedeep",
+        "mkdocs-get-deps",
+        "packaging",
+        "pathspec",
+        "pyyaml",
+        "pyyaml-env-tag",
+        "watchdog"
+      ]
+    },
+    {
+      "name": "mkdocs-autorefs",
+      "version": "1.4.5",
+      "direct": false,
+      "dev": false,
+      "requires": [
+        "markdown",
+        "markupsafe",
+        "mkdocs"
+      ]
+    },
+    {
+      "name": "mkdocs-get-deps",
+      "version": "0.2.2",
+      "direct": false,
+      "dev": false,
+      "requires": [
+        "mergedeep",
+        "platformdirs",
+        "pyyaml"
+      ]
+    },
+    {
+      "name": "mkdocstrings",
+      "version": "1.0.8",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "jinja2",
+        "markdown",
+        "markupsafe",
+        "mkdocs",
+        "mkdocs-autorefs",
+        "pymdown-extensions"
+      ]
+    },
+    {
+      "name": "mkdocstrings-python",
+      "version": "2.0.11",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "griffelib",
+        "mkdocs-autorefs",
+        "mkdocstrings"
+      ]
+    },
+    {
+      "name": "msgpack",
+      "version": "1.2.4",
+      "direct": false,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "netaddr",
+      "version": "1.3.0",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "netboxlabs-netbox-branching",
+      "version": "1.2.5",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "netboxlabs-netbox-custom-objects",
+      "version": "0.7.2",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "django",
+        "jsonschema",
+        "packaging",
+        "pyyaml"
+      ]
+    },
+    {
+      "name": "nh3",
+      "version": "0.3.8",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "oauthlib",
+      "version": "4.0.1",
+      "direct": false,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "os-service-types",
+      "version": "1.9.0",
+      "direct": false,
+      "dev": false,
+      "requires": [
+        "pbr",
+        "typing-extensions"
+      ]
+    },
+    {
+      "name": "oslo-config",
+      "version": "10.8.1",
+      "direct": false,
+      "dev": false,
+      "requires": [
+        "netaddr",
+        "oslo-i18n",
+        "pbr",
+        "pyyaml",
+        "requests",
+        "rfc3986",
+        "stevedore"
+      ]
+    },
+    {
+      "name": "oslo-i18n",
+      "version": "6.9.0",
+      "direct": false,
+      "dev": false,
+      "requires": [
+        "pbr"
+      ]
+    },
+    {
+      "name": "oslo-serialization",
+      "version": "5.11.0",
+      "direct": false,
+      "dev": false,
+      "requires": [
+        "msgpack",
+        "oslo-utils"
+      ]
+    },
+    {
+      "name": "oslo-utils",
+      "version": "10.3.0",
+      "direct": false,
+      "dev": false,
+      "requires": [
+        "iso8601",
+        "netaddr",
+        "oslo-i18n",
+        "packaging",
+        "pbr",
+        "psutil",
+        "pyparsing",
+        "pyyaml"
+      ]
+    },
+    {
+      "name": "packaging",
+      "version": "26.4",
+      "direct": true,
+      "dev": true,
+      "requires": []
+    },
+    {
+      "name": "pathspec",
+      "version": "1.1.1",
+      "direct": false,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "pbr",
+      "version": "7.1.3",
+      "direct": false,
+      "dev": false,
+      "requires": [
+        "setuptools"
+      ]
+    },
+    {
+      "name": "pillow",
+      "version": "13.0.0",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "platformdirs",
+      "version": "4.15.1",
+      "direct": false,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "prometheus-client",
+      "version": "0.27.0",
+      "direct": false,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "psutil",
+      "version": "7.2.2",
+      "direct": false,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "psycopg",
+      "version": "3.3.9",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "pyasn1",
+      "version": "0.6.5",
+      "direct": false,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "pyasn1-modules",
+      "version": "0.4.2",
+      "direct": false,
+      "dev": false,
+      "requires": [
+        "pyasn1"
+      ]
+    },
+    {
+      "name": "pycparser",
+      "version": "3.12",
+      "direct": false,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "pygments",
+      "version": "2.21.0",
+      "direct": false,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "pyjwt",
+      "version": "2.15.1",
+      "direct": false,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "pymdown-extensions",
+      "version": "12.1",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "markdown",
+        "pyyaml"
+      ]
+    },
+    {
+      "name": "pyparsing",
+      "version": "3.3.4",
+      "direct": false,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "python-dateutil",
+      "version": "4.0.0",
+      "direct": false,
+      "dev": false,
+      "requires": [
+        "tzdata"
+      ]
+    },
+    {
+      "name": "python-keystoneclient",
+      "version": "6.0.0",
+      "direct": false,
+      "dev": false,
+      "requires": [
+        "debtcollector",
+        "keystoneauth1",
+        "oslo-config",
+        "oslo-i18n",
+        "oslo-serialization",
+        "oslo-utils",
+        "packaging",
+        "pbr",
+        "requests",
+        "stevedore"
+      ]
+    },
+    {
+      "name": "python-ldap",
+      "version": "3.4.8",
+      "direct": false,
+      "dev": false,
+      "requires": [
+        "pyasn1",
+        "pyasn1-modules"
+      ]
+    },
+    {
+      "name": "python-magic",
+      "version": "0.4.27",
+      "direct": false,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "python-swiftclient",
+      "version": "4.11.0",
+      "direct": false,
+      "dev": false,
+      "requires": [
+        "requests"
+      ]
+    },
+    {
+      "name": "python3-openid",
+      "version": "3.2.0",
+      "direct": false,
+      "dev": false,
+      "requires": [
+        "defusedxml"
+      ]
+    },
+    {
+      "name": "python3-saml",
+      "version": "1.16.0",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "isodate",
+        "lxml",
+        "xmlsec"
+      ]
+    },
+    {
+      "name": "pyyaml",
+      "version": "6.0.4",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "pyyaml-env-tag",
+      "version": "1.1",
+      "direct": false,
+      "dev": false,
+      "requires": [
+        "pyyaml"
+      ]
+    },
+    {
+      "name": "redis",
+      "version": "8.2.0",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "referencing",
+      "version": "0.37.0",
+      "direct": false,
+      "dev": false,
+      "requires": [
+        "attrs",
+        "rpds-py"
+      ]
+    },
+    {
+      "name": "requests",
+      "version": "2.34.2",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "certifi",
+        "charset-normalizer",
+        "idna",
+        "urllib3"
+      ]
+    },
+    {
+      "name": "requests-oauthlib",
+      "version": "2.0.0",
+      "direct": false,
+      "dev": false,
+      "requires": [
+        "oauthlib",
+        "requests"
+      ]
+    },
+    {
+      "name": "rfc3986",
+      "version": "2.0.0",
+      "direct": false,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "rich",
+      "version": "15.0.0",
+      "direct": false,
+      "dev": false,
+      "requires": [
+        "markdown-it-py",
+        "pygments"
+      ]
+    },
+    {
+      "name": "rpds-py",
+      "version": "2026.9.1",
+      "direct": false,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "rq",
+      "version": "2.12.0",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "click",
+        "croniter",
+        "redis"
+      ]
+    },
+    {
+      "name": "ruff",
+      "version": "0.17.6",
+      "direct": true,
+      "dev": true,
+      "requires": []
+    },
+    {
+      "name": "s3transfer",
+      "version": "0.19.4",
+      "direct": false,
+      "dev": false,
+      "requires": [
+        "botocore"
+      ]
+    },
+    {
+      "name": "sentry-sdk",
+      "version": "3.1.0",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "certifi",
+        "urllib3"
+      ]
+    },
+    {
+      "name": "setuptools",
+      "version": "84.2.1",
+      "direct": false,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "six",
+      "version": "1.17.0",
+      "direct": false,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "social-auth-app-django",
+      "version": "6.1.0",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "asgiref",
+        "django",
+        "social-auth-core"
+      ]
+    },
+    {
+      "name": "social-auth-core",
+      "version": "5.2.0",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "cryptography",
+        "defusedxml",
+        "oauthlib",
+        "pyjwt",
+        "python3-openid",
+        "requests",
+        "requests-oauthlib"
+      ]
+    },
+    {
+      "name": "sorl-thumbnail",
+      "version": "13.5.0",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "sqlparse",
+      "version": "0.6.1",
+      "direct": false,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "stevedore",
+      "version": "5.10.0",
+      "direct": false,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "strawberry-graphql",
+      "version": "0.341.2",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "cross-web",
+        "graphql-core",
+        "packaging",
+        "python-dateutil",
+        "typing-extensions"
+      ]
+    },
+    {
+      "name": "strawberry-graphql-django",
+      "version": "0.96.3",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "asgiref",
+        "django",
+        "strawberry-graphql"
+      ]
+    },
+    {
+      "name": "svgwrite",
+      "version": "1.4.3",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "tablib",
+      "version": "3.10.0",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "tblib",
+      "version": "3.2.2",
+      "direct": true,
+      "dev": true,
+      "requires": []
+    },
+    {
+      "name": "tomli",
+      "version": "2.5.0",
+      "direct": false,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "typing-extensions",
+      "version": "4.16.0",
+      "direct": false,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "tzdata",
+      "version": "2026.6",
+      "direct": true,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "uritemplate",
+      "version": "4.2.0",
+      "direct": false,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "urllib3",
+      "version": "2.8.1",
+      "direct": false,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "watchdog",
+      "version": "7.1.1",
+      "direct": false,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "wrapt",
+      "version": "2.5.2",
+      "direct": false,
+      "dev": false,
+      "requires": []
+    },
+    {
+      "name": "xmlsec",
+      "version": "1.3.18",
+      "direct": false,
+      "dev": false,
+      "requires": [
+        "lxml"
+      ]
+    },
+    {
+      "name": "zensical",
+      "version": "0.1.3",
+      "direct": true,
+      "dev": false,
+      "requires": [
+        "click",
+        "jinja2",
+        "markdown",
+        "pathspec",
+        "pygments",
+        "pymdown-extensions",
+        "pyyaml",
+        "tomli",
+        "zensical-ui"
+      ]
+    },
+    {
+      "name": "zensical-ui",
+      "version": "0.0.43",
+      "direct": false,
+      "dev": false,
+      "requires": []
+    }
+  ],
+  "dependency_graph": true,
+  "warnings": [
+    "OSV API unavailable (URLError); used PyPI JSON advisories"
+  ],
+  "stats": {
+    "modules": 1310,
+    "library_modules": 0,
+    "functions": 11778,
+    "classes": 7133,
+    "nodes_reached": 14349,
+    "edges_computed": 300487,
+    "dependencies": 131,
+    "vulnerable_dependencies": 1,
+    "parse_errors": 0,
+    "timings": {
+      "dependencies": 12.422,
+      "advisories": 1.097,
+      "parse": 6.157,
+      "reachability": 2.205,
+      "total": 21.881
+    },
+    "source": "pypi",
+    "deploy_files": [
+      "upgrade.sh",
+      "scripts/save_database.sh",
+      "scripts/verify-openapi.sh",
+      "scripts/verify-bundles.sh",
+      "scripts/drop_database.sh",
+      "scripts/load_database.sh"
+    ],
+    "dependency_graph": true
+  }
+}

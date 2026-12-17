@@ -1,0 +1,307 @@
+[
+  {
+    "name": "pygoat",
+    "url": "https://github.com/adeyosemanputra/pygoat",
+    "sha": "2aa4cc14f251e4a780e94e200aed6b36a5b15c21",
+    "kind": "Django (OWASP training app)",
+    "dependencies": 45,
+    "vulnerable_packages": 15,
+    "alerts": 187,
+    "reachable": 161,
+    "uncertain": 11,
+    "unreachable": 15,
+    "noise_reduction_pct": 8.0,
+    "entry_points": 286,
+    "mode": "app",
+    "modules": 116,
+    "functions": 360,
+    "seconds": 21.3,
+    "analysis_seconds": 2.68,
+    "source": "pypi",
+    "reasons": {
+      "not_imported": 15,
+      "call_path": 161,
+      "string_reference": 3,
+      "transitive_path": 8
+    },
+    "warnings": [
+      "OSV API unavailable (URLError); used PyPI JSON advisories"
+    ],
+    "packages_by_status": {
+      "reachable": 9,
+      "uncertain": 2,
+      "unreachable": 4
+    }
+  },
+  {
+    "name": "netbox",
+    "url": "https://github.com/netbox-community/netbox",
+    "sha": "4e489996e3582f2a651cd9ca0865a966ac53db25",
+    "kind": "Django app (large)",
+    "dependencies": 131,
+    "vulnerable_packages": 1,
+    "alerts": 1,
+    "reachable": 1,
+    "uncertain": 0,
+    "unreachable": 0,
+    "noise_reduction_pct": 0.0,
+    "entry_points": 591,
+    "mode": "app",
+    "modules": 1310,
+    "functions": 11778,
+    "seconds": 164.0,
+    "analysis_seconds": 23.42,
+    "source": "pypi",
+    "reasons": {
+      "call_path": 1
+    },
+    "warnings": [
+      "OSV API unavailable (URLError); used PyPI JSON advisories",
+      "--install-deps: could not install python-ldap==3.4.8",
+      "2 file(s) could not be parsed (Python 2 or syntax errors): svgwrite/base.py, svgwrite/etree.py"
+    ],
+    "packages_by_status": {
+      "reachable": 1,
+      "uncertain": 0,
+      "unreachable": 0
+    }
+  },
+  {
+    "name": "dvga",
+    "url": "https://github.com/dolevf/Damn-Vulnerable-GraphQL-Application",
+    "sha": "a961308c02d1fb462b192681c336b0739e432da7",
+    "kind": "Flask + Graphene",
+    "dependencies": 46,
+    "vulnerable_packages": 13,
+    "alerts": 56,
+    "reachable": 29,
+    "uncertain": 0,
+    "unreachable": 27,
+    "noise_reduction_pct": 48.2,
+    "entry_points": 19,
+    "mode": "app",
+    "modules": 35,
+    "functions": 146,
+    "seconds": 72.8,
+    "analysis_seconds": 3.25,
+    "source": "pypi",
+    "reasons": {
+      "test_only": 19,
+      "call_path": 29,
+      "not_imported": 6,
+      "symbol_not_reached": 2
+    },
+    "warnings": [
+      "pip resolution failed:   note: This error originates from a subprocess, and is likely not a problem with pip. | ERROR: Failed to build 'gevent' when getting requirements to build wheel",
+      "OSV API unavailable (URLError); used PyPI JSON advisories",
+      "--install-deps: could not install gevent==22.10.2, greenlet==2.0.1"
+    ],
+    "packages_by_status": {
+      "reachable": 5,
+      "uncertain": 0,
+      "unreachable": 9
+    }
+  },
+  {
+    "name": "microblog",
+    "url": "https://github.com/miguelgrinberg/microblog",
+    "sha": "a975ef64864354867c88e0ed3a17ba7d17dca752",
+    "kind": "Flask app",
+    "dependencies": 55,
+    "vulnerable_packages": 17,
+    "alerts": 59,
+    "reachable": 54,
+    "uncertain": 0,
+    "unreachable": 5,
+    "noise_reduction_pct": 8.5,
+    "entry_points": 39,
+    "mode": "app",
+    "modules": 34,
+    "functions": 119,
+    "seconds": 92.6,
+    "analysis_seconds": 7.61,
+    "source": "pypi",
+    "reasons": {
+      "not_imported": 3,
+      "call_path": 52,
+      "runtime_launcher": 2,
+      "symbol_not_reached": 2
+    },
+    "warnings": [
+      "OSV API unavailable (URLError); used PyPI JSON advisories",
+      "--install-deps: could not install greenlet==3.0.1, psycopg2-binary==2.9.9"
+    ],
+    "packages_by_status": {
+      "reachable": 15,
+      "uncertain": 0,
+      "unreachable": 3
+    }
+  },
+  {
+    "name": "redash",
+    "url": "https://github.com/getredash/redash",
+    "sha": "4b6a2fad4c304960cc3a3c97d38184a86f6335fc",
+    "kind": "Flask app (large)",
+    "dependencies": 245,
+    "vulnerable_packages": 20,
+    "alerts": 82,
+    "reachable": 82,
+    "uncertain": 0,
+    "unreachable": 0,
+    "noise_reduction_pct": 0.0,
+    "entry_points": 92,
+    "mode": "app",
+    "modules": 309,
+    "functions": 2868,
+    "seconds": 318.1,
+    "analysis_seconds": 38.71,
+    "source": "pypi",
+    "reasons": {
+      "call_path": 82
+    },
+    "warnings": [
+      "OSV API unavailable (URLError); used PyPI JSON advisories",
+      "--install-deps: could not install gssapi==1.11.1, mysqlclient==2.3.0, sasl==0.4a1",
+      "1 file(s) could not be parsed (Python 2 or syntax errors): xmlschema/resources.py"
+    ],
+    "packages_by_status": {
+      "reachable": 20,
+      "uncertain": 0,
+      "unreachable": 0
+    }
+  },
+  {
+    "name": "ctfd",
+    "url": "https://github.com/CTFd/CTFd",
+    "sha": "0cead44aa696f0e72eea19072ad269e60781dafc",
+    "kind": "Flask app",
+    "dependencies": 96,
+    "vulnerable_packages": 5,
+    "alerts": 12,
+    "reachable": 10,
+    "uncertain": 1,
+    "unreachable": 1,
+    "noise_reduction_pct": 8.3,
+    "entry_points": 243,
+    "mode": "app",
+    "modules": 358,
+    "functions": 1819,
+    "seconds": 44.7,
+    "analysis_seconds": 10.99,
+    "source": "pypi",
+    "reasons": {
+      "call_path": 10,
+      "test_only": 1,
+      "transitive_path": 1
+    },
+    "warnings": [
+      "OSV API unavailable (URLError); used PyPI JSON advisories"
+    ],
+    "packages_by_status": {
+      "reachable": 3,
+      "uncertain": 1,
+      "unreachable": 1
+    }
+  },
+  {
+    "name": "lemur",
+    "url": "https://github.com/Netflix/lemur",
+    "sha": "3a3c2c201d42db0eed06e79297eb8dc252c39288",
+    "kind": "Flask app (certificates)",
+    "dependencies": 242,
+    "vulnerable_packages": 15,
+    "alerts": 99,
+    "reachable": 38,
+    "uncertain": 0,
+    "unreachable": 61,
+    "noise_reduction_pct": 61.6,
+    "entry_points": 97,
+    "mode": "app",
+    "modules": 337,
+    "functions": 1979,
+    "seconds": 160.8,
+    "analysis_seconds": 11.96,
+    "source": "pypi",
+    "reasons": {
+      "test_only": 61,
+      "call_path": 38
+    },
+    "warnings": [
+      "OSV API unavailable (URLError); used PyPI JSON advisories",
+      "--install-deps: could not install psycopg2==2.9.12, python-ldap==3.4.7"
+    ],
+    "packages_by_status": {
+      "reachable": 8,
+      "uncertain": 0,
+      "unreachable": 7
+    }
+  },
+  {
+    "name": "taiga-back",
+    "url": "https://github.com/taigaio/taiga-back",
+    "sha": "ac6755fa83cbeab3e713d4bccaa2530d3fe7e4f3",
+    "kind": "Django REST app",
+    "dependencies": 108,
+    "vulnerable_packages": 18,
+    "alerts": 132,
+    "reachable": 115,
+    "uncertain": 4,
+    "unreachable": 13,
+    "noise_reduction_pct": 9.8,
+    "entry_points": 448,
+    "mode": "app",
+    "modules": 933,
+    "functions": 4487,
+    "seconds": 209.1,
+    "analysis_seconds": 9.42,
+    "source": "pypi",
+    "reasons": {
+      "call_path": 115,
+      "test_only": 13,
+      "optional_integration": 1,
+      "string_reference": 3
+    },
+    "warnings": [
+      "pip could not resolve (kept as pinned, transitive deps unknown): taiga-contrib-protected",
+      "OSV API unavailable (URLError); used PyPI JSON advisories",
+      "--install-deps: could not install psycopg2==2.9.11"
+    ],
+    "packages_by_status": {
+      "reachable": 12,
+      "uncertain": 2,
+      "unreachable": 4
+    }
+  },
+  {
+    "name": "kitsune",
+    "url": "https://github.com/mozilla/kitsune",
+    "sha": "b17e2457a9e6e875f7524dbd0605a2880a3b7a23",
+    "kind": "Django app (large)",
+    "dependencies": 283,
+    "vulnerable_packages": 3,
+    "alerts": 64,
+    "reachable": 62,
+    "uncertain": 0,
+    "unreachable": 2,
+    "noise_reduction_pct": 3.1,
+    "entry_points": 588,
+    "mode": "app",
+    "modules": 1130,
+    "functions": 9128,
+    "seconds": 120.3,
+    "analysis_seconds": 73.6,
+    "source": "pypi",
+    "reasons": {
+      "call_path": 62,
+      "not_imported": 2
+    },
+    "warnings": [
+      "OSV API unavailable (URLError); used PyPI JSON advisories"
+    ],
+    "packages_by_status": {
+      "reachable": 2,
+      "uncertain": 0,
+      "unreachable": 1
+    }
+  }
+]
